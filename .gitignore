@@ -110,3 +110,6 @@ temp/
 
 # Output temporaneo dell'MCP Playwright (snapshot, screenshot, log console)
 .playwright-mcp/
+
+# Configurazione locale di Serena (cache, impostazioni per macchina)
+.serena/
