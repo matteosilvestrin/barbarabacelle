@@ -4,7 +4,7 @@ import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { PALETTES, type Season, type ShopProduct } from "@shared/shop";
 import { useI18n } from "@/i18n";
-import { MAX_QTY, cartActions, formatPrice, startCheckout, useCart } from "@/lib/shop";
+import { MAX_QTY, cartActions, formatPrice, openCart, setCartOpen, startCheckout, useCart, useCartOpen } from "@/lib/shop";
 
 /* ---------- Pallini della palette ---------- */
 export function Swatches({ season, size = 16, gap = 6, label }: { season: Season; size?: number; gap?: number; label?: string }) {
@@ -113,17 +113,21 @@ export function FichaStage() {
 }
 
 /* ---------- Card prodotto ---------- */
-export function ProductCard({ product, onShowCart }: { product: ShopProduct; onShowCart: () => void }) {
+export function ProductCard({ product }: { product: ShopProduct }) {
   const { lang, t } = useI18n();
   const name = product.name[lang];
   function add() {
     cartActions.add(product.priceId);
-    toast(t.shop.added(name), { action: { label: t.shop.viewCart, onClick: onShowCart } });
+    toast(t.shop.added(name), { action: { label: t.shop.viewCart, onClick: openCart } });
   }
   return (
-    <article id={product.slug} className="flex flex-col overflow-hidden rounded-2xl bg-white">
-      <div className="relative">
-        <img src={product.foto} alt={name} loading="lazy" decoding="async" className="aspect-square w-full object-cover" />
+    // Stesse animazioni delle card servizi in home: zoom lento della foto all'hover sulla card.
+    <article id={product.slug} className="group/card flex h-full flex-col overflow-hidden rounded-2xl bg-white">
+      <div className="relative overflow-hidden">
+        <img
+          src={product.foto} alt={name} loading="lazy" decoding="async"
+          className="aspect-square w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.165,0.84,0.44,1)] group-hover/card:scale-105 motion-reduce:transition-none motion-reduce:group-hover/card:scale-100"
+        />
         <span className="absolute left-4 top-4 rounded-full bg-white px-3 py-1.5 text-xs font-semibold tracking-[0.08em] text-teal-dark">
           {t.shop.seasons[product.estacion].name}
         </span>
@@ -145,19 +149,39 @@ export function ProductCard({ product, onShowCart }: { product: ShopProduct; onS
 }
 
 /* ---------- Cesta ---------- */
-export function CartButton({ onClick }: { onClick: () => void }) {
+export function CartButton() {
   const { t } = useI18n();
   const { count } = useCart();
   return (
-    <button type="button" onClick={onClick} className="btn-secondary gap-2">
+    <button type="button" onClick={openCart} className="btn-secondary gap-2">
       <ShoppingBag size={18} strokeWidth={1.75} aria-hidden="true" />
       {t.shop.cart.button(count)}
     </button>
   );
 }
 
-export function CartSheet({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
-  const { lang, t } = useI18n();
+// Icona della cesta nell'header, accanto all'hamburger, con il numero di articoli in alto a destra.
+// Il numero compare solo dopo l'idratazione (la cesta del prerender è vuota).
+export function HeaderCartButton({ className = "" }: { className?: string }) {
+  const { t } = useI18n();
+  const { count } = useCart();
+  return (
+    <button type="button" onClick={openCart} className={`relative flex h-full w-12 touch-manipulation items-center justify-center rounded-md ${className}`} aria-label={t.shop.cart.button(count)}>
+      <ShoppingBag size={22} strokeWidth={1.75} aria-hidden="true" />
+      {count > 0 && (
+        <span className="absolute left-1/2 top-1/2 ml-1 -mt-[22px] inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-teal px-1 text-[10px] font-semibold leading-none text-white" aria-hidden="true">
+          {count > 9 ? "9+" : count}
+        </span>
+      )}
+    </button>
+  );
+}
+
+// Pannello della cesta: uno solo per tutto il sito (Layout in App.tsx), aperto con openCart().
+export function CartSheet() {
+  const open = useCartOpen();
+  const onOpenChange = setCartOpen;
+  const { lang, page, t, href } = useI18n();
   const c = t.shop.cart;
   const { items, subtotal } = useCart();
   const [sending, setSending] = useState(false);
@@ -230,7 +254,12 @@ export function CartSheet({ open, onOpenChange }: { open: boolean; onOpenChange:
           <button type="button" onClick={checkout} disabled={!items.length || sending} className="btn-primary w-full">
             {sending ? c.redirecting : c.checkout}
           </button>
-          <Dialog.Close className="mx-auto text-[0.95rem] font-medium text-teal hover:text-teal-dark">{c.continue}</Dialog.Close>
+          {/* Fuori dallo shop "Seguir comprando" porta ai gioielli; nello shop chiude il pannello. */}
+          {page === "shop" ? (
+            <Dialog.Close className="mx-auto text-[0.95rem] font-medium text-teal hover:text-teal-dark">{c.continue}</Dialog.Close>
+          ) : (
+            <a href={href("shop", "joyas")} className="mx-auto text-[0.95rem] font-medium text-teal hover:text-teal-dark">{c.continue}</a>
+          )}
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

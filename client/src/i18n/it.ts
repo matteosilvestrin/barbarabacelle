@@ -402,7 +402,6 @@ export const it: Dict = {
       title: "Scegli la tua stagione",
       text: "Ogni stagione riunisce i colori in armonia con un tipo di bellezza. Cerca la tua e scopri il suo set, la sua collana e il suo bracciale.",
       empty: "I gioielli saranno disponibili molto presto.",
-      paletteLabel: (season: string) => `Palette della stagione ${season}`,
     },
     seasons: {
       primavera: {

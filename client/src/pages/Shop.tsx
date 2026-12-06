@@ -1,12 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Check } from "lucide-react";
 import { toast } from "sonner";
 import { SEASONS } from "@shared/shop";
 import { Reveal, Eyebrow } from "@/components/site";
 import { Seo, JsonLd } from "@/components/Seo";
-import { CartButton, CartSheet, FichaStage, ProductCard, Swatches } from "@/components/shop";
+import { CartButton, FichaStage, ProductCard } from "@/components/shop";
 import { shopSchema } from "@/lib/schema";
-import { CATALOG, cartActions } from "@/lib/shop";
+import { CATALOG, cartActions, openCart } from "@/lib/shop";
 import { useI18n } from "@/i18n";
 
 // Pagina Shop (/shop-armocromia), divisa in sezioni: oggi i gioielli di armocromia
@@ -104,7 +104,7 @@ function Ficha() {
   );
 }
 
-function Catalogo({ onShowCart }: { onShowCart: () => void }) {
+function Catalogo() {
   const { t } = useI18n();
   const c = t.shop.catalogo;
   return (
@@ -117,7 +117,7 @@ function Catalogo({ onShowCart }: { onShowCart: () => void }) {
             <p className={`mt-6 ${BODY}`}>{c.text}</p>
           </Reveal>
           <div className="shrink-0">
-            <CartButton onClick={onShowCart} />
+            <CartButton />
           </div>
         </div>
 
@@ -131,15 +131,19 @@ function Catalogo({ onShowCart }: { onShowCart: () => void }) {
               const s = t.shop.seasons[season];
               return (
                 <section key={season} id={season} aria-labelledby={`${season}-title`} className={ANCHOR_OFFSET}>
-                  <div className="flex flex-col gap-4 border-b border-stone pb-5 md:flex-row md:items-end md:justify-between">
+                  <div className="border-b border-stone pb-5">
                     <div className="max-w-2xl">
                       <h3 id={`${season}-title`} className="text-4xl font-semibold">{s.title}</h3>
                       <p className="mt-2 text-teal-dark/80 leading-7">{s.text}</p>
                     </div>
-                    <Swatches season={season} size={28} gap={8} label={c.paletteLabel(s.name)} />
                   </div>
                   <div className="mt-7 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                    {products.map((p) => <ProductCard key={p.id} product={p} onShowCart={onShowCart} />)}
+                    {/* Ingresso sfalsato per colonna, come le card servizi in home. */}
+                    {products.map((p, i) => (
+                      <Reveal key={p.id} delay={(i % 3) * 80}>
+                        <ProductCard product={p} />
+                      </Reveal>
+                    ))}
                   </div>
                 </section>
               );
@@ -173,7 +177,6 @@ function TuEstacion() {
 
 export default function Shop() {
   const { lang, t } = useI18n();
-  const [cartOpen, setCartOpen] = useState(false);
 
   // Ritorno da Stripe Checkout: ?pedido=ok (pagato, la cesta si svuota) o ?pedido=cancelado.
   useEffect(() => {
@@ -185,7 +188,7 @@ export default function Shop() {
       toast.success(t.shop.order.success, { duration: 10000 });
     } else if (pedido === "cancelado") {
       toast(t.shop.order.cancelled);
-      setCartOpen(true);
+      openCart();
     }
     url.searchParams.delete("pedido");
     window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
@@ -198,9 +201,8 @@ export default function Shop() {
       <Hero />
       <Historia />
       <Ficha />
-      <Catalogo onShowCart={() => setCartOpen(true)} />
+      <Catalogo />
       <TuEstacion />
-      <CartSheet open={cartOpen} onOpenChange={setCartOpen} />
     </main>
   );
 }

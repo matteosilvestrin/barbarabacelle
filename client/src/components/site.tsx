@@ -5,6 +5,7 @@ import { LEGAL, LEGAL_PAGES } from "@/lib/legal";
 import { enviarFormulario } from "@/lib/contact";
 import { useI18n } from "@/i18n";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
+import { HeaderCartButton } from "@/components/shop";
 
 /* ---------- Reveal ---------- */
 export function Reveal({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
@@ -127,6 +128,8 @@ export function Header() {
               <Link href={href("home")} className={`inline-flex h-full min-w-0 items-center py-[0.5em] pl-[0.5em] pr-3 ${FOCUS_RING}`} aria-label={t.nav.goHome}>
                 <img src={LOGO_SRC} alt={t.logoAlt} className="h-full w-auto max-w-full object-contain object-left" />
               </Link>
+              <div className="flex h-full shrink-0 items-center">
+              <HeaderCartButton className={FOCUS_RING} />
               <button
                 ref={toggleRef}
                 type="button"
@@ -142,6 +145,7 @@ export function Header() {
                   <span className={`block h-0.5 w-5 rounded-full bg-current transition-transform ${open ? "-translate-y-2 -rotate-45" : ""}`} />
                 </span>
               </button>
+              </div>
             </nav>
           </div>
         </div>

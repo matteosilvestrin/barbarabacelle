@@ -107,6 +107,30 @@ export function useCart() {
   };
 }
 
+/* ---------- Pannello della cesta ---------- */
+// Uno solo per tutto il sito (montato in Layout, App.tsx): lo aprono l'icona nell'header,
+// i pulsanti dello shop e il ritorno da Checkout annullato.
+let cartOpen = false;
+const openListeners = new Set<() => void>();
+
+export function setCartOpen(open: boolean) {
+  if (cartOpen === open) return;
+  cartOpen = open;
+  openListeners.forEach((fn) => fn());
+}
+export const openCart = () => setCartOpen(true);
+
+export function useCartOpen(): boolean {
+  return useSyncExternalStore(
+    (fn) => {
+      openListeners.add(fn);
+      return () => openListeners.delete(fn);
+    },
+    () => cartOpen,
+    () => false
+  );
+}
+
 /** Crea la sessione di Stripe Checkout e porta il browser al pagamento. */
 export async function startCheckout(lang: Lang): Promise<"ok" | "error" | "not_configured"> {
   try {

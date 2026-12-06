@@ -421,7 +421,6 @@ export const es = {
       title: "Elige tu estación",
       text: "Cada estación reúne los colores que armonizan con un tipo de belleza. Busca la tuya y descubre su conjunto, su collar y su pulsera.",
       empty: "Las joyas estarán disponibles muy pronto.",
-      paletteLabel: (season: string) => `Paleta de la estación ${season}`,
     },
     seasons: {
       primavera: {

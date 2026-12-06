@@ -15,6 +15,7 @@ import NoteLegali from "./pages/it/NoteLegali";
 import InformativaPrivacy from "./pages/it/InformativaPrivacy";
 import PoliticaCookie from "./pages/it/PoliticaCookie";
 import { Header, Footer, WhatsAppButton, MasterclassPopup } from "./components/site";
+import { CartSheet } from "./components/shop";
 import { CookieBanner } from "./components/CookieBanner";
 import { LangProvider } from "./i18n";
 
@@ -43,6 +44,7 @@ function Layout({ lang, page, children }: { lang: Lang; page: PageKey; children:
         <Footer />
         <WhatsAppButton />
         <MasterclassPopup />
+        <CartSheet />
         <CookieBanner />
       </div>
     </LangProvider>
