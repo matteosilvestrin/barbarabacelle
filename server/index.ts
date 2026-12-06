@@ -4,6 +4,7 @@ import { createServer } from "http";
 import path from "path";
 import { fileURLToPath } from "url";
 import { contactRouter } from "./contact";
+import { shopRouter } from "./shop";
 import { SITE_URL } from "../shared/const";
 import { DEFAULT_LANG, HREFLANG, LANGS, langOf, pageOf, pathFor } from "../shared/routes";
 
@@ -44,6 +45,9 @@ async function startServer() {
 
   // Form di contatto (POST /api/contact).
   app.use(contactRouter);
+
+  // Shop: Stripe Checkout (POST /api/checkout) e webhook (POST /api/stripe/webhook).
+  app.use(shopRouter);
 
   // Serve static files from dist/public in production
   const staticPath =

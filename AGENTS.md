@@ -37,6 +37,8 @@ Il server di produzione ascolta sulla porta `PORT` (default 3000).
 
 **Variabili di build:** `GA4_ID` (ID di misurazione Google Analytics, es. `G-XXXXXXXXXX`) è letto da `vite.config.ts` durante `pnpm build` e iniettato nel client con `define`: non è un valore a runtime. Va messo nel `.env` locale e nel `.env` (o nell'ambiente) del server Plesk **prima** del deploy, perché il build avviene lì (`git-auto-deploy.sh`). Se cambia, va rifatto il build. Vuoto = nessun analytics e nessun banner.
 
+`STRIPE_SECRET_KEY` vale sia al build sia a runtime: al build `vite.config.ts` legge da Stripe il catalogo dello shop (`fetchCatalog` di `shared/shop.ts`) e lo inietta come `__SHOP_CATALOG__`; il build del client lo salva in `dist/shop-catalog.json`, che il build SSR del prerender riusa (stesso catalogo nell'HTML statico e nel JavaScript). Se la chiave è impostata ma Stripe non risponde, il build fallisce; senza chiave lo shop viene costruito senza prodotti (warning `[shop]`). **Dopo una modifica ai prodotti in Stripe va rifatto il build.** A runtime la stessa chiave crea le sessioni di Checkout (vedi "Shop").
+
 ## Struttura
 
 ```
@@ -48,7 +50,7 @@ client/
     entry-server.tsx    # render() per il prerender in Node; prerenderRoutes (tutte le pagine in tutte le lingue); htmlLang()
     App.tsx             # Switch wouter con le route generate da shared/routes.ts + Layout (LangProvider, Header, Footer, WhatsApp, popup masterclass)
     index.css           # token di design e stili globali (non rompere le regole @layer base)
-    pages/              # Home, Servicios, SobreMi, AvisoLegal, PoliticaPrivacidad, PoliticaCookies, NotFound
+    pages/              # Home, Servicios, SobreMi, Shop, AvisoLegal, PoliticaPrivacidad, PoliticaCookies, NotFound
       it/               # pagine legali in italiano: NoteLegali, InformativaPrivacy, PoliticaCookie
     i18n/
       index.tsx         # LangProvider + useI18n() -> { lang, page, t, href(page, hash?) }
@@ -60,16 +62,22 @@ client/
       Map.tsx           # MapView per Google Maps (non usato dalle pagine attuali)
       ErrorBoundary.tsx
       CookieBanner.tsx  # banner ACEPTAR / RECHAZAR per Google Analytics (montato in Layout, App.tsx)
+      shop.tsx          # FichaStage (schede 3D), ProductCard, Swatches, CartButton, CartSheet (cesta)
       ui/               # componenti shadcn/ui generati
     contexts/, hooks/, lib/
       analytics.ts      # GA4_ID (da define), consenso in localStorage, caricamento di gtag.js
+      shop.ts           # CATALOG (da define), formatPrice, cesta in localStorage (useCart, cartActions), startCheckout
 server/
   index.ts              # Express: file statici da dist/public, sitemap.xml, robots.txt, 404 per URL sconosciuti
+  contact.ts            # POST /api/contact (form)
+  shop.ts               # POST /api/checkout (Stripe Checkout), POST /api/stripe/webhook (notifica ordine)
+  rate-limit.ts         # limite di richieste per IP
 scripts/
   prerender.mjs         # genera dist/public/<path>/index.html per ogni pagina
 shared/
   const.ts              # costanti condivise
   routes.ts             # PAGES: path di ogni pagina per lingua; pathFor, langOf, pageOf, HREFLANG, OG_LOCALE
+  shop.ts               # modello del catalogo (ShopProduct), stagioni, palette, lettura da Stripe
 patches/
   wouter@3.7.1.patch    # patch applicata a wouter via pnpm.patchedDependencies
 ```
@@ -83,6 +91,7 @@ Fonte unica: `PAGES` in `shared/routes.ts` (chiave pagina -> path per lingua).
 | `home` | `/` | `/it` | `Home` |
 | `servicios` | `/servicios-asesoria-imagen-personal-alicante` | `/it/servizi-consulenza-immagine-personale-alicante` | `Servicios` |
 | `sobreMi` | `/barbara-bacelle-asesoria-imagen-alicante` | `/it/barbara-bacelle-consulenza-immagine-alicante` | `SobreMi` |
+| `shop` | `/shop-armocromia` | `/it/shop-armocromia` | `Shop` |
 | `avisoLegal` | `/aviso-legal` | `/it/note-legali` | `AvisoLegal` / `it/NoteLegali` |
 | `privacidad` | `/politica-de-privacidad` (stesso URL del sito precedente) | `/it/informativa-privacy` | `PoliticaPrivacidad` / `it/InformativaPrivacy` |
 | `cookies` | `/politica-de-cookies` | `/it/politica-cookie` | `PoliticaCookies` / `it/PoliticaCookie` |
@@ -135,8 +144,8 @@ Todo concordati con il titolare del sito (non ancora implementati, salvo dove in
 1. **Form:** implementati (commit `614b2ce`). Il form di contatto in `pages/Home.tsx` e quello della masterclass in `components/site.tsx` inviano `POST /api/contact` (`server/contact.ts`) con validazione zod, honeypot `website`, rate limit per IP e invio SMTP via nodemailer; i template sono in `server/email/`. Configurazione in `.env` (vedi `.env.example`): `pnpm start` e `pnpm dev:api` la caricano con `--env-file-if-exists=.env`, e le variabili già presenti nell'ambiente hanno precedenza sul file. Senza configurazione l'API risponde `503 not_configured`. In locale i form funzionano solo con `pnpm dev` + `pnpm dev:api` (la porta di default del server Express va messa a 3001, perché Vite fa proxy `/api` lì).
 2. **Pagine legali da far verificare** al titolare (o a un consulente) prima della pubblicazione: dati in `client/src/lib/legal.ts`. Quando il form funzionerà, il fornitore scelto va citato nella privacy (sezione destinatari). Analytics e banner cookie sono implementati (vedi "Fatti già completati"). Da confermare dal titolare: testi del banner e delle pagine legali, conservazione dei dati GA (14 mesi, da impostare anche nella proprietà GA4). **Revisione GA4 del 21 novembre 2026:** privacy e cookie citano Google Ireland Limited come encargado, l'identificatore pseudonimo (niente "de forma agregada"), il trasferimento a Google LLC (DPF), i link a partner-sites, alla privacy di Google e all'opt-out; tolta la frase "Google no los utiliza para perfilar". Le parti GA delle due pagine compaiono solo con `GA4_ID`. Da fare nella proprietà GA4: conservazione a 14 mesi, Google Signals e condivisione dati spenti, accettare l'emendamento sul trattamento dei dati (Impostazioni account).
 3. **Pagine di approfondimento per servizio:** una pagina dedicata per ogni servizio (`/servicios/:slug`, da elencare in `prerenderRoutes`), linkata dalla card in home e dalla sezione in Servicios. Il testo e le keywords per ogni pagina vanno presi da `KNOWLEDGE_BASE.md`; ogni pagina ha il proprio `<Seo>`.
-4. **Shop per clienti e consulenti di imagen:** nuova sezione per l'acquisto di collane e materiale per consulenti di immagine. **Decisioni del titolare (6 dicembre 2026):** la pagina si chiama "Shop" (prima "Joyas"), è divisa in sezioni (i gioielli di armocromia sono una sezione) e ha gli URL `/shop-armocromia` (spagnolo) e `/it/shop-armocromia` (italiano), da aggiungere a `PAGES` quando la pagina verrà implementata; design in `barbarabacelle.pen`, pagina "Shop", frame "Shop Desktop". Decisioni aperte: catalogo (prodotti, prezzi, stock) gestito in codice o in un database, spedizioni, IVA. Per le vendite online in Spagna servono anche le condizioni generali di vendita e l'informazione sul diritto di recesso, da far verificare alla titolare insieme alle pagine legali.
-5. **Pagamenti con Stripe:** integrazione di Stripe Checkout per lo shop e, se la titolare lo vuole, per le prenotazioni dei servizi. Il webhook di conferma va gestito lato server (Express), e le chiavi restano in `.env*` (mai committate). Stripe diventa un nuovo destinatario dei dati: va citato nella privacy, come per il fornitore del form (punto 1).
+4. **Shop (implementato il 6 dicembre 2026, da completare prima di andare live):** pagina `pages/Shop.tsx` su `/shop-armocromia` e `/it/shop-armocromia`, divisa in sezioni; oggi c'è la sezione gioielli di armocromia (`#joyas`, con una sottosezione per stagione: `#primavera`, `#verano`, `#otono`, `#invierno`; ogni card ha l'ancora del suo `slug`). La parte in alto resta quella dei gioielli ("JOYAS DE ARMOCROMÍA", "Joyas que hablan"). Design in `barbarabacelle.pen`, pagina "Shop" (frame "Shop Desktop", stati "Cesta Abierta", "Ficha Hover", "Toast Quiz"). Voce "Shop" nel menu. **Catalogo:** in Stripe, gestito da Barbara dalla dashboard; letto al build (vedi "Variabili di build"). Convenzioni dei metadata in `shared/shop.ts` (`categoria`, `estacion`, `sezione`, `slug`, `foto`, `name_it`, `description_it`): un prodotto senza `categoria` o con dati mancanti non va sul sito; un prodotto esaurito va disattivato in Stripe (non c'è gestione dello stock). Una nuova sezione dello shop (es. materiale per consulenti) richiede un nuovo valore di `categoria` e il suo blocco in `Shop.tsx`. **Cesta:** in localStorage (`shop_cart`, dichiarata nelle politiche dei cookie). **Pagamento:** Stripe Checkout (`server/shop.ts`): il browser manda solo ID di prezzo e quantità, il server accetta solo prezzi attivi di prodotti dello shop; ritorno su `?pedido=ok` (cesta svuotata, toast) o `?pedido=cancelado`. Il webhook manda la notifica dell'ordine a `MAIL_TO`. Configurazione in `.env.example` (`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `SHOP_SHIPPING_COUNTRIES`, `SHOP_SHIPPING_RATES`, `SHOP_REQUIRE_TERMS`). Privacy e cookie (ES e IT) citano Stripe, il corriere e `shop_cart`. **Placeholder:** i pulsanti del test di colore ("¿Cuál es tu estación?", "Descubre tu estación") mostrano il toast concordato nel design (`t.shop.quizSoon`). **Da fare prima del live:** condizioni generali di vendita e diritto di recesso (pagina legale nuova, poi `SHOP_REQUIRE_TERMS=1` con l'URL nella dashboard Stripe); tariffe e paesi di spedizione in Stripe; endpoint webhook e chiave con restrizioni in produzione; ricevute email di Stripe attive (Impostazioni > Email clienti); decidere Stripe Tax e fatture; revisione dei testi italiani dello shop e delle aggiunte alle pagine legali; test completo in modalità test di Stripe.
+5. **Pagamenti con Stripe per le prenotazioni dei servizi:** se la titolare lo vuole, riusare `server/shop.ts` (Checkout e webhook) per i servizi. Stripe è già citato nella privacy (punto 4).
 6. **Hero delle pagine:** trovare un'alternativa al hero attuale con un impianto più di design, coerente con DESIGN.md (layout, tipografia, uso delle immagini). Prima proporre alcune varianti alla titolare, poi applicarle alle pagine.
 
 Fatti già completati:

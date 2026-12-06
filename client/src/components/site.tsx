@@ -53,6 +53,7 @@ export function Header() {
     { href: href("home"), label: t.nav.home },
     { href: href("servicios"), label: t.nav.servicios },
     { href: href("sobreMi"), label: t.nav.sobreMi },
+    { href: href("shop"), label: t.nav.shop },
     { href: href("home", "contacto"), label: t.nav.contacto },
   ];
   const [open, setOpen] = useState(false);

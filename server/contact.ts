@@ -3,6 +3,7 @@ import nodemailer from "nodemailer";
 import { z } from "zod";
 import { LANGS } from "../shared/routes";
 import { renderContacto, renderMasterclass } from "./email/templates";
+import { createRateLimiter } from "./rate-limit";
 
 /*
  * POST /api/contact — invio dei form (contatti della home e masterclass).
@@ -39,29 +40,11 @@ const schema = z.object({
 });
 
 // Limite semplice in memoria: 5 invii ogni 10 minuti per IP.
-const WINDOW_MS = 10 * 60 * 1000;
-const MAX_PER_WINDOW = 5;
-const hits = new Map<string, { count: number; reset: number }>();
-
-function allow(ip: string): boolean {
-  const now = Date.now();
-  if (hits.size > 5000) {
-    hits.forEach((value, key) => {
-      if (value.reset <= now) hits.delete(key);
-    });
-  }
-  const entry = hits.get(ip);
-  if (!entry || entry.reset <= now) {
-    hits.set(ip, { count: 1, reset: now + WINDOW_MS });
-    return true;
-  }
-  entry.count += 1;
-  return entry.count <= MAX_PER_WINDOW;
-}
+const allow = createRateLimiter(5, 10 * 60 * 1000);
 
 type Mailer = ReturnType<typeof nodemailer.createTransport>;
 let transporter: Mailer | null = null;
-function getTransporter(): Mailer | null {
+export function getTransporter(): Mailer | null {
   if (!process.env.SMTP_HOST) return null;
   if (!transporter) {
     const port = Number(process.env.SMTP_PORT || 587);
@@ -79,7 +62,7 @@ function getTransporter(): Mailer | null {
 }
 
 // Legge una variabile obbligatoria; se manca, l'invio viene rifiutato con un errore chiaro nel log.
-function required(name: string): string | null {
+export function required(name: string): string | null {
   const value = process.env[name];
   if (!value) {
     console.error(`[contact] variabile mancante: ${name}`);

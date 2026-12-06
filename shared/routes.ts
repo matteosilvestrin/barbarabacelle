@@ -19,6 +19,7 @@ export const PAGES = {
     es: "/barbara-bacelle-asesoria-imagen-alicante",
     it: "/it/barbara-bacelle-consulenza-immagine-alicante",
   },
+  shop: { es: "/shop-armocromia", it: "/it/shop-armocromia" },
   avisoLegal: { es: "/aviso-legal", it: "/it/note-legali" },
   privacidad: { es: "/politica-de-privacidad", it: "/it/informativa-privacy" },
   cookies: { es: "/politica-de-cookies", it: "/it/politica-cookie" },

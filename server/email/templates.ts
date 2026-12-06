@@ -138,3 +138,46 @@ export function renderMasterclass(vars: MailVars): string {
 export function renderContacto(vars: MailVars): string {
   return fill(CONTACTO_HTML[vars.idioma], common(vars));
 }
+
+/* ---------- Pedido dello shop (notifica per la titolare, in spagnolo) ---------- */
+
+export type PedidoVars = {
+  pedido: string;
+  fecha: string;
+  nombre: string;
+  email: string;
+  telefono: string;
+  /** Righe dell'indirizzo di spedizione. */
+  direccion: string[];
+  lineas: { nombre: string; cantidad: number; importe: string }[];
+  envio: string;
+  total: string;
+  idioma: Lang;
+};
+
+export function renderPedido(vars: PedidoVars): string {
+  const e = escapeHtml;
+  const lineas = vars.lineas
+    .map((l) => `<li>${l.cantidad} × ${e(l.nombre)}: <strong>${e(l.importe)}</strong></li>`)
+    .join("");
+  const body = `
+          <p style="margin:0 0 16px;">Nuevo pedido pagado en la tienda online.</p>
+          <ul style="padding-left:20px; margin:0 0 16px;">${lineas}</ul>
+          <ul style="padding-left:20px; margin:0;">
+            <li><strong>Envío:</strong> ${e(vars.envio)}</li>
+            <li><strong>Total (IVA incluido):</strong> ${e(vars.total)}</li>
+            <li><strong>Nombre:</strong> ${e(vars.nombre)}</li>
+            <li><strong>E-mail:</strong> ${e(vars.email)}</li>
+            <li><strong>Teléfono:</strong> ${e(vars.telefono || "-")}</li>
+            <li><strong>Dirección de envío:</strong><br />${vars.direccion.map(e).join("<br />")}</li>
+            <li><strong>Idioma:</strong> ${IDIOMA[vars.idioma]}</li>
+            <li><strong>Fecha:</strong> ${e(vars.fecha)}</li>
+            <li><strong>Pedido (Stripe):</strong> ${e(vars.pedido)}</li>
+          </ul>`;
+  // Prima i segnaposto del layout, poi il corpo già escapato: un {{...}} scritto dal
+  // cliente (es. nel nome) non viene mai interpretato come segnaposto.
+  return fill(layout("%%BODY%%", "es"), {
+    logo_url: process.env.MAIL_LOGO_URL ?? "",
+    footer: process.env.MAIL_FOOTER ?? "",
+  }).replace("%%BODY%%", () => body);
+}

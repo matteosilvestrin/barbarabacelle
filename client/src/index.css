@@ -52,6 +52,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --font-serif: "Cormorant Garamond", Georgia, serif;
   --color-teal-dark: #02636D;
   --color-teal: #0396A6;
   --color-teal-light: #39C9D3;
@@ -167,3 +168,50 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .container-brand { margin-inline: auto; width: 100%; max-width: 80rem; padding-inline: 1.5rem; }
 @media (min-width: 640px) { .container-brand { padding-inline: 2rem; } }
 @media (min-width: 1024px) { .container-brand { padding-inline: 2.5rem; } }
+
+/* Shop: "La ficha de tu joya". Quattro schede sovrapposte come nel design (stage 568×640,
+   schede 440×440, rotazione attorno all'angolo in alto a sinistra). Tutte le misure sono in
+   unità del design (--u = 1px del design) calcolate sulla larghezza dello stage con le
+   container query, così la composizione scala intera su mobile.
+   Hover (solo con mouse): la scheda frontale si inclina seguendo il cursore (--tilt-x/--tilt-y
+   impostate da JS), l'ombra si allunga e le schede dietro si aprono a ventaglio.
+   Con prefers-reduced-motion: niente movimento, solo l'ombra più marcata. */
+.ficha-stage {
+  position: relative;
+  width: 100%;
+  max-width: 568px;
+  aspect-ratio: 568 / 640;
+  container-type: inline-size;
+  perspective: 1000px;
+}
+.ficha-card {
+  --u: calc(100cqw / 568);
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(440 * var(--u));
+  height: calc(440 * var(--u));
+  overflow: hidden;
+  background: #fff;
+  transform-origin: top left;
+  transform: rotate(var(--r));
+  box-shadow: var(--shadow);
+  transition: left .5s ease-out, top .5s ease-out, transform .5s ease-out, box-shadow .5s ease-out;
+}
+.ficha-card > * { position: absolute; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .ficha-stage:hover .ficha-card {
+    left: calc(var(--hx) * var(--u));
+    top: calc(var(--hy) * var(--u));
+    transform: rotate(var(--hr));
+    box-shadow: var(--hshadow, var(--shadow));
+  }
+  .ficha-stage:hover .ficha-card[data-front] {
+    transform: rotate(var(--hr)) translateZ(24px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    box-shadow: calc(var(--tilt-y-n, 0) * -24px) calc(40px + var(--tilt-x-n, 0) * 24px) 64px rgb(2 99 109 / .25);
+    transition: left .3s ease-out, top .3s ease-out, transform .3s ease-out, box-shadow .3s ease-out;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  .ficha-stage:hover .ficha-card[data-front] { box-shadow: 0 40px 64px rgb(2 99 109 / .25); }
+}

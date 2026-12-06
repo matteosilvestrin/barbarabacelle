@@ -31,6 +31,10 @@ export default function PoliticaCookies() {
         <li><strong>Tipo:</strong> técnica y propia (almacenamiento de sesión del navegador).</li>
         <li><strong>Finalidad:</strong> recordar que ya has visto la ventana de la masterclass para no volver a mostrarla.</li>
         <li><strong>Duración:</strong> hasta que cierras la pestaña o el navegador.</li>
+        <li><strong>Nombre:</strong> shop_cart</li>
+        <li><strong>Tipo:</strong> técnica y propia (almacenamiento local del navegador).</li>
+        <li><strong>Finalidad:</strong> guardar los productos que añades a la cesta de la tienda online.</li>
+        <li><strong>Duración:</strong> hasta que completas la compra o vacías la cesta.</li>
         {GA4_ID && (
           <>
             <li><strong>Nombre:</strong> cookie_consent</li>

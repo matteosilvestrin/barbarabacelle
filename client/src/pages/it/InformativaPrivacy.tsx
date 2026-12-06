@@ -33,6 +33,7 @@ export default function InformativaPrivacy() {
       <ul>
         <li><strong>Dati identificativi:</strong> nome e cognome.</li>
         <li><strong>Dati di contatto:</strong> email, telefono e, se acquisti un servizio in presenza, indirizzo postale.</li>
+        <li><strong>Dati di acquisto (negozio online):</strong> prodotti acquistati, indirizzo di spedizione, email e telefono. I dati della carta li inserisci direttamente nella pagina di pagamento di Stripe: noi non li riceviamo.</li>
         <li><strong>Contenuto dei tuoi messaggi:</strong> ciò che ci racconti nel modulo, via email o su WhatsApp sui tuoi obiettivi e sul servizio che ti interessa.</li>
         <li><strong>Dati di navigazione:</strong> indirizzo IP, tipo di browser e dispositivo e pagine visitate, che il server registra per motivi tecnici e di sicurezza.</li>
         {GA4_ID && (
@@ -57,6 +58,10 @@ export default function InformativaPrivacy() {
           <tr>
             <td>Fornire i servizi acquistati: sessioni, report, follow-up e fatturazione.</td>
             <td>Esecuzione del contratto e adempimento di obblighi di legge (art. 6.1.b e 6.1.c GDPR).</td>
+          </tr>
+          <tr>
+            <td>Gestire i tuoi acquisti nel negozio online: pagamento, spedizione dell'ordine, fatturazione e assistenza post-vendita (cambi, resi e garanzie).</td>
+            <td>Esecuzione del contratto di compravendita e adempimento di obblighi di legge (art. 6.1.b e 6.1.c GDPR).</td>
           </tr>
           <tr>
             <td>Iscriverti alla masterclass e inviarti le informazioni collegate.</td>
@@ -101,7 +106,19 @@ export default function InformativaPrivacy() {
         <li>Fornitore dell'hosting e della manutenzione del sito web.</li>
         <li>Fornitore del servizio di invio dei moduli e della posta elettronica.</li>
         <li>Consulente fiscale e contabile, per la fatturazione.</li>
+        <li>Corriere o società di trasporto, per consegnarti gli ordini del negozio online (nome, indirizzo e telefono).</li>
       </ul>
+      <p>
+        I pagamenti del negozio online sono gestiti da Stripe Payments Europe, Limited (1 Grand Canal
+        Street Lower, Grand Canal Dock, Dublino, D02 H210, Irlanda), che tratta i dati del pagamento
+        in qualità di responsabile del trattamento e, per la prevenzione delle frodi e l'adempimento
+        dei propri obblighi di legge, come titolare autonomo. Puoi consultare la sua informativa
+        sulla privacy su{" "}
+        <a href="https://stripe.com/it/privacy" target="_blank" rel="noreferrer">
+          stripe.com/it/privacy
+        </a>
+        .
+      </p>
       <p>
         Inoltre, se ci scrivi su WhatsApp, i tuoi dati sono trattati anche secondo l'informativa sulla
         privacy di WhatsApp (Meta). Il sito web carica i caratteri tipografici da Google Fonts: per
@@ -126,9 +143,9 @@ export default function InformativaPrivacy() {
 
       <h2>6. Trasferimenti internazionali</h2>
       <p>
-        Alcuni di questi fornitori (per esempio Google o Meta) possono trattare dati al di fuori dello
-        Spazio economico europeo, in particolare negli Stati Uniti tramite le società capogruppo
-        (Google LLC e Meta Platforms, Inc.). In tal caso, i trasferimenti si basano sul Quadro UE-USA
+        Alcuni di questi fornitori (per esempio Google, Meta o Stripe) possono trattare dati al di
+        fuori dello Spazio economico europeo, in particolare negli Stati Uniti tramite le società
+        capogruppo (Google LLC, Meta Platforms, Inc. e Stripe, Inc.). In tal caso, i trasferimenti si basano sul Quadro UE-USA
         per la protezione dei dati personali (Data Privacy Framework) o sulle clausole contrattuali
         tipo approvate dalla Commissione europea.
       </p>

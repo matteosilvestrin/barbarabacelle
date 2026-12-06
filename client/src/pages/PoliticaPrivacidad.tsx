@@ -32,6 +32,7 @@ export default function PoliticaPrivacidad() {
       <ul>
         <li><strong>Datos identificativos:</strong> nombre y apellidos.</li>
         <li><strong>Datos de contacto:</strong> email, teléfono y, si contratas un servicio presencial, dirección postal.</li>
+        <li><strong>Datos de compra (tienda online):</strong> productos comprados, dirección de envío, email y teléfono. Los datos de la tarjeta los introduces directamente en la página de pago de Stripe: nosotros no los recibimos.</li>
         <li><strong>Contenido de tus mensajes:</strong> lo que nos cuentas en el formulario, por email o por WhatsApp sobre tus objetivos y el servicio que te interesa.</li>
         <li><strong>Datos de navegación:</strong> dirección IP, tipo de navegador y dispositivo, y páginas visitadas, que el servidor registra por motivos técnicos y de seguridad.</li>
         {GA4_ID && (
@@ -55,6 +56,10 @@ export default function PoliticaPrivacidad() {
           <tr>
             <td>Prestar los servicios contratados: sesiones, informes, seguimiento y facturación.</td>
             <td>Ejecución del contrato y cumplimiento de obligaciones legales (art. 6.1.b y 6.1.c RGPD).</td>
+          </tr>
+          <tr>
+            <td>Gestionar tus compras en la tienda online: pago, envío del pedido, facturación y atención posventa (cambios, devoluciones y garantías).</td>
+            <td>Ejecución del contrato de compraventa y cumplimiento de obligaciones legales (art. 6.1.b y 6.1.c RGPD).</td>
           </tr>
           <tr>
             <td>Inscribirte en la masterclass y enviarte la información relacionada.</td>
@@ -99,7 +104,19 @@ export default function PoliticaPrivacidad() {
         <li>Proveedor de alojamiento web y de mantenimiento del sitio.</li>
         <li>Proveedor del servicio de envío de los formularios y de correo electrónico.</li>
         <li>Asesoría fiscal y contable, para la facturación.</li>
+        <li>Empresa de transporte o mensajería, para entregarte los pedidos de la tienda online (nombre, dirección y teléfono).</li>
       </ul>
+      <p>
+        Los pagos de la tienda online los gestiona Stripe Payments Europe, Limited (1 Grand Canal
+        Street Lower, Grand Canal Dock, Dublín, D02 H210, Irlanda), que trata los datos del pago
+        como encargado del tratamiento y, para la prevención del fraude y el cumplimiento de sus
+        propias obligaciones legales, como responsable independiente. Puedes consultar su política
+        de privacidad en{" "}
+        <a href="https://stripe.com/es/privacy" target="_blank" rel="noreferrer">
+          stripe.com/es/privacy
+        </a>
+        .
+      </p>
       <p>
         Además, si nos escribes por WhatsApp, tus datos se tratan también conforme a la política de
         privacidad de WhatsApp (Meta). El sitio web carga sus tipografías desde Google Fonts, lo que
@@ -125,9 +142,9 @@ export default function PoliticaPrivacidad() {
 
       <h2>6. Transferencias internacionales</h2>
       <p>
-        Algunos de estos proveedores (por ejemplo, Google o Meta) pueden tratar datos fuera del
-        Espacio Económico Europeo, en particular en Estados Unidos a través de sus sociedades matrices
-        (Google LLC y Meta Platforms, Inc.). En ese caso, las transferencias se basan en el Marco de Privacidad
+        Algunos de estos proveedores (por ejemplo, Google, Meta o Stripe) pueden tratar datos fuera
+        del Espacio Económico Europeo, en particular en Estados Unidos a través de sus sociedades
+        matrices (Google LLC, Meta Platforms, Inc. y Stripe, Inc.). En ese caso, las transferencias se basan en el Marco de Privacidad
         de Datos UE-EE. UU. (Data Privacy Framework) o en las cláusulas contractuales tipo aprobadas
         por la Comisión Europea.
       </p>
