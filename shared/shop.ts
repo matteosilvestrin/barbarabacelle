@@ -56,8 +56,9 @@ export type ShopProduct = {
 //                          Se non si ricava nemmeno dal nome, la tariffa non va sul sito.
 //   metadata.direccion     solo per "recogida": indirizzo del ritiro (cesta e notifica dell'ordine)
 //   metadata.name_it       nome per le pagine /it e per il Checkout in italiano
-//   metadata.orden         facoltativo, ordine nella cesta (1, 2, 3...); senza, dopo quelle con orden:
-//                          prima le spedizioni per prezzo, poi il ritiro
+//   metadata.order         facoltativo, ordine nella cesta (numero crescente, es. 0, 10, 20); a parità
+//                          di order vale il prezzo. Senza order: dopo le altre, prima le spedizioni
+//                          per prezzo, poi il ritiro
 
 export type ShopDelivery = {
   /** ID della tariffa in Stripe (shr_...). */
@@ -102,7 +103,7 @@ export function toShopDelivery(r: StripeShippingRate): ShopDelivery | null {
   const pickup = pais.toLowerCase() === "recogida";
   if (!r.active || r.type !== "fixed_amount" || !r.fixed_amount || !r.display_name) return null;
   if (!pickup && !/^[A-Za-z]{2}$/.test(pais)) return null;
-  const order = Number.parseInt(m.orden || "", 10);
+  const order = Number.parseInt(m.order || "", 10);
   return {
     id: r.id,
     amount: r.fixed_amount.amount,
@@ -110,12 +111,12 @@ export function toShopDelivery(r: StripeShippingRate): ShopDelivery | null {
     country: pickup ? null : pais.toUpperCase(),
     address: pickup ? (m.direccion || "").trim() || null : null,
     name: { es: r.display_name, it: m.name_it || r.display_name },
-    // Senza orden: prima le spedizioni (per prezzo), poi il ritiro.
+    // Senza order: prima le spedizioni (per prezzo), poi il ritiro.
     order: Number.isFinite(order) ? order : pickup ? 2_000_000 : 1_000_000,
   };
 }
 
-/** Ordine della cesta: metadata.orden, poi prezzo, poi nome. */
+/** Ordine della cesta: metadata.order, poi prezzo, poi nome. */
 export function sortDeliveries(list: ShopDelivery[]): ShopDelivery[] {
   return [...list].sort((a, b) => a.order - b.order || a.amount - b.amount || a.name.es.localeCompare(b.name.es, "es"));
 }
