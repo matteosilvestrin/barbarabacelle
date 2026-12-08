@@ -52,6 +52,7 @@
               "cornerRadius": "$radius-pill",
               "stroke": "$teal-dark",
               "strokeWidth": 1,
+              "gap": 8,
               "padding": [
                 14,
                 24
@@ -59,6 +60,19 @@
               "justifyContent": "center",
               "alignItems": "center",
               "children": [
+                {
+                  "type": "icon",
+                  "id": "bn4WV",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Leading Icon",
+                  "enabled": false,
+                  "width": 18,
+                  "height": 18,
+                  "icon": "shopping-bag",
+                  "library": "lucide",
+                  "fill": "$teal-dark"
+                },
                 {
                   "type": "text",
                   "id": "sQD8h",
@@ -383,41 +397,101 @@
                 },
                 {
                   "type": "frame",
-                  "id": "E8O3W7",
-                  "name": "Menu Button",
-                  "width": 60,
-                  "height": 76,
-                  "layout": "vertical",
-                  "gap": 6,
-                  "justifyContent": "center",
+                  "id": "MC5rb",
+                  "name": "Header Actions",
+                  "height": "fill_container",
                   "alignItems": "center",
                   "children": [
                     {
-                      "type": "rectangle",
-                      "cornerRadius": 1,
-                      "id": "voPWx",
-                      "name": "Bar 1",
-                      "fill": "$teal-dark",
-                      "width": 20,
-                      "height": 2
+                      "type": "frame",
+                      "id": "B9vCv",
+                      "name": "Cart Button",
+                      "width": 48,
+                      "height": 76,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "T6fe8",
+                          "name": "Cart Icon",
+                          "width": 22,
+                          "height": 22,
+                          "icon": "shopping-bag",
+                          "library": "lucide",
+                          "fill": "$teal-dark"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "s0uHB",
+                          "layoutPosition": "absolute",
+                          "x": 26,
+                          "y": 18,
+                          "name": "Cart Badge",
+                          "enabled": false,
+                          "height": 16,
+                          "fill": "$teal",
+                          "cornerRadius": "$radius-pill",
+                          "padding": [
+                            0,
+                            4
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "OysQq",
+                              "name": "Cart Badge Count",
+                              "fill": "$white",
+                              "content": "2",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 10,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
                     },
                     {
-                      "type": "rectangle",
-                      "cornerRadius": 1,
-                      "id": "s2HLF",
-                      "name": "Bar 2",
-                      "fill": "$teal-dark",
-                      "width": 20,
-                      "height": 2
-                    },
-                    {
-                      "type": "rectangle",
-                      "cornerRadius": 1,
-                      "id": "p7hju",
-                      "name": "Bar 3",
-                      "fill": "$teal-dark",
-                      "width": 20,
-                      "height": 2
+                      "type": "frame",
+                      "id": "E8O3W7",
+                      "name": "Menu Button",
+                      "width": 60,
+                      "height": 76,
+                      "layout": "vertical",
+                      "gap": 6,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 1,
+                          "id": "voPWx",
+                          "name": "Bar 1",
+                          "fill": "$teal-dark",
+                          "width": 20,
+                          "height": 2
+                        },
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 1,
+                          "id": "s2HLF",
+                          "name": "Bar 2",
+                          "fill": "$teal-dark",
+                          "width": 20,
+                          "height": 2
+                        },
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 1,
+                          "id": "p7hju",
+                          "name": "Bar 3",
+                          "fill": "$teal-dark",
+                          "width": 20,
+                          "height": 2
+                        }
+                      ]
                     }
                   ]
                 }
@@ -2098,6 +2172,22 @@
                       "name": "Product Swatches"
                     },
                     {
+                      "type": "text",
+                      "id": "z48cx",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Product Description",
+                      "enabled": false,
+                      "fill": "$text-muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container(0)",
+                      "content": "Descripción del producto.",
+                      "lineHeight": 1.75,
+                      "fontFamily": "$font-sans",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    },
+                    {
                       "type": "frame",
                       "id": "D2TzLs",
                       "name": "Price Row",
@@ -2379,7 +2469,7 @@
               "id": "jEgZE",
               "name": "Hero",
               "width": "fill_container",
-              "height": 880,
+              "height": 640,
               "children": [
                 {
                   "type": "frame",
@@ -2390,7 +2480,7 @@
                   "layout": "vertical",
                   "gap": 24,
                   "padding": [
-                    96,
+                    72,
                     80
                   ],
                   "justifyContent": "center",
@@ -2516,24 +2606,105 @@
                   "alignItems": "center",
                   "children": [
                     {
-                      "id": "RjxHz",
-                      "type": "ref",
-                      "ref": "K0Mpf",
-                      "name": "Historia Photo",
+                      "type": "frame",
+                      "id": "YnRsp",
+                      "name": "Historia Video",
                       "width": 568,
-                      "height": 710,
-                      "cornerRadius": 16,
-                      "fill": {
-                        "type": "image",
-                        "enabled": true,
-                        "url": "client/public/pulseras-armocromia-cuatro-estaciones.jpg",
-                        "mode": "cover"
-                      },
-                      "descendants": {
-                        "veTw8": {
-                          "enabled": false
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "J4xso",
+                          "name": "Video Poster",
+                          "clip": true,
+                          "width": "fill_container",
+                          "height": 320,
+                          "fill": [
+                            {
+                              "type": "image",
+                              "enabled": true,
+                              "url": "client/public/video-joyas-armocromia-barbara-bacelle.jpg",
+                              "mode": "cover"
+                            },
+                            "#02636D26"
+                          ],
+                          "cornerRadius": 16,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "jqbDp",
+                              "name": "Play Button",
+                              "width": 80,
+                              "height": 80,
+                              "fill": "#FFFFFFE6",
+                              "cornerRadius": 40,
+                              "effect": {
+                                "type": "shadow",
+                                "shadowType": "outer",
+                                "color": "#02636D33",
+                                "offset": {
+                                  "x": 0,
+                                  "y": 10
+                                },
+                                "blur": 24
+                              },
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                4
+                              ],
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "VqVLy",
+                                  "name": "Play Icon",
+                                  "width": 30,
+                                  "height": 30,
+                                  "icon": "play",
+                                  "library": "lucide",
+                                  "fill": "$teal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Zvv4p",
+                          "name": "Video Caption",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "FdgLS",
+                              "name": "Video Note",
+                              "fill": "#02636DB3",
+                              "content": "Al pulsar play, el vídeo se carga desde YouTube.",
+                              "lineHeight": 1.85,
+                              "fontFamily": "$font-sans",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "pxnIf",
+                              "name": "Video Note Link",
+                              "fill": "#02636DB3",
+                              "content": "Más información",
+                              "lineHeight": 1.85,
+                              "fontFamily": "$font-sans",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            }
+                          ]
                         }
-                      }
+                      ]
                     },
                     {
                       "type": "frame",
@@ -2555,8 +2726,9 @@
                           "id": "WGmey",
                           "name": "Historia Title",
                           "fill": "$teal-dark",
-                          "textGrowth": "fixed-width",
+                          "textGrowth": "fixed-width-height",
                           "width": "fill_container",
+                          "height": 107,
                           "content": "Un color cerca del rostro lo cambia todo",
                           "lineHeight": 1.08,
                           "fontFamily": "$font-serif",
@@ -3108,6 +3280,9 @@
                           "ref": "fmog1",
                           "name": "Cesta Button",
                           "descendants": {
+                            "bn4WV": {
+                              "enabled": true
+                            },
                             "sQD8h": {
                               "content": "Tu cesta (0)"
                             }
@@ -3184,6 +3359,7 @@
                                   "ref": "JuUyP",
                                   "name": "Paleta Primavera",
                                   "gap": 8,
+                                  "enabled": false,
                                   "descendants": {
                                     "l7NJi5": {
                                       "fill": "$palette-primavera-1",
@@ -3463,6 +3639,7 @@
                                   "ref": "JuUyP",
                                   "name": "Paleta Verano",
                                   "gap": 8,
+                                  "enabled": false,
                                   "descendants": {
                                     "l7NJi5": {
                                       "fill": "$palette-verano-1",
@@ -3742,6 +3919,7 @@
                                   "ref": "JuUyP",
                                   "name": "Paleta Otoño",
                                   "gap": 8,
+                                  "enabled": false,
                                   "descendants": {
                                     "l7NJi5": {
                                       "fill": "$palette-otono-1",
@@ -4021,6 +4199,7 @@
                                   "ref": "JuUyP",
                                   "name": "Paleta Invierno",
                                   "gap": 8,
+                                  "enabled": false,
                                   "descendants": {
                                     "l7NJi5": {
                                       "fill": "$palette-invierno-1",
@@ -4340,6 +4519,176 @@
               ]
             },
             {
+              "type": "frame",
+              "id": "wvFnr",
+              "name": "Otros Productos",
+              "width": "fill_container",
+              "fill": "$stone-lightest",
+              "layout": "vertical",
+              "padding": [
+                128,
+                0
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "qjLf5",
+                  "name": "Otros Container",
+                  "width": 1200,
+                  "layout": "vertical",
+                  "gap": 48,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "dSuG9",
+                      "name": "Otros Heading",
+                      "width": 768,
+                      "layout": "vertical",
+                      "gap": 24,
+                      "children": [
+                        {
+                          "id": "lWQhg",
+                          "type": "ref",
+                          "ref": "BmrCS",
+                          "name": "Eyebrow",
+                          "content": "SHOP"
+                        },
+                        {
+                          "type": "text",
+                          "id": "x4i9N",
+                          "name": "Otros Title",
+                          "fill": "$teal-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Otros productos",
+                          "lineHeight": 1.08,
+                          "fontFamily": "$font-serif",
+                          "fontSize": 48,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "zqjE4",
+                      "name": "Fila Otros",
+                      "width": "fill_container",
+                      "gap": 32,
+                      "children": [
+                        {
+                          "id": "cKmTQ",
+                          "type": "ref",
+                          "ref": "zw4ZO",
+                          "name": "Otro Producto",
+                          "width": "fill_container",
+                          "descendants": {
+                            "H246mw": {
+                              "enabled": false
+                            },
+                            "G3aL9m": {
+                              "enabled": false
+                            },
+                            "u9mkkz": {
+                              "content": "Nombre del producto"
+                            },
+                            "nHvdr": {
+                              "enabled": false
+                            },
+                            "z48cx": {
+                              "enabled": true,
+                              "content": "Descripción del producto, tal como está escrita en Stripe."
+                            },
+                            "N9xhs": {
+                              "content": "35,00 €"
+                            }
+                          }
+                        },
+                        {
+                          "id": "LgIcu",
+                          "type": "ref",
+                          "ref": "zw4ZO",
+                          "name": "Otro Producto",
+                          "width": "fill_container",
+                          "descendants": {
+                            "H246mw": {
+                              "enabled": false
+                            },
+                            "G3aL9m": {
+                              "enabled": false
+                            },
+                            "u9mkkz": {
+                              "content": "Nombre del producto"
+                            },
+                            "nHvdr": {
+                              "enabled": false
+                            },
+                            "z48cx": {
+                              "enabled": true,
+                              "content": "Descripción del producto, tal como está escrita en Stripe."
+                            },
+                            "N9xhs": {
+                              "content": "19,90 €"
+                            }
+                          }
+                        },
+                        {
+                          "id": "gj5nC",
+                          "type": "ref",
+                          "ref": "zw4ZO",
+                          "name": "Otro Producto (sin imagen)",
+                          "width": "fill_container",
+                          "descendants": {
+                            "FKLoS": {
+                              "type": "frame",
+                              "id": "T1WxEE",
+                              "name": "Product Fallback",
+                              "width": "fill_container",
+                              "height": 380,
+                              "fill": "$teal-lightest",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "gtmp2",
+                                  "name": "Fallback Icon",
+                                  "width": 64,
+                                  "height": 64,
+                                  "icon": "shopping-bag",
+                                  "library": "lucide",
+                                  "fill": "#1F9AA166"
+                                }
+                              ]
+                            },
+                            "H246mw": {
+                              "enabled": false
+                            },
+                            "G3aL9m": {
+                              "enabled": false
+                            },
+                            "u9mkkz": {
+                              "content": "Producto sin imagen"
+                            },
+                            "nHvdr": {
+                              "enabled": false
+                            },
+                            "z48cx": {
+                              "enabled": true,
+                              "content": "Sin imagen en Stripe, la card muestra el icono de la cesta."
+                            },
+                            "N9xhs": {
+                              "content": "12,00 €"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "id": "Q3dNE",
               "type": "ref",
               "ref": "DxmPj",
@@ -4398,21 +4747,14 @@
                   "alignItems": "center",
                   "children": [
                     {
-                      "type": "path",
-                      "id": "w2o3w",
+                      "type": "icon",
+                      "id": "kaOJA",
                       "name": "Close Icon",
-                      "geometry": "M6 6l12 12m0-12l-12 12",
-                      "viewBox": [
-                        0,
-                        0,
-                        24,
-                        24
-                      ],
-                      "fill": "#00000000",
                       "width": 24,
                       "height": 24,
-                      "stroke": "$teal-dark",
-                      "strokeWidth": 2
+                      "icon": "x",
+                      "library": "lucide",
+                      "fill": "$teal-dark"
                     }
                   ]
                 }
@@ -4497,47 +4839,97 @@
                         },
                         {
                           "type": "frame",
-                          "id": "VL3ur",
-                          "name": "Qty",
-                          "cornerRadius": "$radius-pill",
-                          "stroke": "#02636D33",
-                          "strokeWidth": 1,
-                          "gap": 14,
-                          "padding": [
-                            4,
-                            12
-                          ],
+                          "id": "uQnjB",
+                          "name": "Qty Row",
+                          "gap": 8,
                           "alignItems": "center",
                           "children": [
                             {
-                              "type": "text",
-                              "id": "ISap5",
-                              "name": "Qty −",
-                              "fill": "$teal-dark",
-                              "content": "−",
-                              "fontFamily": "$font-sans",
-                              "fontSize": 14,
-                              "fontWeight": "500"
+                              "type": "frame",
+                              "id": "VL3ur",
+                              "name": "Qty",
+                              "cornerRadius": "$radius-pill",
+                              "stroke": "#02636D33",
+                              "strokeWidth": 1,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "mUJ8n",
+                                  "name": "Qty Less",
+                                  "width": 32,
+                                  "height": 32,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "EOISM",
+                                      "name": "Qty Icon",
+                                      "width": 14,
+                                      "height": 14,
+                                      "icon": "minus",
+                                      "library": "lucide",
+                                      "fill": "$teal-dark"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "F6P7h",
+                                  "name": "Qty 1",
+                                  "fill": "$teal-dark",
+                                  "textGrowth": "fixed-width",
+                                  "width": 20,
+                                  "content": "1",
+                                  "textAlign": "center",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "b3XAi",
+                                  "name": "Qty More",
+                                  "width": 32,
+                                  "height": 32,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "Cv0gG",
+                                      "name": "Qty Icon",
+                                      "width": 14,
+                                      "height": 14,
+                                      "icon": "plus",
+                                      "library": "lucide",
+                                      "fill": "$teal-dark"
+                                    }
+                                  ]
+                                }
+                              ]
                             },
                             {
-                              "type": "text",
-                              "id": "F6P7h",
-                              "name": "Qty 1",
-                              "fill": "$teal-dark",
-                              "content": "1",
-                              "fontFamily": "$font-sans",
-                              "fontSize": 14,
-                              "fontWeight": "500"
-                            },
-                            {
-                              "type": "text",
-                              "id": "N1gisq",
-                              "name": "Qty +",
-                              "fill": "$teal-dark",
-                              "content": "+",
-                              "fontFamily": "$font-sans",
-                              "fontSize": 14,
-                              "fontWeight": "500"
+                              "type": "frame",
+                              "id": "DYQPi",
+                              "name": "Remove Button",
+                              "width": 32,
+                              "height": 32,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "ve7JE",
+                                  "name": "Remove Icon",
+                                  "width": 16,
+                                  "height": 16,
+                                  "icon": "trash-2",
+                                  "library": "lucide",
+                                  "fill": "#02636D99"
+                                }
+                              ]
                             }
                           ]
                         }
@@ -4617,47 +5009,97 @@
                         },
                         {
                           "type": "frame",
-                          "id": "FGvxE",
-                          "name": "Qty",
-                          "cornerRadius": "$radius-pill",
-                          "stroke": "#02636D33",
-                          "strokeWidth": 1,
-                          "gap": 14,
-                          "padding": [
-                            4,
-                            12
-                          ],
+                          "id": "JhVCL",
+                          "name": "Qty Row",
+                          "gap": 8,
                           "alignItems": "center",
                           "children": [
                             {
-                              "type": "text",
-                              "id": "SLOer",
-                              "name": "Qty −",
-                              "fill": "$teal-dark",
-                              "content": "−",
-                              "fontFamily": "$font-sans",
-                              "fontSize": 14,
-                              "fontWeight": "500"
+                              "type": "frame",
+                              "id": "FGvxE",
+                              "name": "Qty",
+                              "cornerRadius": "$radius-pill",
+                              "stroke": "#02636D33",
+                              "strokeWidth": 1,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "iWDMR",
+                                  "name": "Qty Less",
+                                  "width": 32,
+                                  "height": 32,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "dFr0l",
+                                      "name": "Qty Icon",
+                                      "width": 14,
+                                      "height": 14,
+                                      "icon": "minus",
+                                      "library": "lucide",
+                                      "fill": "$teal-dark"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "KaJsp",
+                                  "name": "Qty 1",
+                                  "fill": "$teal-dark",
+                                  "textGrowth": "fixed-width",
+                                  "width": 20,
+                                  "content": "1",
+                                  "textAlign": "center",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "MkHia",
+                                  "name": "Qty More",
+                                  "width": 32,
+                                  "height": 32,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "Q2HM5",
+                                      "name": "Qty Icon",
+                                      "width": 14,
+                                      "height": 14,
+                                      "icon": "plus",
+                                      "library": "lucide",
+                                      "fill": "$teal-dark"
+                                    }
+                                  ]
+                                }
+                              ]
                             },
                             {
-                              "type": "text",
-                              "id": "KaJsp",
-                              "name": "Qty 1",
-                              "fill": "$teal-dark",
-                              "content": "1",
-                              "fontFamily": "$font-sans",
-                              "fontSize": 14,
-                              "fontWeight": "500"
-                            },
-                            {
-                              "type": "text",
-                              "id": "lzgSx",
-                              "name": "Qty +",
-                              "fill": "$teal-dark",
-                              "content": "+",
-                              "fontFamily": "$font-sans",
-                              "fontSize": 14,
-                              "fontWeight": "500"
+                              "type": "frame",
+                              "id": "QDzII",
+                              "name": "Remove Button",
+                              "width": 32,
+                              "height": 32,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "RzCuj",
+                                  "name": "Remove Icon",
+                                  "width": 16,
+                                  "height": 16,
+                                  "icon": "trash-2",
+                                  "library": "lucide",
+                                  "fill": "#02636D99"
+                                }
+                              ]
                             }
                           ]
                         }
@@ -4759,39 +5201,9 @@
         },
         {
           "type": "frame",
-          "id": "ydMe4",
-          "x": 1560,
-          "y": 980,
-          "name": "Toast Quiz (propuesta)",
-          "width": 400,
-          "fill": "$white",
-          "cornerRadius": 12,
-          "stroke": "$stone-light",
-          "strokeWidth": 1,
-          "layout": "vertical",
-          "gap": 4,
-          "padding": 16,
-          "children": [
-            {
-              "type": "text",
-              "id": "FnHws",
-              "name": "Toast Text",
-              "fill": "$teal-dark",
-              "textGrowth": "fixed-width",
-              "width": "fill_container",
-              "content": "El test de color llegará muy pronto. Mientras tanto, reserva tu sesión de armocromía.",
-              "lineHeight": 1.6,
-              "fontFamily": "$font-sans",
-              "fontSize": 14,
-              "fontWeight": "normal"
-            }
-          ]
-        },
-        {
-          "type": "frame",
           "id": "f6Q7g",
           "x": 1560,
-          "y": 1136,
+          "y": 1436,
           "name": "Ficha Hover (estado)",
           "width": 568,
           "layout": "vertical",
@@ -4982,6 +5394,107 @@
               "fontFamily": "$font-sans",
               "fontSize": 14,
               "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "k1U2fW",
+          "x": 1560,
+          "y": 980,
+          "name": "Icono Cesta (estados)",
+          "width": 520,
+          "fill": "$stone-lightest",
+          "cornerRadius": 16,
+          "layout": "vertical",
+          "gap": 24,
+          "padding": 32,
+          "children": [
+            {
+              "type": "frame",
+              "id": "GbUlM",
+              "name": "Cesta vacía Grupo",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "X21F6",
+                  "name": "Cesta vacía Label",
+                  "fill": "$teal-dark",
+                  "content": "Cesta vacía",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 14,
+                  "fontWeight": "600"
+                },
+                {
+                  "id": "kj63n",
+                  "type": "ref",
+                  "ref": "D5qZHL",
+                  "name": "Toolbar Cesta vacía"
+                },
+                {
+                  "type": "text",
+                  "id": "m7jEEE",
+                  "name": "Cesta vacía Nota",
+                  "fill": "$text-muted",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "El icono es un enlace a la página Shop (es: /shop-armocromia, it: /it/shop-armocromia). Sin número.",
+                  "lineHeight": 1.5,
+                  "fontFamily": "$font-sans",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "D0L5Lf",
+              "name": "Cesta con productos Grupo",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "muvC7",
+                  "name": "Cesta con productos Label",
+                  "fill": "$teal-dark",
+                  "content": "Cesta con productos",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 14,
+                  "fontWeight": "600"
+                },
+                {
+                  "id": "lB40m",
+                  "type": "ref",
+                  "ref": "D5qZHL",
+                  "name": "Toolbar Cesta con productos",
+                  "descendants": {
+                    "s0uHB": {
+                      "enabled": true
+                    },
+                    "OysQq": {
+                      "content": "2"
+                    }
+                  }
+                },
+                {
+                  "type": "text",
+                  "id": "Fs2cW",
+                  "name": "Cesta con productos Nota",
+                  "fill": "$text-muted",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "El icono abre la cesta y muestra el número de artículos (9+ a partir de 10).",
+                  "lineHeight": 1.5,
+                  "fontFamily": "$font-sans",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
             }
           ]
         }

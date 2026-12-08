@@ -92,7 +92,18 @@ export default function PoliticaCookies() {
         <li>
           <strong>Redes sociales y WhatsApp:</strong> los enlaces a Instagram, TikTok, YouTube y WhatsApp
           te llevan a sus sitios o aplicaciones, que pueden instalar sus propias cookies según sus
-          políticas. Este sitio web no incrusta sus contenidos ni sus botones de seguimiento.
+          políticas. Este sitio web no incrusta sus botones de seguimiento.
+        </li>
+        <li>
+          <strong>Vídeo de YouTube:</strong> en la página Shop hay un vídeo de YouTube (Google Ireland
+          Limited). Hasta que pulsas play solo ves una imagen alojada en este sitio y no se envía
+          nada a YouTube. Al pulsar play, el vídeo se carga desde youtube-nocookie.com: tu navegador
+          comunica tu dirección IP a Google y YouTube puede guardar cookies o datos en tu navegador
+          según su{" "}
+          <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noreferrer">
+            política de privacidad
+          </a>
+          .
         </li>
       </ul>
 

@@ -406,7 +406,12 @@ export const es = {
         "Cada pieza está pensada para una de las cuatro estaciones y reúne los tonos que mejor la representan. No es una joya más: es tu paleta, en pequeño.",
       ],
       firma: "Barbara",
-      imgAlt: "Pulseras de armocromía de las cuatro estaciones",
+      video: {
+        title: "Joyas de armocromía hechas a mano: tu luz, en pequeño",
+        play: "Reproducir el vídeo: Joyas de armocromía hechas a mano (1 minuto)",
+        note: "Al pulsar play, el vídeo se carga desde YouTube.",
+        noteLink: "Más información",
+      },
     },
     ficha: {
       eyebrow: "La ficha de tu joya",
@@ -455,6 +460,7 @@ export const es = {
     viewCart: "Ver cesta",
     cart: {
       button: (count: number) => `Tu cesta (${count})`,
+      goShop: "Tu cesta está vacía: ir a la tienda",
       title: "Tu cesta",
       close: "Cerrar la cesta",
       empty: "Tu cesta está vacía.",
@@ -485,6 +491,5 @@ export const es = {
       quiz: "Descubre tu estación",
       armocromia: "Reserva tu armocromía",
     },
-    /** Toast dei pulsanti del test di colore (funzione non ancora disponibile). */
   },
 };

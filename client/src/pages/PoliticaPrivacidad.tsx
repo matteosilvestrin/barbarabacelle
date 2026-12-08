@@ -120,7 +120,9 @@ export default function PoliticaPrivacidad() {
       <p>
         Además, si nos escribes por WhatsApp, tus datos se tratan también conforme a la política de
         privacidad de WhatsApp (Meta). El sitio web carga sus tipografías desde Google Fonts, lo que
-        implica que tu dirección IP se comunica a Google.
+        implica que tu dirección IP se comunica a Google. Si reproduces el vídeo de la página Shop,
+        se carga desde YouTube (Google) y tu dirección IP se comunica a Google; antes de pulsar play
+        no se envía ningún dato.
       </p>
       {GA4_ID && (
         <p>

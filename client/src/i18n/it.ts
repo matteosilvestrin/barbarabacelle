@@ -387,7 +387,12 @@ export const it: Dict = {
         "Ogni pezzo è pensato per una delle quattro stagioni e riunisce i toni che la rappresentano meglio. Non è un gioiello qualsiasi: è la tua palette, in piccolo.",
       ],
       firma: "Barbara",
-      imgAlt: "Bracciali di armocromia delle quattro stagioni",
+      video: {
+        title: "Gioielli di armocromia fatti a mano: la tua luce, in piccolo",
+        play: "Riproduci il video: Gioielli di armocromia fatti a mano (1 minuto, in spagnolo)",
+        note: "Premendo play, il video viene caricato da YouTube.",
+        noteLink: "Maggiori informazioni",
+      },
     },
     ficha: {
       eyebrow: "La scheda del tuo gioiello",
@@ -436,6 +441,7 @@ export const it: Dict = {
     viewCart: "Vedi carrello",
     cart: {
       button: (count: number) => `Il tuo carrello (${count})`,
+      goShop: "Il tuo carrello è vuoto: vai allo shop",
       title: "Il tuo carrello",
       close: "Chiudi il carrello",
       empty: "Il tuo carrello è vuoto.",

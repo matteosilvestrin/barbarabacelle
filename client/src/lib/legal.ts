@@ -19,8 +19,8 @@ export const LEGAL = {
   // Date fisse (niente new Date() nel render: il sito è prerenderizzato).
   // La versione italiana è una traduzione di cortesia della versione spagnola: stessa data.
   actualizado: {
-    es: "21 de noviembre de 2026",
-    it: "21 novembre 2026",
+    es: "8 de diciembre de 2026",
+    it: "8 dicembre 2026",
   } satisfies Record<Lang, string>,
 };
 

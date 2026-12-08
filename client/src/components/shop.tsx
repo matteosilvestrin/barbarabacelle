@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
+import { Link } from "wouter";
 import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { PALETTES, type Season, type ShopProduct } from "@shared/shop";
@@ -172,18 +173,26 @@ export function CartButton() {
 }
 
 // Icona della cesta nell'header, accanto all'hamburger, con il numero di articoli in alto a destra.
-// Il numero compare solo dopo l'idratazione (la cesta del prerender è vuota).
+// Cesta vuota: link alla pagina Shop; con articoli: apre il pannello della cesta.
+// Il numero compare solo dopo l'idratazione (la cesta del prerender è vuota, quindi è un link).
 export function HeaderCartButton({ className = "" }: { className?: string }) {
-  const { t } = useI18n();
+  const { t, href } = useI18n();
   const { count } = useCart();
+  const cls = `relative flex h-full w-12 touch-manipulation items-center justify-center rounded-md ${className}`;
+  const icon = <ShoppingBag size={22} strokeWidth={1.75} aria-hidden="true" />;
+  if (count === 0) {
+    return (
+      <Link href={href("shop")} className={cls} aria-label={t.shop.cart.goShop}>
+        {icon}
+      </Link>
+    );
+  }
   return (
-    <button type="button" onClick={openCart} className={`relative flex h-full w-12 touch-manipulation items-center justify-center rounded-md ${className}`} aria-label={t.shop.cart.button(count)}>
-      <ShoppingBag size={22} strokeWidth={1.75} aria-hidden="true" />
-      {count > 0 && (
-        <span className="absolute left-1/2 top-1/2 ml-1 -mt-[22px] inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-teal px-1 text-[10px] font-semibold leading-none text-white" aria-hidden="true">
-          {count > 9 ? "9+" : count}
-        </span>
-      )}
+    <button type="button" onClick={openCart} className={cls} aria-label={t.shop.cart.button(count)}>
+      {icon}
+      <span className="absolute left-1/2 top-1/2 ml-1 -mt-[22px] inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-teal px-1 text-[10px] font-semibold leading-none text-white" aria-hidden="true">
+        {count > 9 ? "9+" : count}
+      </span>
     </button>
   );
 }
