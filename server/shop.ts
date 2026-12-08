@@ -3,7 +3,7 @@ import Stripe from "stripe";
 import { z } from "zod";
 import { SITE_URL } from "../shared/const";
 import { LANGS, pathFor, type Lang } from "../shared/routes";
-import { DELIVERIES, DELIVERY_OPTIONS, PICKUP_ADDRESS } from "../shared/shop";
+import { toShopDelivery, type ShopDelivery } from "../shared/shop";
 import { getTransporter, required } from "./contact";
 import { renderPedido } from "./email/templates";
 import { createRateLimiter } from "./rate-limit";
@@ -18,16 +18,17 @@ import { createRateLimiter } from "./rate-limit";
  *
  * Configurazione (vedi .env.example):
  *   STRIPE_SECRET_KEY          chiave segreta o con restrizioni (Checkout Sessions in scrittura,
- *                              Products e Prices in lettura). La stessa chiave serve al build per
- *                              leggere il catalogo (vite.config.ts).
+ *                              Products, Prices e Shipping Rates in lettura). La stessa chiave serve
+ *                              al build per leggere il catalogo e le tariffe (vite.config.ts).
  *   STRIPE_WEBHOOK_SECRET      firma dell'endpoint webhook (whsec_...)
  *   SHOP_REQUIRE_TERMS         "1" = casella obbligatoria per le condizioni di vendita nel Checkout
  *                              (l'URL delle condizioni va impostato nella dashboard di Stripe)
  *
  * Sicurezza: il browser manda solo ID di prezzo e quantità. Il server accetta solo il prezzo
  * predefinito (attivo) di un prodotto attivo, cioè quello mostrato dal sito, e l'importo lo decide Stripe.
- * Consegna: il browser manda solo la chiave (es | it | recogida); prezzi e nomi delle tariffe
- * stanno in DELIVERY_OPTIONS (shared/shop.ts).
+ * Consegna: il browser manda solo l'ID della tariffa di spedizione scelta (shr_...). Il server
+ * accetta solo tariffe attive dello shop (con metadata.pais, vedi shared/shop.ts) e ne prende
+ * importo, tempi e paese da Stripe.
  */
 
 let stripe: Stripe | null = null;
@@ -55,9 +56,23 @@ async function sellablePrices(client: Stripe): Promise<Map<string, string>> {
   return prices;
 }
 
+// Tariffe di spedizione dello shop (ID -> tariffa), rilette da Stripe ogni 5 minuti.
+let ratesCache: { at: number; rates: Map<string, { delivery: ShopDelivery; rate: Stripe.ShippingRate }> } | null = null;
+
+async function shopRates(client: Stripe) {
+  if (ratesCache && Date.now() - ratesCache.at < PRICES_TTL_MS) return ratesCache.rates;
+  const rates = new Map<string, { delivery: ShopDelivery; rate: Stripe.ShippingRate }>();
+  for await (const rate of client.shippingRates.list({ active: true, limit: 100 })) {
+    const delivery = toShopDelivery(rate);
+    if (delivery) rates.set(rate.id, { delivery, rate });
+  }
+  ratesCache = { at: Date.now(), rates };
+  return rates;
+}
+
 const checkoutSchema = z.object({
   idioma: z.enum(LANGS).optional().default("es"),
-  entrega: z.enum(DELIVERIES).optional().default("es"),
+  entrega: z.string().regex(/^shr_\w+$/),
   items: z
     .array(z.object({ price: z.string().regex(/^price_\w+$/), quantity: z.number().int().min(1).max(10) }))
     .min(1)
@@ -91,34 +106,44 @@ shopRouter.post("/api/checkout", express.json({ limit: "20kb" }), async (req, re
   for (const item of items) quantities.set(item.price, Math.min(10, (quantities.get(item.price) || 0) + item.quantity));
 
   try {
-    const sellable = await sellablePrices(client);
-    if (Array.from(quantities.keys()).some((price) => !sellable.has(price))) {
+    const [sellable, rates] = await Promise.all([sellablePrices(client), shopRates(client)]);
+    const chosen = rates.get(entrega);
+    if (!chosen || Array.from(quantities.keys()).some((price) => !sellable.has(price))) {
       return res.status(400).json({ error: "invalid" });
     }
+    const { delivery, rate } = chosen;
     const shopUrl = `${baseUrl(req)}${pathFor("shop", idioma)}`;
     const graciasUrl = `${baseUrl(req)}${pathFor("shopGracias", idioma)}`;
     // Una sola tariffa, quella scelta nella cesta, e un solo paese per l'indirizzo: così
     // l'indirizzo corrisponde sempre alla tariffa pagata. Il ritiro non chiede indirizzo.
-    const option = DELIVERY_OPTIONS[entrega];
+    // La tariffa è ricreata dai dati di Stripe (shipping_rate_data) per avere il nome nella
+    // lingua della pagina nel Checkout e nella ricevuta.
+    const metadata = { idioma, entrega: rate.id, ...(delivery.country ? {} : { recogida: delivery.address || delivery.name.es }) };
     const session = await client.checkout.sessions.create({
       mode: "payment",
       locale: idioma,
       line_items: Array.from(quantities).map(([price, quantity]) => ({ price, quantity })),
       success_url: `${graciasUrl}?pedido=ok`,
       cancel_url: `${shopUrl}?pedido=cancelado#joyas`,
-      ...(option.country ? { shipping_address_collection: { allowed_countries: [option.country] } } : {}),
+      ...(delivery.country
+        ? {
+            shipping_address_collection: {
+              allowed_countries: [delivery.country as Stripe.Checkout.SessionCreateParams.ShippingAddressCollection.AllowedCountry],
+            },
+          }
+        : {}),
       shipping_options: [
         {
           shipping_rate_data: {
             type: "fixed_amount",
-            display_name: option.name[idioma],
-            fixed_amount: { amount: option.amount, currency: "eur" },
-            tax_behavior: "inclusive",
-            ...(option.days
+            display_name: delivery.name[idioma],
+            fixed_amount: { amount: delivery.amount, currency: delivery.currency },
+            ...(rate.tax_behavior ? { tax_behavior: rate.tax_behavior } : {}),
+            ...(rate.delivery_estimate
               ? {
                   delivery_estimate: {
-                    minimum: { unit: "business_day" as const, value: option.days[0] },
-                    maximum: { unit: "business_day" as const, value: option.days[1] },
+                    ...(rate.delivery_estimate.minimum ? { minimum: rate.delivery_estimate.minimum } : {}),
+                    ...(rate.delivery_estimate.maximum ? { maximum: rate.delivery_estimate.maximum } : {}),
                   },
                 }
               : {}),
@@ -127,8 +152,8 @@ shopRouter.post("/api/checkout", express.json({ limit: "20kb" }), async (req, re
       ],
       phone_number_collection: { enabled: true },
       ...(process.env.SHOP_REQUIRE_TERMS === "1" ? { consent_collection: { terms_of_service: "required" as const } } : {}),
-      metadata: { idioma, entrega },
-      payment_intent_data: { metadata: { idioma, entrega } },
+      metadata,
+      payment_intent_data: { metadata },
     });
     if (!session.url) throw new Error("sessione senza url");
     res.json({ url: session.url });
@@ -182,7 +207,7 @@ async function notifyOrder(client: Stripe, sessionId: string) {
 
   const shipping = session.collected_information?.shipping_details;
   const address = shipping?.address;
-  const direccion = session.metadata?.entrega === "recogida" ? [`Recogida en tienda: ${PICKUP_ADDRESS}`] : [
+  const direccion = session.metadata?.recogida ? [`Recogida en tienda: ${session.metadata.recogida}`] : [
     shipping?.name,
     address?.line1,
     address?.line2,

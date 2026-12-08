@@ -1,10 +1,18 @@
 import { useSyncExternalStore } from "react";
 import type { Lang } from "@shared/routes";
-import type { Delivery, ShopProduct } from "@shared/shop";
+import type { ShopCatalog, ShopDelivery, ShopProduct } from "@shared/shop";
 
 // Catalogo letto da Stripe al build (vite.config.ts): niente chiamate a Stripe dal browser.
-declare const __SHOP_CATALOG__: ShopProduct[];
-export const CATALOG: ShopProduct[] = typeof __SHOP_CATALOG__ !== "undefined" ? __SHOP_CATALOG__ : [];
+declare const __SHOP_CATALOG__: ShopCatalog;
+const SHOP: ShopCatalog = typeof __SHOP_CATALOG__ !== "undefined" ? __SHOP_CATALOG__ : { products: [], deliveries: [] };
+export const CATALOG: ShopProduct[] = SHOP.products;
+/** Opzioni di consegna (tariffe di spedizione in Stripe), nell'ordine della cesta. */
+export const DELIVERY_OPTIONS: ShopDelivery[] = SHOP.deliveries;
+
+/** Opzione proposta all'apertura della cesta: spedizione nel paese della lingua della pagina, altrimenti la prima. */
+export function defaultDelivery(lang: Lang): ShopDelivery | undefined {
+  return DELIVERY_OPTIONS.find((d) => d.country === lang.toUpperCase()) ?? DELIVERY_OPTIONS[0];
+}
 
 const BY_PRICE = new Map(CATALOG.map((p) => [p.priceId, p]));
 export const productByPrice = (priceId: string) => BY_PRICE.get(priceId);
@@ -132,7 +140,7 @@ export function useCartOpen(): boolean {
 }
 
 /** Crea la sessione di Stripe Checkout e porta il browser al pagamento. */
-export async function startCheckout(lang: Lang, entrega: Delivery): Promise<"ok" | "error" | "not_configured"> {
+export async function startCheckout(lang: Lang, entrega: string): Promise<"ok" | "error" | "not_configured"> {
   try {
     const res = await fetch("/api/checkout", {
       method: "POST",

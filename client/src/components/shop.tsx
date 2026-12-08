@@ -3,9 +3,9 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Link } from "wouter";
 import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
-import { DELIVERIES, DELIVERY_OPTIONS, PALETTES, PICKUP_ADDRESS, type Delivery, type Season, type ShopProduct } from "@shared/shop";
+import { PALETTES, type Season, type ShopProduct } from "@shared/shop";
 import { useI18n } from "@/i18n";
-import { MAX_QTY, cartActions, formatPrice, openCart, setCartOpen, startCheckout, useCart, useCartOpen } from "@/lib/shop";
+import { DELIVERY_OPTIONS, MAX_QTY, cartActions, defaultDelivery, formatPrice, openCart, setCartOpen, startCheckout, useCart, useCartOpen } from "@/lib/shop";
 
 /* ---------- Pallini della palette ---------- */
 export function Swatches({ season, size = 16, gap = 6, label }: { season: Season; size?: number; gap?: number; label?: string }) {
@@ -205,13 +205,16 @@ export function CartSheet() {
   const c = t.shop.cart;
   const { items, subtotal } = useCart();
   const [sending, setSending] = useState(false);
-  // Default per lingua della pagina; la cliente può cambiarla (es. italiana che spedisce in Spagna).
-  const [entrega, setEntrega] = useState<Delivery>(lang === "it" ? "it" : "es");
-  const shipping = DELIVERY_OPTIONS[entrega].amount;
+  // Opzioni = tariffe di spedizione in Stripe (lette al build). Default: spedizione nel paese della
+  // lingua della pagina; la cliente può cambiarla (es. italiana che spedisce in Spagna).
+  const [entrega, setEntrega] = useState(() => defaultDelivery(lang)?.id ?? "");
+  const delivery = DELIVERY_OPTIONS.find((d) => d.id === entrega);
+  const shipping = delivery?.amount ?? 0;
 
   async function checkout() {
+    if (!delivery) return;
     setSending(true);
-    const result = await startCheckout(lang, entrega);
+    const result = await startCheckout(lang, delivery.id);
     // Con "ok" il browser sta già andando su Stripe: il pulsante resta disattivato.
     if (result === "ok") return;
     setSending(false);
@@ -275,32 +278,31 @@ export function CartSheet() {
           )}
 
           <div className="h-px bg-stone-light" />
-          {items.length > 0 && (
+          {items.length > 0 && DELIVERY_OPTIONS.length > 0 && (
             <fieldset className="flex flex-col gap-2 text-teal-dark">
               <legend className="mb-2 text-[0.8125rem] font-semibold uppercase tracking-[0.12em]">{c.delivery}</legend>
-              {DELIVERIES.map((key) => {
-                const option = DELIVERY_OPTIONS[key];
-                return (
-                  <label key={key} className="flex cursor-pointer items-start gap-3 text-[0.95rem]">
-                    <input
-                      type="radio"
-                      name="entrega"
-                      value={key}
-                      checked={entrega === key}
-                      onChange={() => setEntrega(key)}
-                      className="mt-1 size-4 shrink-0 accent-teal"
-                    />
-                    <span className="flex min-w-0 flex-1 flex-col">
-                      <span>{option.name[lang]}</span>
-                      {key === "recogida" && <span className="text-[0.8125rem] text-teal-dark/80">{PICKUP_ADDRESS}</span>}
-                    </span>
-                    <span className="shrink-0 font-medium">{option.amount ? formatPrice(option.amount, lang) : c.free}</span>
-                  </label>
-                );
-              })}
-              {entrega === "recogida" && <p className="text-[0.8125rem] text-teal-dark/80">{c.pickupNote}</p>}
+              {DELIVERY_OPTIONS.map((option) => (
+                <label key={option.id} className="flex cursor-pointer items-start gap-3 text-[0.95rem]">
+                  <input
+                    type="radio"
+                    name="entrega"
+                    value={option.id}
+                    checked={entrega === option.id}
+                    onChange={() => setEntrega(option.id)}
+                    className="mt-1 size-4 shrink-0 accent-teal"
+                  />
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <span>{option.name[lang]}</span>
+                    {option.address && <span className="text-[0.8125rem] text-teal-dark/80">{option.address}</span>}
+                  </span>
+                  <span className="shrink-0 font-medium">{option.amount ? formatPrice(option.amount, lang, option.currency) : c.free}</span>
+                </label>
+              ))}
+              {delivery && !delivery.country && <p className="text-[0.8125rem] text-teal-dark/80">{c.pickupNote}</p>}
             </fieldset>
           )}
+          {/* Nessuna tariffa di spedizione in Stripe: niente pagamento online. */}
+          {items.length > 0 && DELIVERY_OPTIONS.length === 0 && <p className="text-[0.95rem] text-teal-dark/80">{c.notConfigured}</p>}
           <dl className="flex flex-col gap-1 text-teal-dark">
             <div className="flex items-baseline justify-between">
               <dt>{c.subtotal}</dt>
@@ -317,7 +319,7 @@ export function CartSheet() {
               <dd className="text-xl font-semibold">{formatPrice(items.length ? subtotal + shipping : 0, lang)}</dd>
             </div>
           </dl>
-          <button type="button" onClick={checkout} disabled={!items.length || sending} className="btn-primary w-full">
+          <button type="button" onClick={checkout} disabled={!items.length || !delivery || sending} className="btn-primary w-full">
             {sending ? c.redirecting : c.checkout}
           </button>
           {/* Fuori dallo shop "Seguir comprando" porta ai gioielli; nello shop chiude il pannello. */}

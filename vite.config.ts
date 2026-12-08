@@ -3,21 +3,22 @@ import react from "@vitejs/plugin-react";
 import fs from "node:fs";
 import path from "path";
 import { defineConfig, loadEnv } from "vite";
-import { fetchCatalog, type ShopProduct } from "./shared/shop";
+import { fetchCatalog, type ShopCatalog } from "./shared/shop";
 
 const plugins = [react(), tailwindcss()];
 
-// Catalogo dello shop letto da Stripe (STRIPE_SECRET_KEY) e iniettato come __SHOP_CATALOG__.
-// Il build del client lo salva in dist/shop-catalog.json e il build SSR del prerender
-// (scripts/prerender.mjs, processo separato) riusa quel file: stesso catalogo nell'HTML
-// statico e nel JavaScript, quindi l'idratazione combacia.
+// Catalogo dello shop (prodotti e tariffe di spedizione) letto da Stripe (STRIPE_SECRET_KEY)
+// e iniettato come __SHOP_CATALOG__. Il build del client lo salva in dist/shop-catalog.json e
+// il build SSR del prerender (scripts/prerender.mjs, processo separato) riusa quel file:
+// stesso catalogo nell'HTML statico e nel JavaScript, quindi l'idratazione combacia.
 const CATALOG_CACHE = path.resolve(import.meta.dirname, "dist", "shop-catalog.json");
+const EMPTY_CATALOG: ShopCatalog = { products: [], deliveries: [] };
 
-async function loadCatalog(key: string, command: string, isSsrBuild: boolean): Promise<ShopProduct[]> {
+async function loadCatalog(key: string, command: string, isSsrBuild: boolean): Promise<ShopCatalog> {
   if (command === "build" && isSsrBuild && fs.existsSync(CATALOG_CACHE)) {
     return JSON.parse(fs.readFileSync(CATALOG_CACHE, "utf8"));
   }
-  const save = (catalog: ShopProduct[]) => {
+  const save = (catalog: ShopCatalog) => {
     if (command !== "build") return catalog;
     fs.mkdirSync(path.dirname(CATALOG_CACHE), { recursive: true });
     fs.writeFileSync(CATALOG_CACHE, JSON.stringify(catalog));
@@ -25,17 +26,20 @@ async function loadCatalog(key: string, command: string, isSsrBuild: boolean): P
   };
   if (!key) {
     console.warn("[shop] STRIPE_SECRET_KEY non impostata: lo shop viene costruito senza prodotti.");
-    return save([]);
+    return save(EMPTY_CATALOG);
   }
   try {
     const catalog = await fetchCatalog(key);
-    console.log(`[shop] ${catalog.length} prodotti letti da Stripe.`);
+    console.log(`[shop] ${catalog.products.length} prodotti e ${catalog.deliveries.length} tariffe di spedizione letti da Stripe.`);
+    if (catalog.products.length && !catalog.deliveries.length) {
+      console.warn("[shop] nessuna tariffa di spedizione attiva con metadata.pais in Stripe: il pagamento resta disattivato.");
+    }
     return save(catalog);
   } catch (error) {
     // In build un errore blocca il deploy (meglio del sito con lo shop vuoto); in dev si prosegue.
     if (command === "build") throw error;
     console.warn(`[shop] catalogo non letto da Stripe, shop vuoto in dev: ${String(error)}`);
-    return [];
+    return EMPTY_CATALOG;
   }
 }
 

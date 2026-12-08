@@ -41,46 +41,84 @@ export type ShopProduct = {
 };
 
 /* ---------- Consegna ---------- */
-// La cliente la sceglie nella cesta; il server crea le tariffe nel Checkout (shipping_rate_data),
-// quindi non servono tariffe in Stripe. Spedizioni con Correos (Paq Ligero / Paq Light Internacional).
-// "recogida" = ritiro gratuito in negozio ad Alicante, senza indirizzo di spedizione.
-export const DELIVERIES = ["es", "it", "recogida"] as const;
-export type Delivery = (typeof DELIVERIES)[number];
+// Le opzioni di consegna sono le tariffe di spedizione attive in Stripe (Catalogo prodotti >
+// Costi di spedizione), gestite da Barbara dalla dashboard e lette al build insieme ai prodotti.
+// La cliente sceglie nella cesta; il server rilegge la tariffa da Stripe e la usa nel Checkout.
+//
+// Convenzioni delle tariffe in Stripe:
+//   display_name           nome in spagnolo (cesta, Checkout e ricevuta)
+//   importo fisso in EUR   prezzo IVA inclusa (comportamento fiscale "inclusive"); 0 = "Gratis"
+//   tempi di consegna      facoltativi, mostrati nel Checkout
+//   metadata.pais          codice ISO del paese di spedizione (ES, IT, FR...): il Checkout accetta
+//                          solo indirizzi di quel paese. "recogida" = ritiro, nessun indirizzo.
+//                          Facoltativo: senza, il paese si ricava dal nome (vedi NAME_RULES:
+//                          "Recogida..." = ritiro, "...España..." = ES, "...Italia..." = IT).
+//                          Se non si ricava nemmeno dal nome, la tariffa non va sul sito.
+//   metadata.direccion     solo per "recogida": indirizzo del ritiro (cesta e notifica dell'ordine)
+//   metadata.name_it       nome per le pagine /it e per il Checkout in italiano
+//   metadata.orden         facoltativo, ordine nella cesta (1, 2, 3...); senza, dopo quelle con orden:
+//                          prima le spedizioni per prezzo, poi il ritiro
 
-export const PICKUP_ADDRESS = "Splendida Cosmetic Center, Pl. del Papa Juan Pablo II, 11, 03005 Alicante";
-
-export const DELIVERY_OPTIONS: Record<
-  Delivery,
-  {
-    /** Centesimi di euro, IVA inclusa. */
-    amount: number;
-    /** Unico paese accettato per l'indirizzo; null = ritiro, nessun indirizzo. */
-    country: "ES" | "IT" | null;
-    /** Giorni lavorativi stimati (mostrati nel Checkout). */
-    days: [number, number] | null;
-    /** Nome della tariffa nel Checkout, nella ricevuta di Stripe e nella cesta. */
-    name: Record<"es" | "it", string>;
-  }
-> = {
-  es: {
-    amount: 590,
-    country: "ES",
-    days: [2, 5],
-    name: { es: "Envío a España con seguimiento (Correos)", it: "Spedizione in Spagna con tracciamento (Correos)" },
-  },
-  it: {
-    amount: 890,
-    country: "IT",
-    days: [5, 10],
-    name: { es: "Envío a Italia con seguimiento (Correos)", it: "Spedizione in Italia con tracciamento (Correos)" },
-  },
-  recogida: {
-    amount: 0,
-    country: null,
-    days: null,
-    name: { es: "Recogida en Alicante (Splendida Cosmetic Center)", it: "Ritiro ad Alicante (Splendida Cosmetic Center)" },
-  },
+export type ShopDelivery = {
+  /** ID della tariffa in Stripe (shr_...). */
+  id: string;
+  /** Centesimi, IVA inclusa. */
+  amount: number;
+  currency: string;
+  /** Paese dell'indirizzo di spedizione; null = ritiro, nessun indirizzo. */
+  country: string | null;
+  /** Indirizzo del ritiro (solo con country null). */
+  address: string | null;
+  name: { es: string; it: string };
+  order: number;
 };
+
+export type ShopCatalog = { products: ShopProduct[]; deliveries: ShopDelivery[] };
+
+export type StripeShippingRate = {
+  id: string;
+  active: boolean;
+  display_name: string | null;
+  type: string;
+  fixed_amount?: { amount: number; currency: string } | null;
+  metadata: Record<string, string>;
+};
+
+// Paese ricavato dal nome della tariffa quando manca metadata.pais (la dashboard di Stripe
+// crea le tariffe senza metadata). La prima regola che corrisponde vince.
+const NAME_RULES: [RegExp, string][] = [
+  [/recogida|ritiro/i, "recogida"],
+  [/españa|spagna/i, "ES"],
+  [/italia/i, "IT"],
+  [/francia/i, "FR"],
+  [/portugal|portogallo/i, "PT"],
+  [/alemania|germania/i, "DE"],
+];
+
+/** Converte una tariffa Stripe; null se non è per lo shop (inattiva, paese non riconosciuto, non a importo fisso). */
+export function toShopDelivery(r: StripeShippingRate): ShopDelivery | null {
+  const m = r.metadata || {};
+  const pais = (m.pais || NAME_RULES.find(([re]) => re.test(r.display_name || ""))?.[1] || "").trim();
+  const pickup = pais.toLowerCase() === "recogida";
+  if (!r.active || r.type !== "fixed_amount" || !r.fixed_amount || !r.display_name) return null;
+  if (!pickup && !/^[A-Za-z]{2}$/.test(pais)) return null;
+  const order = Number.parseInt(m.orden || "", 10);
+  return {
+    id: r.id,
+    amount: r.fixed_amount.amount,
+    currency: r.fixed_amount.currency,
+    country: pickup ? null : pais.toUpperCase(),
+    address: pickup ? (m.direccion || "").trim() || null : null,
+    name: { es: r.display_name, it: m.name_it || r.display_name },
+    // Senza orden: prima le spedizioni (per prezzo), poi il ritiro.
+    order: Number.isFinite(order) ? order : pickup ? 2_000_000 : 1_000_000,
+  };
+}
+
+/** Ordine della cesta: metadata.orden, poi prezzo, poi nome. */
+export function sortDeliveries(list: ShopDelivery[]): ShopDelivery[] {
+  return [...list].sort((a, b) => a.order - b.order || a.amount - b.amount || a.name.es.localeCompare(b.name.es, "es"));
+}
 
 /** Le sette tinte di ogni stagione (dal design, uguali sulla ficha e nel catalogo). */
 export const PALETTES: Record<Season, string[]> = {
@@ -143,27 +181,37 @@ export function sortCatalog(products: ShopProduct[]): ShopProduct[] {
   );
 }
 
-/**
- * Legge dall'API di Stripe i prodotti attivi con un prezzo predefinito attivo.
- * Basta una chiave con restrizioni in sola lettura su Products e Prices.
- */
-export async function fetchCatalog(secretKey: string): Promise<ShopProduct[]> {
-  const products: ShopProduct[] = [];
+/** Tutti gli elementi attivi di una lista dell'API di Stripe (paginata). */
+async function listAll<T extends { id: string }>(secretKey: string, resource: string, extra: Record<string, string> = {}): Promise<T[]> {
+  const items: T[] = [];
   let startingAfter = "";
   for (let page = 0; page < 20; page++) {
-    const params = new URLSearchParams({ active: "true", limit: "100", "expand[]": "data.default_price" });
+    const params = new URLSearchParams({ active: "true", limit: "100", ...extra });
     if (startingAfter) params.set("starting_after", startingAfter);
-    const res = await fetch(`https://api.stripe.com/v1/products?${params}`, {
+    const res = await fetch(`https://api.stripe.com/v1/${resource}?${params}`, {
       headers: { Authorization: `Bearer ${secretKey}` },
     });
     if (!res.ok) throw new Error(`Stripe ${res.status}: ${(await res.text()).slice(0, 200)}`);
-    const body = (await res.json()) as { data: StripeProduct[]; has_more: boolean };
-    for (const p of body.data) {
-      const product = toShopProduct(p);
-      if (product) products.push(product);
-    }
+    const body = (await res.json()) as { data: T[]; has_more: boolean };
+    items.push(...body.data);
     if (!body.has_more || !body.data.length) break;
     startingAfter = body.data[body.data.length - 1].id;
   }
-  return sortCatalog(products);
+  return items;
+}
+
+/**
+ * Legge dall'API di Stripe i prodotti attivi con un prezzo predefinito attivo e le tariffe
+ * di spedizione dello shop. Basta una chiave con restrizioni in sola lettura su Products,
+ * Prices e Shipping Rates.
+ */
+export async function fetchCatalog(secretKey: string): Promise<ShopCatalog> {
+  const [products, rates] = await Promise.all([
+    listAll<StripeProduct>(secretKey, "products", { "expand[]": "data.default_price" }),
+    listAll<StripeShippingRate>(secretKey, "shipping_rates"),
+  ]);
+  return {
+    products: sortCatalog(products.flatMap((p) => toShopProduct(p) ?? [])),
+    deliveries: sortDeliveries(rates.flatMap((r) => toShopDelivery(r) ?? [])),
+  };
 }
