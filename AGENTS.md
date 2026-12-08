@@ -17,7 +17,7 @@ Sito web di **Bárbara Bacelle**, consulente di imagen personal ad Alicante (con
 - **framer-motion** è nelle dipendenze ma non risulta usato fuori da `components/ui/`
 - **sonner** per i toast
 - **Express 4** in `server/index.ts`, bundle con **esbuild**
-- **pnpm 10** come gestore pacchetti (`packageManager` in `package.json`), con `node-linker=hoisted` in `.npmrc`: su Plesk, dopo `git-auto-deploy.sh`, l'estensione Node.js esegue anche `npm install`, che va in crash su un `node_modules` nel layout isolato di pnpm. Non togliere `.npmrc` e non aggiungere dipendenze con peer dependency incompatibili (npm fallisce con `ERESOLVE` dove pnpm dà solo un warning)
+- **pnpm** come gestore pacchetti (`packageManager` in `package.json`: pnpm 10.34.9). Le impostazioni di pnpm (`overrides`, `nodeLinker: hoisted`, `confirmModulesPurge`) stanno in `pnpm-workspace.yaml`, **non** nel campo `"pnpm"` di `package.json` né in `.npmrc`: su Plesk l'estensione Node.js reinstalla le dipendenze con un suo pnpm 11+, che non legge più quelle posizioni e con un lockfile non corrispondente fallisce (`ERR_PNPM_LOCKFILE_CONFIG_MISMATCH`). Il lockfile deve funzionare con `pnpm install --frozen-lockfile` sia con la versione fissata sia con pnpm 11/12. Niente `patchedDependencies` (la patch di wouter del template è stata tolta l'8 dicembre 2026) e niente dipendenze con peer dependency incompatibili
 
 ## Comandi
 
@@ -79,8 +79,6 @@ shared/
   const.ts              # costanti condivise
   routes.ts             # PAGES: path di ogni pagina per lingua; pathFor, langOf, pageOf, HREFLANG, OG_LOCALE
   shop.ts               # modello del catalogo (ShopProduct), stagioni, palette, lettura da Stripe
-patches/
-  wouter@3.7.1.patch    # patch applicata a wouter via pnpm.patchedDependencies
 ```
 
 ## Route
@@ -189,5 +187,5 @@ Fatti già completati:
 ## Ambiente di sviluppo
 
 - Sistema: Windows 11, shell primaria PowerShell, con Git Bash disponibile.
-- Node 24 e pnpm 10.4.1 (via Corepack).
+- Node 24 e pnpm 10.34.9 (via Corepack, da `packageManager`).
 - Il server di produzione può essere avviato in background, ma va fermato a mano alla fine della sessione.

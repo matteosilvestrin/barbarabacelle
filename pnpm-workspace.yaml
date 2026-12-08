@@ -1,0 +1,12 @@
+# Impostazioni di pnpm. Stanno qui e non in package.json ("pnpm") o in .npmrc,
+# perché pnpm 11+ (quello che l'estensione Node.js di Plesk usa per installare
+# le dipendenze) non legge più quelle posizioni e il lockfile non corrisponderebbe.
+
+overrides:
+  tailwindcss>nanoid: 3.3.7
+
+# node_modules "piatto" come quello di npm.
+nodeLinker: hoisted
+
+# Deploy senza terminale: se il layout cambia, pnpm ricrea node_modules senza chiedere.
+confirmModulesPurge: false
