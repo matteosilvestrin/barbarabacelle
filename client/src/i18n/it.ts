@@ -466,6 +466,5 @@ export const it: Dict = {
       quiz: "Scopri la tua stagione",
       armocromia: "Prenota la tua armocromia",
     },
-    quizSoon: "Il test del colore arriverà molto presto. Nel frattempo, prenota la tua sessione di armocromia.",
   },
 };

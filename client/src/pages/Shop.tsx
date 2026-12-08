@@ -22,16 +22,13 @@ const BODY = "text-teal-dark/80 md:text-lg leading-8";
 const JOYAS = CATALOG.filter((p) => p.categoria);
 const OTROS = CATALOG.filter((p) => !p.categoria);
 
-// Il test di colore non esiste ancora: i pulsanti mostrano un avviso (testo concordato nel design).
-function useQuizSoon() {
-  const { t } = useI18n();
-  return () => toast(t.shop.quizSoon);
-}
+// Test di colore: Google Form di Barbara, aperto in una nuova scheda.
+const QUIZ_URL = "https://forms.gle/44AB9X5FELEpv1gM7";
+const QUIZ_LINK = { href: QUIZ_URL, target: "_blank", rel: "noopener noreferrer" } as const;
 
 function Hero() {
   const { t } = useI18n();
   const c = t.shop.hero;
-  const quizSoon = useQuizSoon();
   return (
     <section className="relative">
       <div className="grid lg:grid-cols-2 items-stretch">
@@ -45,7 +42,7 @@ function Hero() {
             <p className={`mt-8 ${BODY}`}>{c.text}</p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="#joyas" className="btn-primary">{c.cta}</a>
-              <button type="button" onClick={quizSoon} className="btn-secondary">{c.quiz}</button>
+              <a {...QUIZ_LINK} className="btn-secondary">{c.quiz}</a>
             </div>
           </div>
         </div>
@@ -162,7 +159,6 @@ function Catalogo() {
 function TuEstacion() {
   const { t, href } = useI18n();
   const c = t.shop.tuEstacion;
-  const quizSoon = useQuizSoon();
   return (
     <section className="bg-teal-lightest">
       <div className="container-brand py-20 md:py-24 text-center max-w-3xl mx-auto">
@@ -170,7 +166,7 @@ function TuEstacion() {
           <h2 className={SECTION_TITLE}>{c.title}</h2>
           <p className={`mt-6 ${BODY}`}>{c.text}</p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <button type="button" onClick={quizSoon} className="btn-primary">{c.quiz}</button>
+            <a {...QUIZ_LINK} className="btn-primary">{c.quiz}</a>
             <a href={href("servicios", "armocromia")} className="btn-secondary">{c.armocromia}</a>
           </div>
         </Reveal>

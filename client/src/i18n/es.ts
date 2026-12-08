@@ -486,6 +486,5 @@ export const es = {
       armocromia: "Reserva tu armocromía",
     },
     /** Toast dei pulsanti del test di colore (funzione non ancora disponibile). */
-    quizSoon: "El test de color llegará muy pronto. Mientras tanto, reserva tu sesión de armocromía.",
   },
 };
