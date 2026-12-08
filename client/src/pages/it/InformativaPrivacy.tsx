@@ -122,8 +122,8 @@ export default function InformativaPrivacy() {
       <p>
         Inoltre, se ci scrivi su WhatsApp, i tuoi dati sono trattati anche secondo l'informativa sulla
         privacy di WhatsApp (Meta). Il sito web carica i caratteri tipografici da Google Fonts: per
-        questo il tuo indirizzo IP viene comunicato a Google. Se riproduci il video della pagina
-        Shop, viene caricato da YouTube (Google) e il tuo indirizzo IP viene comunicato a Google;
+        questo il tuo indirizzo IP viene comunicato a Google. Se riproduci un video del negozio (pagina
+        Shop e pagina di ringraziamento dopo l'acquisto), viene caricato da YouTube (Google) e il tuo indirizzo IP viene comunicato a Google;
         prima di premere play non viene inviato alcun dato.
       </p>
       {GA4_ID && (

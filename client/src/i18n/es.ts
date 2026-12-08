@@ -382,6 +382,11 @@ export const es = {
     cta: "Reserva una primera consulta y descubramos juntas cómo empezar este camino.",
   },
 
+  youtube: {
+    note: "Al pulsar play, el vídeo se carga desde YouTube.",
+    noteLink: "Más información",
+  },
+
   shop: {
     seo: {
       title: "Joyas de armocromía | Shop Barbara Bacelle",
@@ -409,8 +414,6 @@ export const es = {
       video: {
         title: "Joyas de armocromía hechas a mano: tu luz, en pequeño",
         play: "Reproducir el vídeo: Joyas de armocromía hechas a mano (1 minuto)",
-        note: "Al pulsar play, el vídeo se carga desde YouTube.",
-        noteLink: "Más información",
       },
     },
     ficha: {
@@ -489,6 +492,45 @@ export const es = {
       title: "¿Aún no conoces tu estación?",
       text: "Haz el test de color en dos minutos o, si prefieres una respuesta precisa, reserva tu sesión de armocromía conmigo.",
       quiz: "Descubre tu estación",
+      armocromia: "Reserva tu armocromía",
+    },
+  },
+  shopGracias: {
+    seo: {
+      title: "Gracias por tu compra | Shop Barbara Bacelle",
+      description:
+        "Tu pedido de joyas de armocromía está confirmado. Recibirás el resumen por email y te avisaré cuando tu joya salga hacia ti.",
+    },
+    hero: {
+      title: "Gracias por tu compra",
+      script: "tu color ya está en camino.",
+      text: "He recibido tu pedido. En unos minutos te llegará un email con el resumen y el recibo de pago. Te escribiré cuando tu joya salga hacia ti.",
+      spam: "Revisa también la carpeta de spam o promociones.",
+      imgAlt: "Cuatro pulseras de armocromía sobre mármol blanco",
+    },
+    video: {
+      eyebrow: "Un mensaje para ti",
+      title: "Gracias de corazón",
+      text: "Te cuento cómo nace cada pieza y cómo combinarla con lo que ya tienes en tu armario para sacarle el máximo partido a tu paleta.",
+      videoTitle: "Gracias de corazón | Joyas de armocromía hechas a mano",
+      play: "Reproducir el vídeo: Gracias de corazón",
+    },
+    pasos: {
+      eyebrow: "Próximos pasos",
+      title: "¿Qué pasa ahora?",
+      items: [
+        { title: "Confirmación", text: "Recibes por email el resumen de tu pedido y el recibo de pago." },
+        { title: "Preparo tu joya", text: "Reviso y empaqueto cada pieza a mano, con los tonos de tu estación." },
+        { title: "Envío", text: "Cuando sale, te escribo con los datos del envío para que puedas seguirlo." },
+      ],
+    },
+    paleta: {
+      eyebrow: "Completa tu paleta",
+      title: "Collar y pulsera, mejor juntos",
+      text: "Cada estación tiene su conjunto. Descubre la pieza que te falta para llevar tu paleta completa.",
+      tileAria: (season: string) => `Joyas de la estación ${season}`,
+      tileAlt: (season: string) => `Collar y pulsera de la paleta ${season}`,
+      shop: "Volver al shop",
       armocromia: "Reserva tu armocromía",
     },
   },

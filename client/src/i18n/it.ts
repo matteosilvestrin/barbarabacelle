@@ -363,6 +363,11 @@ export const it: Dict = {
   },
 
   // Testi dello shop tradotti il 6 dicembre 2026, non ancora revisionati.
+  youtube: {
+    note: "Premendo play, il video viene caricato da YouTube.",
+    noteLink: "Maggiori informazioni",
+  },
+
   shop: {
     seo: {
       title: "Gioielli di armocromia | Shop Barbara Bacelle",
@@ -390,8 +395,6 @@ export const it: Dict = {
       video: {
         title: "Gioielli di armocromia fatti a mano: la tua luce, in piccolo",
         play: "Riproduci il video: Gioielli di armocromia fatti a mano (1 minuto, in spagnolo)",
-        note: "Premendo play, il video viene caricato da YouTube.",
-        noteLink: "Maggiori informazioni",
       },
     },
     ficha: {
@@ -470,6 +473,45 @@ export const it: Dict = {
       title: "Non conosci ancora la tua stagione?",
       text: "Fai il test del colore in due minuti oppure, se preferisci una risposta precisa, prenota la tua sessione di armocromia con me.",
       quiz: "Scopri la tua stagione",
+      armocromia: "Prenota la tua armocromia",
+    },
+  },
+  shopGracias: {
+    seo: {
+      title: "Grazie per il tuo acquisto | Shop Barbara Bacelle",
+      description:
+        "Il tuo ordine di gioielli di armocromia è confermato. Riceverai il riepilogo via email e ti avviserò quando il tuo gioiello partirà.",
+    },
+    hero: {
+      title: "Grazie per il tuo acquisto",
+      script: "il tuo colore è già in viaggio.",
+      text: "Ho ricevuto il tuo ordine. Tra pochi minuti ti arriverà un'email con il riepilogo e la ricevuta di pagamento. Ti scriverò quando il tuo gioiello partirà.",
+      spam: "Controlla anche la cartella spam o promozioni.",
+      imgAlt: "Quattro bracciali di armocromia su marmo bianco",
+    },
+    video: {
+      eyebrow: "Un messaggio per te",
+      title: "Grazie di cuore",
+      text: "Ti racconto come nasce ogni pezzo e come abbinarlo a quello che hai già nell'armadio per valorizzare al massimo la tua palette.",
+      videoTitle: "Grazie di cuore | Gioielli di armocromia fatti a mano",
+      play: "Riproduci il video: Grazie di cuore",
+    },
+    pasos: {
+      eyebrow: "Prossimi passi",
+      title: "E adesso?",
+      items: [
+        { title: "Conferma", text: "Ricevi via email il riepilogo dell'ordine e la ricevuta di pagamento." },
+        { title: "Preparo il tuo gioiello", text: "Controllo e confeziono ogni pezzo a mano, con i colori della tua stagione." },
+        { title: "Spedizione", text: "Quando parte, ti scrivo con i dati della spedizione per poterla seguire." },
+      ],
+    },
+    paleta: {
+      eyebrow: "Completa la tua palette",
+      title: "Collana e bracciale, meglio insieme",
+      text: "Ogni stagione ha il suo set. Scopri il pezzo che ti manca per avere la tua palette completa.",
+      tileAria: (season: string) => `Gioielli della stagione ${season}`,
+      tileAlt: (season: string) => `Collana e bracciale della palette ${season}`,
+      shop: "Torna allo shop",
       armocromia: "Prenota la tua armocromia",
     },
   },

@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
-import { Check, Play } from "lucide-react";
+import { useEffect } from "react";
+import { Check } from "lucide-react";
 import { toast } from "sonner";
 import { SEASONS } from "@shared/shop";
 import { Reveal, Eyebrow } from "@/components/site";
 import { Seo, JsonLd } from "@/components/Seo";
+import { YouTubeVideo } from "@/components/YouTubeVideo";
 import { CartButton, FichaStage, ProductCard } from "@/components/shop";
 import { shopSchema } from "@/lib/schema";
 import { CATALOG, cartActions, openCart } from "@/lib/shop";
@@ -25,46 +26,6 @@ const OTROS = CATALOG.filter((p) => !p.categoria);
 // Test di colore: Google Form di Barbara, aperto in una nuova scheda.
 const QUIZ_URL = "https://forms.gle/44AB9X5FELEpv1gM7";
 const QUIZ_LINK = { href: QUIZ_URL, target: "_blank", rel: "noopener noreferrer" } as const;
-
-// Video di presentazione delle joyas (YouTube, 16:9). Finché non si preme play si vede solo
-// l'anteprima ospitata sul sito: l'iframe di youtube-nocookie.com (e quindi ogni dato a YouTube)
-// si carica solo al click. Dichiarato nelle politiche di cookie e privacy (ES e IT).
-const VIDEO_ID = "bzedqyDNTts";
-const VIDEO_POSTER = "/video-joyas-armocromia-barbara-bacelle.jpg";
-
-function VideoJoyas() {
-  const { lang, t, href } = useI18n();
-  const c = t.shop.historia.video;
-  const [playing, setPlaying] = useState(false);
-  return (
-    <figure>
-      <div className="relative aspect-video overflow-hidden rounded-2xl bg-teal-dark">
-        {playing ? (
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&rel=0&hl=${lang}`}
-            title={c.title}
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            allowFullScreen
-            referrerPolicy="strict-origin-when-cross-origin"
-            className="absolute inset-0 size-full"
-          />
-        ) : (
-          <button type="button" onClick={() => setPlaying(true)} className="group absolute inset-0 size-full" aria-label={c.play}>
-            <img src={VIDEO_POSTER} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
-            <span className="absolute inset-0 bg-teal-dark/15 transition-colors group-hover:bg-teal-dark/5" aria-hidden="true" />
-            <span className="absolute left-1/2 top-1/2 inline-flex size-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-teal shadow-lg transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none" aria-hidden="true">
-              <Play size={30} strokeWidth={1.75} className="ml-1 fill-current" />
-            </span>
-          </button>
-        )}
-      </div>
-      <figcaption className="mt-3 text-[0.8125rem] leading-6 text-teal-dark/70">
-        {c.note}{" "}
-        <a href={href("cookies")} className="underline underline-offset-2 hover:text-teal-dark">{c.noteLink}</a>
-      </figcaption>
-    </figure>
-  );
-}
 
 function Hero() {
   const { t } = useI18n();
@@ -102,7 +63,7 @@ function Historia() {
     <section className="py-20 md:py-24 lg:py-32 bg-stone-lightest">
       <div className="container-brand grid gap-10 lg:gap-16 lg:grid-cols-2 items-center">
         <Reveal>
-          <VideoJoyas />
+          <YouTubeVideo id="bzedqyDNTts" poster="/video-joyas-armocromia-barbara-bacelle.jpg" title={c.video.title} play={c.video.play} />
         </Reveal>
         <Reveal delay={100}>
           <Eyebrow>{c.eyebrow}</Eyebrow>
@@ -243,7 +204,8 @@ function Otros() {
 export default function Shop() {
   const { lang, t } = useI18n();
 
-  // Ritorno da Stripe Checkout: ?pedido=ok (pagato, la cesta si svuota) o ?pedido=cancelado.
+  // Ritorno da Stripe Checkout annullato: ?pedido=cancelado (riapre la cesta). Il pagamento riuscito
+  // porta a /shop-armocromia/gracias; ?pedido=ok qui resta per le sessioni create prima di quella pagina.
   useEffect(() => {
     const url = new URL(window.location.href);
     const pedido = url.searchParams.get("pedido");

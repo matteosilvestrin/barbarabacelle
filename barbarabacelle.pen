@@ -5497,6 +5497,940 @@
               ]
             }
           ]
+        },
+        {
+          "type": "frame",
+          "id": "T8ffc",
+          "x": 2248,
+          "y": 0,
+          "name": "Shop Thanks",
+          "clip": true,
+          "width": 1440,
+          "fill": "$white",
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "Duy1R",
+              "name": "Header",
+              "width": "fill_container",
+              "padding": 20,
+              "justifyContent": "center",
+              "children": [
+                {
+                  "id": "m35ge",
+                  "type": "ref",
+                  "ref": "D5qZHL",
+                  "name": "Toolbar Instance",
+                  "fill": "#FFFFFF00"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "kT88M",
+              "name": "Thanks Hero",
+              "width": "fill_container",
+              "height": 600,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "C0tFlh",
+                  "name": "Thanks Hero Text",
+                  "width": 720,
+                  "height": "fill_container",
+                  "layout": "vertical",
+                  "gap": 24,
+                  "padding": [
+                    72,
+                    80
+                  ],
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "k5wnyW",
+                      "name": "Thanks Title",
+                      "fill": "$teal-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Gracias por tu compra",
+                      "lineHeight": 1.02,
+                      "fontFamily": "$font-serif",
+                      "fontSize": 60,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "B7wqZj",
+                      "name": "Thanks Script",
+                      "fill": "$teal",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "tu color ya está en camino.",
+                      "lineHeight": 1,
+                      "fontFamily": "$font-script",
+                      "fontSize": 52,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "iJS6I",
+                      "name": "Thanks Body",
+                      "fill": "$text-muted",
+                      "textGrowth": "fixed-width",
+                      "width": 540,
+                      "content": "He recibido tu pedido. En unos minutos te llegará un email con el resumen y el recibo de pago. Te escribiré cuando tu joya salga hacia ti.",
+                      "lineHeight": 1.78,
+                      "fontFamily": "$font-sans",
+                      "fontSize": 18,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "KHulc",
+                      "name": "Order Meta",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "j4eZSp",
+                          "name": "Mail Icon",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "mail",
+                          "library": "lucide",
+                          "fill": "$teal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "XmD26",
+                          "name": "Order Meta Text",
+                          "fill": "$teal",
+                          "content": "Revisa también la carpeta de spam o promociones.",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "zGtdR",
+                  "name": "Thanks Photo",
+                  "flipX": true,
+                  "width": 720,
+                  "height": "fill_container",
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "client/public/pulseras-armocromia-cuatro-estaciones.jpg",
+                    "mode": "cover"
+                  },
+                  "layout": "vertical",
+                  "gap": 8
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "g1hNPf",
+              "name": "Thanks Video",
+              "width": "fill_container",
+              "fill": "$stone-lightest",
+              "layout": "vertical",
+              "gap": 40,
+              "padding": [
+                112,
+                0
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Axlsm",
+                  "name": "Video Heading",
+                  "width": 760,
+                  "layout": "vertical",
+                  "gap": 16,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "HFyhp",
+                      "type": "ref",
+                      "ref": "BmrCS",
+                      "name": "Eyebrow",
+                      "content": "UN MENSAJE PARA TI"
+                    },
+                    {
+                      "type": "text",
+                      "id": "UPYnj",
+                      "name": "Video Title",
+                      "fill": "$teal-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Gracias de corazón",
+                      "lineHeight": 1.08,
+                      "textAlign": "center",
+                      "fontFamily": "$font-serif",
+                      "fontSize": 48,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "e1roaU",
+                      "name": "Video Intro",
+                      "fill": "$text-muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Te cuento cómo nace cada pieza y cómo combinarla con lo que ya tienes en tu armario para sacarle el máximo partido a tu paleta.",
+                      "lineHeight": 1.78,
+                      "textAlign": "center",
+                      "fontFamily": "$font-sans",
+                      "fontSize": 18,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Tdgnx",
+                  "name": "Thanks Video Player",
+                  "width": 960,
+                  "layout": "vertical",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "f0AGU",
+                      "name": "Video Poster",
+                      "clip": true,
+                      "width": "fill_container",
+                      "height": 540,
+                      "fill": [
+                        {
+                          "type": "image",
+                          "enabled": true,
+                          "url": "client/public/video-gracias-joyas-armocromia-barbara-bacelle.jpg",
+                          "mode": "cover"
+                        },
+                        "#02636D26"
+                      ],
+                      "cornerRadius": 16,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "p9cO8y",
+                          "name": "Play Button",
+                          "width": 96,
+                          "height": 96,
+                          "fill": "#FFFFFFE6",
+                          "cornerRadius": 48,
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#02636D33",
+                            "offset": {
+                              "x": 0,
+                              "y": 10
+                            },
+                            "blur": 24
+                          },
+                          "padding": [
+                            0,
+                            0,
+                            0,
+                            4
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "g1JLMS",
+                              "name": "Play Icon",
+                              "width": 30,
+                              "height": 30,
+                              "icon": "play",
+                              "library": "lucide",
+                              "fill": "$teal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "V9zsW",
+                      "name": "Video Caption",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "RNXZr",
+                          "name": "Video Note",
+                          "fill": "#02636DB3",
+                          "content": "Al pulsar play, el vídeo se carga desde YouTube.",
+                          "lineHeight": 1.85,
+                          "fontFamily": "$font-sans",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "LXZnO",
+                          "name": "Video Note Link",
+                          "fill": "#02636DB3",
+                          "content": "Más información",
+                          "lineHeight": 1.85,
+                          "fontFamily": "$font-sans",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "q8hSP",
+              "name": "Thanks Steps",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 56,
+              "padding": [
+                112,
+                0
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Z0V5h7",
+                  "name": "Steps Heading",
+                  "width": 760,
+                  "layout": "vertical",
+                  "gap": 16,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "qrVyB",
+                      "type": "ref",
+                      "ref": "BmrCS",
+                      "name": "Eyebrow",
+                      "content": "PRÓXIMOS PASOS"
+                    },
+                    {
+                      "type": "text",
+                      "id": "n7a3d4",
+                      "name": "Steps Title",
+                      "fill": "$teal-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "¿Qué pasa ahora?",
+                      "lineHeight": 1.08,
+                      "textAlign": "center",
+                      "fontFamily": "$font-serif",
+                      "fontSize": 48,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "JqRTb",
+                  "name": "Steps Row",
+                  "width": 1200,
+                  "gap": 24,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "HuFxX",
+                      "name": "Step 01",
+                      "width": "fill_container",
+                      "fill": "$teal-lightest",
+                      "cornerRadius": "$radius-card",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "padding": 36,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "NnZJe",
+                          "name": "Step Top",
+                          "width": "fill_container",
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "zukpB",
+                              "name": "Step Icon Wrap",
+                              "width": 52,
+                              "height": 52,
+                              "fill": "$white",
+                              "cornerRadius": 26,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "EpULX",
+                                  "name": "Step Icon",
+                                  "width": 22,
+                                  "height": 22,
+                                  "icon": "mail",
+                                  "library": "lucide",
+                                  "fill": "$teal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "fNTXQ",
+                              "name": "Step Number",
+                              "fill": "$teal-light",
+                              "content": "01",
+                              "fontFamily": "$font-serif",
+                              "fontSize": 40,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "zrjdW",
+                          "name": "Step Title",
+                          "fill": "$teal-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Confirmación",
+                          "fontFamily": "$font-serif",
+                          "fontSize": 28,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "M7nSZH",
+                          "name": "Step Text",
+                          "fill": "$text-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Recibes por email el resumen de tu pedido y el recibo de pago de Stripe.",
+                          "lineHeight": 1.75,
+                          "fontFamily": "$font-sans",
+                          "fontSize": 16,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "wyjiK",
+                      "name": "Step 02",
+                      "width": "fill_container",
+                      "fill": "$teal-lightest",
+                      "cornerRadius": "$radius-card",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "padding": 36,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "OpCxb",
+                          "name": "Step Top",
+                          "width": "fill_container",
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "rLmKo",
+                              "name": "Step Icon Wrap",
+                              "width": 52,
+                              "height": 52,
+                              "fill": "$white",
+                              "cornerRadius": 26,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "BauXE",
+                                  "name": "Step Icon",
+                                  "width": 22,
+                                  "height": 22,
+                                  "icon": "gem",
+                                  "library": "lucide",
+                                  "fill": "$teal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "p9joN",
+                              "name": "Step Number",
+                              "fill": "$teal-light",
+                              "content": "02",
+                              "fontFamily": "$font-serif",
+                              "fontSize": 40,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "hwB1g",
+                          "name": "Step Title",
+                          "fill": "$teal-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Preparo tu joya",
+                          "fontFamily": "$font-serif",
+                          "fontSize": 28,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Sbta2",
+                          "name": "Step Text",
+                          "fill": "$text-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Reviso y empaqueto cada pieza a mano, con los tonos de tu estación.",
+                          "lineHeight": 1.75,
+                          "fontFamily": "$font-sans",
+                          "fontSize": 16,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Nng6G",
+                      "name": "Step 03",
+                      "width": "fill_container",
+                      "fill": "$teal-lightest",
+                      "cornerRadius": "$radius-card",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "padding": 36,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "Pq1fh",
+                          "name": "Step Top",
+                          "width": "fill_container",
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "yoqZg",
+                              "name": "Step Icon Wrap",
+                              "width": 52,
+                              "height": 52,
+                              "fill": "$white",
+                              "cornerRadius": 26,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "qvqXX",
+                                  "name": "Step Icon",
+                                  "width": 22,
+                                  "height": 22,
+                                  "icon": "truck",
+                                  "library": "lucide",
+                                  "fill": "$teal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "awu9F",
+                              "name": "Step Number",
+                              "fill": "$teal-light",
+                              "content": "03",
+                              "fontFamily": "$font-serif",
+                              "fontSize": 40,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "O16UO5",
+                          "name": "Step Title",
+                          "fill": "$teal-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Envío",
+                          "fontFamily": "$font-serif",
+                          "fontSize": 28,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "RY3Kp",
+                          "name": "Step Text",
+                          "fill": "$text-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Cuando sale, te escribo con los datos del envío para que puedas seguirlo.",
+                          "lineHeight": 1.75,
+                          "fontFamily": "$font-sans",
+                          "fontSize": 16,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "p9uEy",
+              "name": "Completa Paleta",
+              "width": "fill_container",
+              "fill": "$stone-lightest",
+              "layout": "vertical",
+              "gap": 48,
+              "padding": [
+                112,
+                0
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "h4wohI",
+                  "name": "Paleta Heading",
+                  "width": 760,
+                  "layout": "vertical",
+                  "gap": 16,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "L8EGK4",
+                      "type": "ref",
+                      "ref": "BmrCS",
+                      "name": "Eyebrow",
+                      "content": "COMPLETA TU PALETA"
+                    },
+                    {
+                      "type": "text",
+                      "id": "qgdlD",
+                      "name": "Paleta Title",
+                      "fill": "$teal-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Collar y pulsera, mejor juntos",
+                      "lineHeight": 1.08,
+                      "textAlign": "center",
+                      "fontFamily": "$font-serif",
+                      "fontSize": 48,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "IPBhY",
+                      "name": "Paleta Text",
+                      "fill": "$text-muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Cada estación tiene su conjunto. Descubre la pieza que te falta para llevar tu paleta completa.",
+                      "lineHeight": 1.78,
+                      "textAlign": "center",
+                      "fontFamily": "$font-sans",
+                      "fontSize": 18,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "QAViK",
+                  "name": "Paleta Grid",
+                  "width": 1200,
+                  "gap": 24,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "G2N9cs",
+                      "name": "Tile Primavera",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "A0HUO9",
+                          "name": "Tile Photo",
+                          "width": "fill_container",
+                          "height": 282,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "client/public/conjunto-collar-pulsera-paleta-primavera.jpg",
+                            "mode": "cover"
+                          },
+                          "cornerRadius": "$radius-card"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "cycCl",
+                          "name": "Tile Label",
+                          "width": "fill_container",
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "h2JsM",
+                              "name": "Tile Season",
+                              "fill": "$teal-dark",
+                              "content": "Primavera",
+                              "fontFamily": "$font-serif",
+                              "fontSize": 24,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "Q6nb0Y",
+                              "name": "Tile Arrow",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "arrow-right",
+                              "library": "lucide",
+                              "fill": "$teal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "kzLBa",
+                      "name": "Tile Verano",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "JsSsz",
+                          "name": "Tile Photo",
+                          "width": "fill_container",
+                          "height": 282,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "client/public/conjunto-collar-pulsera-paleta-verano.jpg",
+                            "mode": "cover"
+                          },
+                          "cornerRadius": "$radius-card"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Pu6F7",
+                          "name": "Tile Label",
+                          "width": "fill_container",
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "n9ytu1",
+                              "name": "Tile Season",
+                              "fill": "$teal-dark",
+                              "content": "Verano",
+                              "fontFamily": "$font-serif",
+                              "fontSize": 24,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "oi4pP",
+                              "name": "Tile Arrow",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "arrow-right",
+                              "library": "lucide",
+                              "fill": "$teal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "G7sKeW",
+                      "name": "Tile Otoño",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "Zubgv",
+                          "name": "Tile Photo",
+                          "width": "fill_container",
+                          "height": 282,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "client/public/conjunto-collar-pulsera-paleta-otono.jpg",
+                            "mode": "cover"
+                          },
+                          "cornerRadius": "$radius-card"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "QKZKV",
+                          "name": "Tile Label",
+                          "width": "fill_container",
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "hJqwR",
+                              "name": "Tile Season",
+                              "fill": "$teal-dark",
+                              "content": "Otoño",
+                              "fontFamily": "$font-serif",
+                              "fontSize": 24,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "qVKUB",
+                              "name": "Tile Arrow",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "arrow-right",
+                              "library": "lucide",
+                              "fill": "$teal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "d0rSbE",
+                      "name": "Tile Invierno",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "m3PBQa",
+                          "name": "Tile Photo",
+                          "width": "fill_container",
+                          "height": 282,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "client/public/conjunto-collar-pulsera-paleta-invierno.jpg",
+                            "mode": "cover"
+                          },
+                          "cornerRadius": "$radius-card"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "kIyxd",
+                          "name": "Tile Label",
+                          "width": "fill_container",
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Ov3D6",
+                              "name": "Tile Season",
+                              "fill": "$teal-dark",
+                              "content": "Invierno",
+                              "fontFamily": "$font-serif",
+                              "fontSize": 24,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "rwmNZ",
+                              "name": "Tile Arrow",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "arrow-right",
+                              "library": "lucide",
+                              "fill": "$teal"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "bRGUp",
+                  "name": "Paleta Actions",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "id": "pkKA5",
+                      "type": "ref",
+                      "ref": "NP4hC",
+                      "name": "Back To Shop",
+                      "descendants": {
+                        "GvcXZ": {
+                          "content": "Volver al shop"
+                        }
+                      }
+                    },
+                    {
+                      "id": "KJK53",
+                      "type": "ref",
+                      "ref": "fmog1",
+                      "name": "Armocromia Button",
+                      "descendants": {
+                        "sQD8h": {
+                          "content": "Reserva tu armocromía"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "FznZU",
+              "type": "ref",
+              "ref": "DxmPj",
+              "name": "Footer",
+              "width": "fill_container"
+            },
+            {
+              "id": "I63gSt",
+              "type": "ref",
+              "ref": "r8duX",
+              "name": "WhatsApp",
+              "layoutPosition": "absolute",
+              "x": 1360,
+              "y": 800
+            }
+          ]
         }
       ]
     }

@@ -6,7 +6,7 @@ import { fileURLToPath } from "url";
 import { contactRouter } from "./contact";
 import { shopRouter } from "./shop";
 import { SITE_URL } from "../shared/const";
-import { DEFAULT_LANG, HREFLANG, LANGS, langOf, pageOf, pathFor } from "../shared/routes";
+import { DEFAULT_LANG, HREFLANG, LANGS, NOINDEX_PAGES, langOf, pageOf, pathFor } from "../shared/routes";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -87,7 +87,10 @@ async function startServer() {
     const base = SITE_URL;
     const abs = (p: string) => `${base}${encodeURI(p)}`;
     const urls = prerenderedPages()
-      .filter(path => pageOf(path) !== "notFound")
+      .filter(path => {
+        const page = pageOf(path);
+        return !page || !NOINDEX_PAGES.includes(page);
+      })
       .map(path => {
         const page = pageOf(path);
         const alternates = page

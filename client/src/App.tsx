@@ -8,6 +8,7 @@ import Home from "./pages/Home";
 import Servicios from "./pages/Servicios";
 import SobreMi from "./pages/SobreMi";
 import Shop from "./pages/Shop";
+import ShopGracias from "./pages/ShopGracias";
 import AvisoLegal from "./pages/AvisoLegal";
 import PoliticaPrivacidad from "./pages/PoliticaPrivacidad";
 import PoliticaCookies from "./pages/PoliticaCookies";
@@ -58,6 +59,7 @@ const PAGE_COMPONENTS: Record<PageKey, Record<Lang, React.ComponentType>> = {
   servicios: { es: Servicios, it: Servicios },
   sobreMi: { es: SobreMi, it: SobreMi },
   shop: { es: Shop, it: Shop },
+  shopGracias: { es: ShopGracias, it: ShopGracias },
   avisoLegal: { es: AvisoLegal, it: NoteLegali },
   privacidad: { es: PoliticaPrivacidad, it: InformativaPrivacy },
   cookies: { es: PoliticaCookies, it: PoliticaCookie },

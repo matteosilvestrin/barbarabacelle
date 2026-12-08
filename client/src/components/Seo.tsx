@@ -10,6 +10,8 @@ type SeoProps = {
   page: PageKey;
   /** Immagine per le anteprime social, path assoluto in client/public (es. "/barbara-bacelle-asesora-de-imagen-alicante.jpg"). */
   image: string;
+  /** Pagina da non indicizzare (es. ringraziamento dopo l'acquisto): robots noindex, follow. Va anche in NOINDEX_PAGES. */
+  noindex?: boolean;
 };
 
 /** Dati strutturati schema.org: <script type="application/ld+json"> nel body (Google lo legge anche lì). */
@@ -23,7 +25,7 @@ export function JsonLd({ data }: { data: object }) {
 // quelli di default di client/index.html (stesso name/property/rel).
 // Canonical, hreflang, og:url e og:image usano URL assoluti.
 // Gli hreflang stanno solo qui (non in index.html), altrimenti verrebbero duplicati.
-export function Seo({ title, description, page, image }: SeoProps) {
+export function Seo({ title, description, page, image, noindex }: SeoProps) {
   const { lang } = useI18n();
   const url = `${SITE_URL}${pathFor(page, lang)}`;
   const imageUrl = `${SITE_URL}${image}`;
@@ -31,6 +33,7 @@ export function Seo({ title, description, page, image }: SeoProps) {
     <>
       <title>{title}</title>
       <meta name="description" content={description} />
+      {noindex && <meta name="robots" content="noindex, follow" />}
       <link rel="canonical" href={url} />
       {LANGS.map((l) => (
         <link key={l} rel="alternate" hrefLang={HREFLANG[l]} href={`${SITE_URL}${pathFor(page, l)}`} />

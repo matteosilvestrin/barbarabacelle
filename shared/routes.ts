@@ -20,6 +20,8 @@ export const PAGES = {
     it: "/it/barbara-bacelle-consulenza-immagine-alicante",
   },
   shop: { es: "/shop-armocromia", it: "/it/shop-armocromia" },
+  // Ritorno da Stripe Checkout a pagamento riuscito (success_url in server/shop.ts). noindex.
+  shopGracias: { es: "/shop-armocromia/gracias", it: "/it/shop-armocromia/grazie" },
   avisoLegal: { es: "/aviso-legal", it: "/it/note-legali" },
   privacidad: { es: "/politica-de-privacidad", it: "/it/informativa-privacy" },
   cookies: { es: "/politica-de-cookies", it: "/it/politica-cookie" },
@@ -28,6 +30,9 @@ export const PAGES = {
 
 export type PageKey = keyof typeof PAGES;
 export const PAGE_KEYS = Object.keys(PAGES) as PageKey[];
+
+/** Pagine con <meta name="robots" content="noindex">: fuori dalla sitemap. */
+export const NOINDEX_PAGES: readonly PageKey[] = ["notFound", "shopGracias"];
 
 /** Path della pagina nella lingua indicata, con ancora opzionale (senza "#"). */
 export function pathFor(page: PageKey, lang: Lang, hash?: string): string {

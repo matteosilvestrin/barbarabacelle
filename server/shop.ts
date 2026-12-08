@@ -100,13 +100,14 @@ shopRouter.post("/api/checkout", express.json({ limit: "20kb" }), async (req, re
       return res.status(400).json({ error: "invalid" });
     }
     const shopUrl = `${baseUrl(req)}${pathFor("shop", idioma)}`;
+    const graciasUrl = `${baseUrl(req)}${pathFor("shopGracias", idioma)}`;
     const countries = list(process.env.SHOP_SHIPPING_COUNTRIES);
     const rates = list(process.env.SHOP_SHIPPING_RATES);
     const session = await client.checkout.sessions.create({
       mode: "payment",
       locale: idioma,
       line_items: Array.from(quantities).map(([price, quantity]) => ({ price, quantity })),
-      success_url: `${shopUrl}?pedido=ok`,
+      success_url: `${graciasUrl}?pedido=ok`,
       cancel_url: `${shopUrl}?pedido=cancelado#joyas`,
       shipping_address_collection: {
         allowed_countries: (countries.length ? countries : ["ES"]) as Stripe.Checkout.SessionCreateParams.ShippingAddressCollection.AllowedCountry[],

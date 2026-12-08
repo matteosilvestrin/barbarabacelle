@@ -95,8 +95,8 @@ export default function PoliticaCookies() {
           políticas. Este sitio web no incrusta sus botones de seguimiento.
         </li>
         <li>
-          <strong>Vídeo de YouTube:</strong> en la página Shop hay un vídeo de YouTube (Google Ireland
-          Limited). Hasta que pulsas play solo ves una imagen alojada en este sitio y no se envía
+          <strong>Vídeos de YouTube:</strong> en la página Shop y en la página de agradecimiento tras la
+          compra hay vídeos de YouTube (Google Ireland Limited). Hasta que pulsas play solo ves una imagen alojada en este sitio y no se envía
           nada a YouTube. Al pulsar play, el vídeo se carga desde youtube-nocookie.com: tu navegador
           comunica tu dirección IP a Google y YouTube puede guardar cookies o datos en tu navegador
           según su{" "}

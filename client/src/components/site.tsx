@@ -366,7 +366,7 @@ export function PrivacyConsent({ id, finalidad }: { id: string; finalidad: strin
 
 /* ---------- Popup ---------- */
 export function MasterclassPopup() {
-  const { lang, t } = useI18n();
+  const { lang, page, t } = useI18n();
   const p = t.popup;
   const f = t.form;
   const [open, setOpen] = useState(false);
@@ -389,14 +389,15 @@ export function MasterclassPopup() {
     // Apertura manuale (menu): annulla l'apertura automatica programmata.
     const onOpen = () => { clearTimeout(timer); setOpen(true); };
     window.addEventListener(OPEN_MASTERCLASS_EVENT, onOpen);
-    if (!sessionStorage.getItem("mc_popup_shown")) {
+    // Niente apertura automatica dopo un acquisto (pagina di ringraziamento): resta quella dal menu.
+    if (page !== "shopGracias" && !sessionStorage.getItem("mc_popup_shown")) {
       timer = setTimeout(() => { setOpen(true); sessionStorage.setItem("mc_popup_shown", "1"); }, 6000);
     }
     return () => {
       clearTimeout(timer);
       window.removeEventListener(OPEN_MASTERCLASS_EVENT, onOpen);
     };
-  }, []);
+  }, [page]);
 
   if (!open) return null;
   return (
