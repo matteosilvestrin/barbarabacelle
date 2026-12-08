@@ -8,5 +8,9 @@ overrides:
 # node_modules "piatto" come quello di npm.
 nodeLinker: hoisted
 
-# Deploy senza terminale: se il layout cambia, pnpm ricrea node_modules senza chiedere.
-confirmModulesPurge: false
+# Dipendenze autorizzate a eseguire script di installazione (scaricano i binari
+# nativi). pnpm 12 interrompe l'installazione se uno script non è autorizzato:
+# una nuova dipendenza con script va aggiunta qui.
+allowBuilds:
+  '@tailwindcss/oxide': true
+  esbuild: true
