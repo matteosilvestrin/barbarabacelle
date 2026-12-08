@@ -3,6 +3,7 @@ import Stripe from "stripe";
 import { z } from "zod";
 import { SITE_URL } from "../shared/const";
 import { LANGS, pathFor, type Lang } from "../shared/routes";
+import { DELIVERIES, DELIVERY_OPTIONS, PICKUP_ADDRESS } from "../shared/shop";
 import { getTransporter, required } from "./contact";
 import { renderPedido } from "./email/templates";
 import { createRateLimiter } from "./rate-limit";
@@ -10,7 +11,7 @@ import { createRateLimiter } from "./rate-limit";
 /*
  * Shop: pagamento con Stripe Checkout.
  *
- *   POST /api/checkout         riceve la cesta ({ idioma, items: [{ price, quantity }] }),
+ *   POST /api/checkout         riceve la cesta ({ idioma, entrega, items: [{ price, quantity }] }),
  *                              crea una sessione di Checkout e risponde con il suo URL.
  *   POST /api/stripe/webhook   eventi di Stripe: a pagamento riuscito manda la notifica
  *                              dell'ordine a MAIL_TO.
@@ -20,13 +21,13 @@ import { createRateLimiter } from "./rate-limit";
  *                              Products e Prices in lettura). La stessa chiave serve al build per
  *                              leggere il catalogo (vite.config.ts).
  *   STRIPE_WEBHOOK_SECRET      firma dell'endpoint webhook (whsec_...)
- *   SHOP_SHIPPING_COUNTRIES    paesi di spedizione, codici ISO separati da virgola (default ES)
- *   SHOP_SHIPPING_RATES        tariffe di spedizione create in Stripe (shr_...), separate da virgola
  *   SHOP_REQUIRE_TERMS         "1" = casella obbligatoria per le condizioni di vendita nel Checkout
  *                              (l'URL delle condizioni va impostato nella dashboard di Stripe)
  *
  * Sicurezza: il browser manda solo ID di prezzo e quantità. Il server accetta solo il prezzo
  * predefinito (attivo) di un prodotto attivo, cioè quello mostrato dal sito, e l'importo lo decide Stripe.
+ * Consegna: il browser manda solo la chiave (es | it | recogida); prezzi e nomi delle tariffe
+ * stanno in DELIVERY_OPTIONS (shared/shop.ts).
  */
 
 let stripe: Stripe | null = null;
@@ -56,17 +57,12 @@ async function sellablePrices(client: Stripe): Promise<Map<string, string>> {
 
 const checkoutSchema = z.object({
   idioma: z.enum(LANGS).optional().default("es"),
+  entrega: z.enum(DELIVERIES).optional().default("es"),
   items: z
     .array(z.object({ price: z.string().regex(/^price_\w+$/), quantity: z.number().int().min(1).max(10) }))
     .min(1)
     .max(30),
 });
-
-const list = (value: string | undefined) =>
-  (value || "")
-    .split(",")
-    .map((s) => s.trim())
-    .filter(Boolean);
 
 // Base degli URL di ritorno: il sito pubblico, oppure localhost in sviluppo.
 function baseUrl(req: express.Request): string {
@@ -88,7 +84,7 @@ shopRouter.post("/api/checkout", express.json({ limit: "20kb" }), async (req, re
   }
   const parsed = checkoutSchema.safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: "invalid" });
-  const { idioma, items } = parsed.data;
+  const { idioma, entrega, items } = parsed.data;
 
   // Stesso prezzo più volte: quantità sommate (massimo 10 per prodotto).
   const quantities = new Map<string, number>();
@@ -101,22 +97,38 @@ shopRouter.post("/api/checkout", express.json({ limit: "20kb" }), async (req, re
     }
     const shopUrl = `${baseUrl(req)}${pathFor("shop", idioma)}`;
     const graciasUrl = `${baseUrl(req)}${pathFor("shopGracias", idioma)}`;
-    const countries = list(process.env.SHOP_SHIPPING_COUNTRIES);
-    const rates = list(process.env.SHOP_SHIPPING_RATES);
+    // Una sola tariffa, quella scelta nella cesta, e un solo paese per l'indirizzo: così
+    // l'indirizzo corrisponde sempre alla tariffa pagata. Il ritiro non chiede indirizzo.
+    const option = DELIVERY_OPTIONS[entrega];
     const session = await client.checkout.sessions.create({
       mode: "payment",
       locale: idioma,
       line_items: Array.from(quantities).map(([price, quantity]) => ({ price, quantity })),
       success_url: `${graciasUrl}?pedido=ok`,
       cancel_url: `${shopUrl}?pedido=cancelado#joyas`,
-      shipping_address_collection: {
-        allowed_countries: (countries.length ? countries : ["ES"]) as Stripe.Checkout.SessionCreateParams.ShippingAddressCollection.AllowedCountry[],
-      },
-      ...(rates.length ? { shipping_options: rates.map((shipping_rate) => ({ shipping_rate })) } : {}),
+      ...(option.country ? { shipping_address_collection: { allowed_countries: [option.country] } } : {}),
+      shipping_options: [
+        {
+          shipping_rate_data: {
+            type: "fixed_amount",
+            display_name: option.name[idioma],
+            fixed_amount: { amount: option.amount, currency: "eur" },
+            tax_behavior: "inclusive",
+            ...(option.days
+              ? {
+                  delivery_estimate: {
+                    minimum: { unit: "business_day" as const, value: option.days[0] },
+                    maximum: { unit: "business_day" as const, value: option.days[1] },
+                  },
+                }
+              : {}),
+          },
+        },
+      ],
       phone_number_collection: { enabled: true },
       ...(process.env.SHOP_REQUIRE_TERMS === "1" ? { consent_collection: { terms_of_service: "required" as const } } : {}),
-      metadata: { idioma },
-      payment_intent_data: { metadata: { idioma } },
+      metadata: { idioma, entrega },
+      payment_intent_data: { metadata: { idioma, entrega } },
     });
     if (!session.url) throw new Error("sessione senza url");
     res.json({ url: session.url });
@@ -170,7 +182,7 @@ async function notifyOrder(client: Stripe, sessionId: string) {
 
   const shipping = session.collected_information?.shipping_details;
   const address = shipping?.address;
-  const direccion = [
+  const direccion = session.metadata?.entrega === "recogida" ? [`Recogida en tienda: ${PICKUP_ADDRESS}`] : [
     shipping?.name,
     address?.line1,
     address?.line2,

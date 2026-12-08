@@ -1460,6 +1460,649 @@
             },
             {
               "type": "frame",
+              "id": "OP8gQ",
+              "name": "Joyas",
+              "width": "fill_container",
+              "fill": "$teal-lightest",
+              "layout": "vertical",
+              "padding": [
+                128,
+                0
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "fpCKz",
+                  "name": "Joyas Container",
+                  "width": 1200,
+                  "layout": "vertical",
+                  "gap": 56,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "qC9xM",
+                      "name": "Joyas Heading Row",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "end",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "bYdhy",
+                          "name": "Joyas Heading",
+                          "width": 768,
+                          "layout": "vertical",
+                          "gap": 24,
+                          "children": [
+                            {
+                              "id": "MlCwS",
+                              "type": "ref",
+                              "ref": "BmrCS",
+                              "name": "Eyebrow",
+                              "content": "JOYAS DE ARMOCROMÍA"
+                            },
+                            {
+                              "type": "text",
+                              "id": "Ez9ze",
+                              "name": "Joyas Title",
+                              "fill": "$teal-dark",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Tu paleta, en una joya",
+                              "lineHeight": 1.08,
+                              "fontFamily": "$font-serif",
+                              "fontSize": 48,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "aS0ik",
+                              "name": "Joyas Text",
+                              "fill": "$text-muted",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Collares hechos a mano con los siete colores de cada estación. La forma más sencilla de llevar tu armocromía contigo cada día.",
+                              "lineHeight": 1.78,
+                              "fontFamily": "$font-sans",
+                              "fontSize": 18,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Yc1IN",
+                      "name": "Joyas Row",
+                      "width": "fill_container",
+                      "gap": 24,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "aCyVL",
+                          "name": "Collar Card Primavera",
+                          "clip": true,
+                          "width": "fill_container",
+                          "fill": "$white",
+                          "cornerRadius": "$radius-card",
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "bgjbQ",
+                              "name": "Collar Photo",
+                              "width": "fill_container",
+                              "height": 282,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "client/public/collar-paleta-primavera-armocromia.jpg",
+                                "mode": "cover"
+                              }
+                            },
+                            {
+                              "type": "frame",
+                              "id": "kDmhZ",
+                              "name": "Collar Body",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 12,
+                              "padding": 24,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "UF36k",
+                                  "name": "Collar Season",
+                                  "fill": "$text-eyebrow",
+                                  "content": "ESTACIÓN PRIMAVERA",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 12,
+                                  "fontWeight": "500",
+                                  "letterSpacing": 2
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "pZaQP",
+                                  "name": "Collar Name",
+                                  "fill": "$teal-dark",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Collar Paleta Primavera",
+                                  "lineHeight": 1.15,
+                                  "fontFamily": "$font-serif",
+                                  "fontSize": 24,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "id": "LBKwr",
+                                  "type": "ref",
+                                  "ref": "JuUyP",
+                                  "name": "Collar Swatches",
+                                  "descendants": {
+                                    "l7NJi5": {
+                                      "fill": "$palette-primavera-1"
+                                    },
+                                    "ohQu0": {
+                                      "fill": "$palette-primavera-2"
+                                    },
+                                    "T9qor": {
+                                      "fill": "$palette-primavera-3"
+                                    },
+                                    "I4aMPj": {
+                                      "fill": "$palette-primavera-4"
+                                    },
+                                    "DEBEc": {
+                                      "fill": "$palette-primavera-5"
+                                    },
+                                    "dz7Qf": {
+                                      "fill": "$palette-primavera-6"
+                                    },
+                                    "zcWgG": {
+                                      "fill": "$palette-primavera-7"
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "xitgW",
+                                  "name": "Collar Footer",
+                                  "width": "fill_container",
+                                  "padding": [
+                                    8,
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "justifyContent": "space_between",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "m9cCV",
+                                      "name": "Collar Link",
+                                      "gap": 6,
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "FevZ7",
+                                          "name": "Collar Link Label",
+                                          "fill": "$teal",
+                                          "content": "Ver collar",
+                                          "fontFamily": "$font-sans",
+                                          "fontSize": 16,
+                                          "fontWeight": "600"
+                                        },
+                                        {
+                                          "type": "icon",
+                                          "id": "Y2Wk9J",
+                                          "name": "Collar Link Icon",
+                                          "width": 18,
+                                          "height": 18,
+                                          "icon": "chevron-right",
+                                          "library": "lucide",
+                                          "fill": "$teal"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "fnyqD",
+                          "name": "Collar Card Verano",
+                          "clip": true,
+                          "width": "fill_container",
+                          "fill": "$white",
+                          "cornerRadius": "$radius-card",
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "FTJtm",
+                              "name": "Collar Photo",
+                              "width": "fill_container",
+                              "height": 282,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "client/public/collar-paleta-verano-armocromia.jpg",
+                                "mode": "cover"
+                              }
+                            },
+                            {
+                              "type": "frame",
+                              "id": "i3ZQc",
+                              "name": "Collar Body",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 12,
+                              "padding": 24,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "qpVpq",
+                                  "name": "Collar Season",
+                                  "fill": "$text-eyebrow",
+                                  "content": "ESTACIÓN VERANO",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 12,
+                                  "fontWeight": "500",
+                                  "letterSpacing": 2
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "cJhjV",
+                                  "name": "Collar Name",
+                                  "fill": "$teal-dark",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Collar Paleta Verano",
+                                  "lineHeight": 1.15,
+                                  "fontFamily": "$font-serif",
+                                  "fontSize": 24,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "id": "zrw2h",
+                                  "type": "ref",
+                                  "ref": "JuUyP",
+                                  "name": "Collar Swatches",
+                                  "descendants": {
+                                    "l7NJi5": {
+                                      "fill": "$palette-verano-1"
+                                    },
+                                    "ohQu0": {
+                                      "fill": "$palette-verano-2"
+                                    },
+                                    "T9qor": {
+                                      "fill": "$palette-verano-3"
+                                    },
+                                    "I4aMPj": {
+                                      "fill": "$palette-verano-4"
+                                    },
+                                    "DEBEc": {
+                                      "fill": "$palette-verano-5"
+                                    },
+                                    "dz7Qf": {
+                                      "fill": "$palette-verano-6"
+                                    },
+                                    "zcWgG": {
+                                      "fill": "$palette-verano-7"
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "JL0Ub",
+                                  "name": "Collar Footer",
+                                  "width": "fill_container",
+                                  "padding": [
+                                    8,
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "justifyContent": "space_between",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "sQ3b6",
+                                      "name": "Collar Link",
+                                      "gap": 6,
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "f6BnJ4",
+                                          "name": "Collar Link Label",
+                                          "fill": "$teal",
+                                          "content": "Ver collar",
+                                          "fontFamily": "$font-sans",
+                                          "fontSize": 16,
+                                          "fontWeight": "600"
+                                        },
+                                        {
+                                          "type": "icon",
+                                          "id": "EdtFa",
+                                          "name": "Collar Link Icon",
+                                          "width": 18,
+                                          "height": 18,
+                                          "icon": "chevron-right",
+                                          "library": "lucide",
+                                          "fill": "$teal"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Euvk5",
+                          "name": "Collar Card Otoño",
+                          "clip": true,
+                          "width": "fill_container",
+                          "fill": "$white",
+                          "cornerRadius": "$radius-card",
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "iqlsh",
+                              "name": "Collar Photo",
+                              "width": "fill_container",
+                              "height": 282,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "client/public/collar-paleta-otono-armocromia.jpg",
+                                "mode": "cover"
+                              }
+                            },
+                            {
+                              "type": "frame",
+                              "id": "pf5mv",
+                              "name": "Collar Body",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 12,
+                              "padding": 24,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "oakdD",
+                                  "name": "Collar Season",
+                                  "fill": "$text-eyebrow",
+                                  "content": "ESTACIÓN OTOÑO",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 12,
+                                  "fontWeight": "500",
+                                  "letterSpacing": 2
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "NzShC",
+                                  "name": "Collar Name",
+                                  "fill": "$teal-dark",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Collar Paleta Otoño",
+                                  "lineHeight": 1.15,
+                                  "fontFamily": "$font-serif",
+                                  "fontSize": 24,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "id": "uDeG3",
+                                  "type": "ref",
+                                  "ref": "JuUyP",
+                                  "name": "Collar Swatches",
+                                  "descendants": {
+                                    "l7NJi5": {
+                                      "fill": "$palette-otono-1"
+                                    },
+                                    "ohQu0": {
+                                      "fill": "$palette-otono-2"
+                                    },
+                                    "T9qor": {
+                                      "fill": "$palette-otono-3"
+                                    },
+                                    "I4aMPj": {
+                                      "fill": "$palette-otono-4"
+                                    },
+                                    "DEBEc": {
+                                      "fill": "$palette-otono-5"
+                                    },
+                                    "dz7Qf": {
+                                      "fill": "$palette-otono-6"
+                                    },
+                                    "zcWgG": {
+                                      "fill": "$palette-otono-7"
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "s0Grq",
+                                  "name": "Collar Footer",
+                                  "width": "fill_container",
+                                  "padding": [
+                                    8,
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "justifyContent": "space_between",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "yrv2N",
+                                      "name": "Collar Link",
+                                      "gap": 6,
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "dogK2",
+                                          "name": "Collar Link Label",
+                                          "fill": "$teal",
+                                          "content": "Ver collar",
+                                          "fontFamily": "$font-sans",
+                                          "fontSize": 16,
+                                          "fontWeight": "600"
+                                        },
+                                        {
+                                          "type": "icon",
+                                          "id": "XEf4G",
+                                          "name": "Collar Link Icon",
+                                          "width": 18,
+                                          "height": 18,
+                                          "icon": "chevron-right",
+                                          "library": "lucide",
+                                          "fill": "$teal"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "kRgNm",
+                          "name": "Collar Card Invierno",
+                          "clip": true,
+                          "width": "fill_container",
+                          "fill": "$white",
+                          "cornerRadius": "$radius-card",
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "DI6ee",
+                              "name": "Collar Photo",
+                              "width": "fill_container",
+                              "height": 282,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "client/public/collar-paleta-invierno-armocromia.jpg",
+                                "mode": "cover"
+                              }
+                            },
+                            {
+                              "type": "frame",
+                              "id": "znDQU",
+                              "name": "Collar Body",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 12,
+                              "padding": 24,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "j8wDj",
+                                  "name": "Collar Season",
+                                  "fill": "$text-eyebrow",
+                                  "content": "ESTACIÓN INVIERNO",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 12,
+                                  "fontWeight": "500",
+                                  "letterSpacing": 2
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "HfMID",
+                                  "name": "Collar Name",
+                                  "fill": "$teal-dark",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Collar Paleta Invierno",
+                                  "lineHeight": 1.15,
+                                  "fontFamily": "$font-serif",
+                                  "fontSize": 24,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "id": "mlm3H",
+                                  "type": "ref",
+                                  "ref": "JuUyP",
+                                  "name": "Collar Swatches",
+                                  "descendants": {
+                                    "l7NJi5": {
+                                      "fill": "$palette-invierno-1"
+                                    },
+                                    "ohQu0": {
+                                      "fill": "$palette-invierno-2"
+                                    },
+                                    "T9qor": {
+                                      "fill": "$palette-invierno-3"
+                                    },
+                                    "I4aMPj": {
+                                      "fill": "$palette-invierno-4"
+                                    },
+                                    "DEBEc": {
+                                      "fill": "$palette-invierno-5"
+                                    },
+                                    "dz7Qf": {
+                                      "fill": "$palette-invierno-6"
+                                    },
+                                    "zcWgG": {
+                                      "fill": "$palette-invierno-7"
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "glMT9",
+                                  "name": "Collar Footer",
+                                  "width": "fill_container",
+                                  "padding": [
+                                    8,
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "justifyContent": "space_between",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "MQitE",
+                                      "name": "Collar Link",
+                                      "gap": 6,
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "jc0V7",
+                                          "name": "Collar Link Label",
+                                          "fill": "$teal",
+                                          "content": "Ver collar",
+                                          "fontFamily": "$font-sans",
+                                          "fontSize": 16,
+                                          "fontWeight": "600"
+                                        },
+                                        {
+                                          "type": "icon",
+                                          "id": "jeXch",
+                                          "name": "Collar Link Icon",
+                                          "width": 18,
+                                          "height": 18,
+                                          "icon": "chevron-right",
+                                          "library": "lucide",
+                                          "fill": "$teal"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "EiMFP",
+                      "name": "Joyas All",
+                      "width": "fill_container",
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "id": "vMEh6",
+                          "type": "ref",
+                          "ref": "fmog1",
+                          "name": "Joyas CTA",
+                          "descendants": {
+                            "sQD8h": {
+                              "content": "Ver todas las joyas"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
               "id": "AXEZO",
               "name": "Testimonios",
               "width": "fill_container",

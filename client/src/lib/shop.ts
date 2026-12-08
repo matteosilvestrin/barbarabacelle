@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 import type { Lang } from "@shared/routes";
-import type { ShopProduct } from "@shared/shop";
+import type { Delivery, ShopProduct } from "@shared/shop";
 
 // Catalogo letto da Stripe al build (vite.config.ts): niente chiamate a Stripe dal browser.
 declare const __SHOP_CATALOG__: ShopProduct[];
@@ -132,12 +132,12 @@ export function useCartOpen(): boolean {
 }
 
 /** Crea la sessione di Stripe Checkout e porta il browser al pagamento. */
-export async function startCheckout(lang: Lang): Promise<"ok" | "error" | "not_configured"> {
+export async function startCheckout(lang: Lang, entrega: Delivery): Promise<"ok" | "error" | "not_configured"> {
   try {
     const res = await fetch("/api/checkout", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ idioma: lang, items: getCart().map((l) => ({ price: l.priceId, quantity: l.qty })) }),
+      body: JSON.stringify({ idioma: lang, entrega, items: getCart().map((l) => ({ price: l.priceId, quantity: l.qty })) }),
     });
     const data = await res.json().catch(() => ({}));
     if (res.ok && typeof data.url === "string") {

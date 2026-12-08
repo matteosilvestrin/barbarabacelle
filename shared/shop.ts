@@ -40,6 +40,48 @@ export type ShopProduct = {
   description: { es: string; it: string };
 };
 
+/* ---------- Consegna ---------- */
+// La cliente la sceglie nella cesta; il server crea le tariffe nel Checkout (shipping_rate_data),
+// quindi non servono tariffe in Stripe. Spedizioni con Correos (Paq Ligero / Paq Light Internacional).
+// "recogida" = ritiro gratuito in negozio ad Alicante, senza indirizzo di spedizione.
+export const DELIVERIES = ["es", "it", "recogida"] as const;
+export type Delivery = (typeof DELIVERIES)[number];
+
+export const PICKUP_ADDRESS = "Splendida Cosmetic Center, Pl. del Papa Juan Pablo II, 11, 03005 Alicante";
+
+export const DELIVERY_OPTIONS: Record<
+  Delivery,
+  {
+    /** Centesimi di euro, IVA inclusa. */
+    amount: number;
+    /** Unico paese accettato per l'indirizzo; null = ritiro, nessun indirizzo. */
+    country: "ES" | "IT" | null;
+    /** Giorni lavorativi stimati (mostrati nel Checkout). */
+    days: [number, number] | null;
+    /** Nome della tariffa nel Checkout, nella ricevuta di Stripe e nella cesta. */
+    name: Record<"es" | "it", string>;
+  }
+> = {
+  es: {
+    amount: 590,
+    country: "ES",
+    days: [2, 5],
+    name: { es: "Envío a España con seguimiento (Correos)", it: "Spedizione in Spagna con tracciamento (Correos)" },
+  },
+  it: {
+    amount: 890,
+    country: "IT",
+    days: [5, 10],
+    name: { es: "Envío a Italia con seguimiento (Correos)", it: "Spedizione in Italia con tracciamento (Correos)" },
+  },
+  recogida: {
+    amount: 0,
+    country: null,
+    days: null,
+    name: { es: "Recogida en Alicante (Splendida Cosmetic Center)", it: "Ritiro ad Alicante (Splendida Cosmetic Center)" },
+  },
+};
+
 /** Le sette tinte di ogni stagione (dal design, uguali sulla ficha e nel catalogo). */
 export const PALETTES: Record<Season, string[]> = {
   primavera: ["#4CAF2D", "#00B0D5", "#E61C31", "#FF7F00", "#F1ADCD", "#F0E6E6", "#3FA7A3"],

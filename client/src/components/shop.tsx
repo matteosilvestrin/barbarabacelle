@@ -3,7 +3,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Link } from "wouter";
 import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
-import { PALETTES, type Season, type ShopProduct } from "@shared/shop";
+import { DELIVERIES, DELIVERY_OPTIONS, PALETTES, PICKUP_ADDRESS, type Delivery, type Season, type ShopProduct } from "@shared/shop";
 import { useI18n } from "@/i18n";
 import { MAX_QTY, cartActions, formatPrice, openCart, setCartOpen, startCheckout, useCart, useCartOpen } from "@/lib/shop";
 
@@ -205,10 +205,13 @@ export function CartSheet() {
   const c = t.shop.cart;
   const { items, subtotal } = useCart();
   const [sending, setSending] = useState(false);
+  // Default per lingua della pagina; la cliente può cambiarla (es. italiana che spedisce in Spagna).
+  const [entrega, setEntrega] = useState<Delivery>(lang === "it" ? "it" : "es");
+  const shipping = DELIVERY_OPTIONS[entrega].amount;
 
   async function checkout() {
     setSending(true);
-    const result = await startCheckout(lang);
+    const result = await startCheckout(lang, entrega);
     // Con "ok" il browser sta già andando su Stripe: il pulsante resta disattivato.
     if (result === "ok") return;
     setSending(false);
@@ -272,11 +275,48 @@ export function CartSheet() {
           )}
 
           <div className="h-px bg-stone-light" />
-          <div className="flex items-baseline justify-between text-teal-dark">
-            <p>{c.subtotal}</p>
-            <p className="text-xl font-semibold">{formatPrice(subtotal, lang)}</p>
-          </div>
-          <p className="-mt-3 text-[0.8125rem] text-teal-dark/80">{c.shippingNote}</p>
+          {items.length > 0 && (
+            <fieldset className="flex flex-col gap-2 text-teal-dark">
+              <legend className="mb-2 text-[0.8125rem] font-semibold uppercase tracking-[0.12em]">{c.delivery}</legend>
+              {DELIVERIES.map((key) => {
+                const option = DELIVERY_OPTIONS[key];
+                return (
+                  <label key={key} className="flex cursor-pointer items-start gap-3 text-[0.95rem]">
+                    <input
+                      type="radio"
+                      name="entrega"
+                      value={key}
+                      checked={entrega === key}
+                      onChange={() => setEntrega(key)}
+                      className="mt-1 size-4 shrink-0 accent-teal"
+                    />
+                    <span className="flex min-w-0 flex-1 flex-col">
+                      <span>{option.name[lang]}</span>
+                      {key === "recogida" && <span className="text-[0.8125rem] text-teal-dark/80">{PICKUP_ADDRESS}</span>}
+                    </span>
+                    <span className="shrink-0 font-medium">{option.amount ? formatPrice(option.amount, lang) : c.free}</span>
+                  </label>
+                );
+              })}
+              {entrega === "recogida" && <p className="text-[0.8125rem] text-teal-dark/80">{c.pickupNote}</p>}
+            </fieldset>
+          )}
+          <dl className="flex flex-col gap-1 text-teal-dark">
+            <div className="flex items-baseline justify-between">
+              <dt>{c.subtotal}</dt>
+              <dd>{formatPrice(subtotal, lang)}</dd>
+            </div>
+            {items.length > 0 && (
+              <div className="flex items-baseline justify-between">
+                <dt>{c.shipping}</dt>
+                <dd>{shipping ? formatPrice(shipping, lang) : c.free}</dd>
+              </div>
+            )}
+            <div className="flex items-baseline justify-between">
+              <dt className="font-semibold">{c.total}</dt>
+              <dd className="text-xl font-semibold">{formatPrice(items.length ? subtotal + shipping : 0, lang)}</dd>
+            </div>
+          </dl>
           <button type="button" onClick={checkout} disabled={!items.length || sending} className="btn-primary w-full">
             {sending ? c.redirecting : c.checkout}
           </button>
