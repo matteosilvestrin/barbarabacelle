@@ -1,4 +1,3 @@
-import { jsxLocPlugin } from "@builder.io/vite-plugin-jsx-loc";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import fs from "node:fs";
@@ -6,13 +5,7 @@ import path from "path";
 import { defineConfig, loadEnv } from "vite";
 import { fetchCatalog, type ShopProduct } from "./shared/shop";
 
-// jsxLocPlugin tags elements with their source location (data-loc) for the
-// dev preview only; production builds and prerendered pages don't need it.
-const plugins = [
-  react(),
-  tailwindcss(),
-  { ...jsxLocPlugin(), apply: "serve" as const },
-];
+const plugins = [react(), tailwindcss()];
 
 // Catalogo dello shop letto da Stripe (STRIPE_SECRET_KEY) e iniettato come __SHOP_CATALOG__.
 // Il build del client lo salva in dist/shop-catalog.json e il build SSR del prerender
