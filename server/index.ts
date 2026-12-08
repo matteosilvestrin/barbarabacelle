@@ -1,3 +1,4 @@
+import "./load-env";
 import express from "express";
 import fs from "fs";
 import { createServer } from "http";
