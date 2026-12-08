@@ -322,6 +322,8 @@ export function CartSheet() {
           <button type="button" onClick={checkout} disabled={!items.length || !delivery || sending} className="btn-primary w-full">
             {sending ? c.redirecting : c.checkout}
           </button>
+          {/* I codici sconto (promotion codes di Stripe) si inseriscono nel Checkout, non qui. */}
+          {items.length > 0 && delivery && <p className="-mt-3 text-center text-[0.8125rem] text-teal-dark/80">{c.promoNote}</p>}
           {/* Fuori dallo shop "Seguir comprando" porta ai gioielli; nello shop chiude il pannello. */}
           {page === "shop" ? (
             <Dialog.Close className="mx-auto text-[0.95rem] font-medium text-teal hover:text-teal-dark">{c.continue}</Dialog.Close>

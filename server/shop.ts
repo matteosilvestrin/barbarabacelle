@@ -151,6 +151,9 @@ shopRouter.post("/api/checkout", express.json({ limit: "20kb" }), async (req, re
         },
       ],
       phone_number_collection: { enabled: true },
+      // Campo "Codice promozionale" nel Checkout: accetta i codici promozionali attivi creati
+      // in Stripe (Catalogo prodotti > Coupon > codice promozionale), non i coupon da soli.
+      allow_promotion_codes: true,
       ...(process.env.SHOP_REQUIRE_TERMS === "1" ? { consent_collection: { terms_of_service: "required" as const } } : {}),
       metadata,
       payment_intent_data: { metadata },
@@ -228,9 +231,10 @@ async function notifyOrder(client: Stripe, sessionId: string) {
     lineas: (session.line_items?.data || []).map((l) => ({
       nombre: l.description || "-",
       cantidad: l.quantity || 1,
-      importe: money(l.amount_total, l.currency),
+      importe: money(l.amount_subtotal, l.currency),
     })),
     envio,
+    descuento: session.total_details?.amount_discount ? `-${money(session.total_details.amount_discount, session.currency)}` : "",
     total: money(session.amount_total, session.currency),
     idioma,
   });

@@ -487,6 +487,7 @@ export const es = {
       shipping: "Envío",
       total: "Total",
       checkout: "Finalizar compra",
+      promoNote: "¿Tienes un código de descuento? Podrás añadirlo en la página de pago.",
       redirecting: "Redirigiendo al pago…",
       continue: "Seguir comprando",
       error: "No ha sido posible iniciar el pago. Inténtalo de nuevo o escríbeme por WhatsApp.",

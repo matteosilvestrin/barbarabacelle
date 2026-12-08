@@ -151,6 +151,8 @@ export type PedidoVars = {
   direccion: string[];
   lineas: { nombre: string; cantidad: number; importe: string }[];
   envio: string;
+  /** Sconto dei codici promozionali ("-5,00 €"), vuoto se non c'è. */
+  descuento: string;
   total: string;
   idioma: Lang;
 };
@@ -165,6 +167,7 @@ export function renderPedido(vars: PedidoVars): string {
           <ul style="padding-left:20px; margin:0 0 16px;">${lineas}</ul>
           <ul style="padding-left:20px; margin:0;">
             <li><strong>Envío:</strong> ${e(vars.envio)}</li>
+            ${vars.descuento ? `<li><strong>Descuento:</strong> ${e(vars.descuento)}</li>` : ""}
             <li><strong>Total (IVA incluido):</strong> ${e(vars.total)}</li>
             <li><strong>Nombre:</strong> ${e(vars.nombre)}</li>
             <li><strong>E-mail:</strong> ${e(vars.email)}</li>

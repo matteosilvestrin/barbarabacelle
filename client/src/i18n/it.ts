@@ -468,6 +468,7 @@ export const it: Dict = {
       shipping: "Spedizione",
       total: "Totale",
       checkout: "Procedi all'acquisto",
+      promoNote: "Hai un codice sconto? Potrai inserirlo nella pagina di pagamento.",
       redirecting: "Reindirizzamento al pagamento…",
       continue: "Continua lo shopping",
       error: "Non è stato possibile avviare il pagamento. Riprova o scrivimi su WhatsApp.",
