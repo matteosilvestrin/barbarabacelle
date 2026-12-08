@@ -17,7 +17,7 @@ Sito web di **Bárbara Bacelle**, consulente di imagen personal ad Alicante (con
 - **framer-motion** è nelle dipendenze ma non risulta usato fuori da `components/ui/`
 - **sonner** per i toast
 - **Express 4** in `server/index.ts`, bundle con **esbuild**
-- **pnpm 10** come gestore pacchetti (`packageManager` in `package.json`)
+- **pnpm 10** come gestore pacchetti (`packageManager` in `package.json`), con `node-linker=hoisted` in `.npmrc`: su Plesk, dopo `git-auto-deploy.sh`, l'estensione Node.js esegue anche `npm install`, che va in crash su un `node_modules` nel layout isolato di pnpm. Non togliere `.npmrc` e non aggiungere dipendenze con peer dependency incompatibili (npm fallisce con `ERESOLVE` dove pnpm dà solo un warning)
 
 ## Comandi
 
