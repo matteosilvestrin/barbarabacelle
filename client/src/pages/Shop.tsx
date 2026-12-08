@@ -49,7 +49,7 @@ function Hero() {
           </div>
         </div>
         <div className="relative order-1 lg:order-2">
-          <img src="/joyas-armocromia-espacio-de-estilo.jpg" alt={c.imgAlt} className="h-72 w-full object-cover sm:h-96 lg:absolute lg:inset-0 lg:h-full" />
+          <img src="/collares-armocromia-cristales-colores-espacio-de-estilo.jpg" alt={c.imgAlt} className="h-72 w-full object-cover sm:h-96 lg:absolute lg:inset-0 lg:h-full" />
         </div>
       </div>
     </section>
@@ -223,7 +223,7 @@ export default function Shop() {
 
   return (
     <main>
-      <Seo title={t.shop.seo.title} description={t.shop.seo.description} page="shop" image="/joyas-armocromia-espacio-de-estilo.jpg" />
+      <Seo title={t.shop.seo.title} description={t.shop.seo.description} page="shop" image="/collares-armocromia-cristales-colores-espacio-de-estilo.jpg" />
       {JOYAS.length > 0 && <JsonLd data={shopSchema(lang, t, JOYAS)} />}
       <Hero />
       <Historia />

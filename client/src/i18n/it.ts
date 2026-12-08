@@ -381,7 +381,7 @@ export const it: Dict = {
       text: "Collane e bracciali creati per ogni stagione dell'armocromia. Scegli la palette che illumina il tuo viso e portala con te ogni giorno.",
       cta: "Scopri i gioielli",
       quiz: "Qual è la tua stagione?",
-      imgAlt: "Collane e bracciali di armocromia di Espacio de Estilo",
+      imgAlt: "Collane di armocromia con cristalli colorati su un espositore in legno",
     },
     historia: {
       eyebrow: "La storia",

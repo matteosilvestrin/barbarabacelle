@@ -400,7 +400,7 @@ export const es = {
       text: "Collares y pulseras creados para cada estación de la armocromía. Elige la paleta que ilumina tu rostro y llévala contigo cada día.",
       cta: "Descubre las joyas",
       quiz: "¿Cuál es tu estación?",
-      imgAlt: "Collares y pulseras de armocromía de Espacio de Estilo",
+      imgAlt: "Collares de armocromía de cristales de colores en un expositor de madera",
     },
     historia: {
       eyebrow: "La historia",
