@@ -475,6 +475,10 @@ export const es = {
       success: "¡Gracias por tu compra! Recibirás la confirmación del pedido por email.",
       cancelled: "El pago no se ha completado. Tu cesta sigue aquí.",
     },
+    otros: {
+      eyebrow: "Shop",
+      title: "Otros productos",
+    },
     tuEstacion: {
       title: "¿Aún no conoces tu estación?",
       text: "Haz el test de color en dos minutos o, si prefieres una respuesta precisa, reserva tu sesión de armocromía conmigo.",

@@ -18,6 +18,10 @@ const ANCHOR_OFFSET = "scroll-mt-8 sm:scroll-mt-[136px]";
 const SECTION_TITLE = "text-4xl md:text-5xl font-semibold leading-[1.08]";
 const BODY = "text-teal-dark/80 md:text-lg leading-8";
 
+// Gioielli (con metadata) e prodotti senza metadata, mostrati in fondo alla pagina.
+const JOYAS = CATALOG.filter((p) => p.categoria);
+const OTROS = CATALOG.filter((p) => !p.categoria);
+
 // Il test di colore non esiste ancora: i pulsanti mostrano un avviso (testo concordato nel design).
 function useQuizSoon() {
   const { t } = useI18n();
@@ -121,12 +125,12 @@ function Catalogo() {
           </div>
         </div>
 
-        {CATALOG.length === 0 ? (
+        {JOYAS.length === 0 ? (
           <p className={`mt-12 ${BODY}`}>{c.empty}</p>
         ) : (
           <div className="mt-12 space-y-16 lg:space-y-[72px]">
             {SEASONS.map((season) => {
-              const products = CATALOG.filter((p) => p.estacion === season);
+              const products = JOYAS.filter((p) => p.estacion === season);
               if (!products.length) return null;
               const s = t.shop.seasons[season];
               return (
@@ -175,6 +179,30 @@ function TuEstacion() {
   );
 }
 
+// Prodotti in Stripe senza metadata: una lista di card prima del footer.
+function Otros() {
+  const { t } = useI18n();
+  const c = t.shop.otros;
+  if (!OTROS.length) return null;
+  return (
+    <section id="otros-productos" aria-labelledby="otros-productos-title" className={`py-20 md:py-24 lg:py-32 bg-stone-lightest ${ANCHOR_OFFSET}`}>
+      <div className="container-brand">
+        <Reveal className="max-w-3xl">
+          <Eyebrow>{c.eyebrow}</Eyebrow>
+          <h2 id="otros-productos-title" className={SECTION_TITLE}>{c.title}</h2>
+        </Reveal>
+        <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {OTROS.map((p, i) => (
+            <Reveal key={p.id} delay={(i % 3) * 80}>
+              <ProductCard product={p} heading="h3" />
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Shop() {
   const { lang, t } = useI18n();
 
@@ -197,12 +225,13 @@ export default function Shop() {
   return (
     <main>
       <Seo title={t.shop.seo.title} description={t.shop.seo.description} page="shop" image="/joyas-armocromia-espacio-de-estilo.jpg" />
-      {CATALOG.length > 0 && <JsonLd data={shopSchema(lang, t, CATALOG)} />}
+      {JOYAS.length > 0 && <JsonLd data={shopSchema(lang, t, JOYAS)} />}
       <Hero />
       <Historia />
       <Ficha />
       <Catalogo />
       <TuEstacion />
+      <Otros />
     </main>
   );
 }

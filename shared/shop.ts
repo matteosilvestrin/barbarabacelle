@@ -4,7 +4,10 @@
 //
 // Convenzioni dei prodotti in Stripe:
 //   name / description           in spagnolo (Checkout, ricevute e fatture li mostrano al cliente)
-//   metadata.categoria            sezione dello shop (oggi solo "joyas"); senza categoria il prodotto non va sul sito
+//   metadata.categoria            sezione dello shop (oggi solo "joyas"). Un prodotto senza nessuna metadata
+//                                 (niente categoria) va nella lista "Otros productos" in fondo allo shop, con
+//                                 nome, descrizione, prezzo e la prima immagine caricata in Stripe.
+//                                 Con categoria ma dati incompleti invece non va sul sito.
 //   metadata.estacion             primavera | verano | otono | invierno
 //   metadata.sezione              conjunto | collar | pulsera
 //   metadata.slug                 identificativo stabile (ancore, chiavi React)
@@ -25,12 +28,14 @@ export type ShopProduct = {
   /** Importo in centesimi, IVA inclusa. */
   amount: number;
   currency: string;
+  /** "" = prodotto senza metadata (lista "Otros productos"). */
   categoria: string;
-  estacion: Season;
-  sezione: Section;
+  /** null solo per i prodotti senza categoria. */
+  estacion: Season | null;
+  sezione: Section | null;
   slug: string;
-  /** Path in client/public, con slash iniziale. */
-  foto: string;
+  /** Path in client/public con slash iniziale, oppure URL dell'immagine in Stripe; null = nessuna foto. */
+  foto: string | null;
   name: { es: string; it: string };
   description: { es: string; it: string };
 };
@@ -49,6 +54,7 @@ type StripeProduct = {
   description: string | null;
   active: boolean;
   metadata: Record<string, string>;
+  images?: string[];
   default_price: { id: string; unit_amount: number | null; currency: string; active: boolean } | string | null;
 };
 
@@ -60,34 +66,43 @@ export function toShopProduct(p: StripeProduct): ShopProduct | null {
   const m = p.metadata || {};
   const price = typeof p.default_price === "object" ? p.default_price : null;
   if (!p.active || !price || !price.active || price.unit_amount == null) return null;
-  if (!m.categoria || !isSeason(m.estacion) || !isSection(m.sezione) || !m.foto) return null;
-  return {
+  const base = {
     id: p.id,
     priceId: price.id,
     amount: price.unit_amount,
     currency: price.currency,
+    name: { es: p.name, it: m.name_it || p.name },
+    description: { es: p.description || "", it: m.description_it || p.description || "" },
+  };
+  if (!m.categoria) {
+    const foto = m.foto ? `/${m.foto.replace(/^\/+/, "")}` : p.images?.[0] || null;
+    return { ...base, categoria: "", estacion: null, sezione: null, slug: m.slug || p.id, foto };
+  }
+  if (!isSeason(m.estacion) || !isSection(m.sezione) || !m.foto) return null;
+  return {
+    ...base,
     categoria: m.categoria,
     estacion: m.estacion,
     sezione: m.sezione,
     slug: m.slug || p.id,
     foto: `/${m.foto.replace(/^\/+/, "")}`,
-    name: { es: p.name, it: m.name_it || p.name },
-    description: { es: p.description || "", it: m.description_it || p.description || "" },
   };
 }
 
-/** Ordine del sito: stagione, poi conjunto / collar / pulsera. */
+/** Ordine del sito: stagione, poi conjunto / collar / pulsera; i prodotti senza metadata in fondo, per nome. */
 export function sortCatalog(products: ShopProduct[]): ShopProduct[] {
+  const rank = <T,>(list: readonly T[], v: T | null) => (v === null ? list.length : list.indexOf(v));
   return [...products].sort(
     (a, b) =>
-      SEASONS.indexOf(a.estacion) - SEASONS.indexOf(b.estacion) ||
-      SECTIONS.indexOf(a.sezione) - SECTIONS.indexOf(b.sezione) ||
+      rank(SEASONS, a.estacion) - rank(SEASONS, b.estacion) ||
+      rank(SECTIONS, a.sezione) - rank(SECTIONS, b.sezione) ||
+      a.name.es.localeCompare(b.name.es, "es") ||
       a.slug.localeCompare(b.slug)
   );
 }
 
 /**
- * Legge dall'API di Stripe i prodotti attivi con metadata.categoria.
+ * Legge dall'API di Stripe i prodotti attivi con un prezzo predefinito attivo.
  * Basta una chiave con restrizioni in sola lettura su Products e Prices.
  */
 export async function fetchCatalog(secretKey: string): Promise<ShopProduct[]> {

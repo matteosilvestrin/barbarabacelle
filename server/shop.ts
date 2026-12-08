@@ -25,8 +25,8 @@ import { createRateLimiter } from "./rate-limit";
  *   SHOP_REQUIRE_TERMS         "1" = casella obbligatoria per le condizioni di vendita nel Checkout
  *                              (l'URL delle condizioni va impostato nella dashboard di Stripe)
  *
- * Sicurezza: il browser manda solo ID di prezzo e quantità. Il server accetta solo prezzi
- * attivi di prodotti attivi con metadata.categoria (lo shop), e l'importo lo decide Stripe.
+ * Sicurezza: il browser manda solo ID di prezzo e quantità. Il server accetta solo il prezzo
+ * predefinito (attivo) di un prodotto attivo, cioè quello mostrato dal sito, e l'importo lo decide Stripe.
  */
 
 let stripe: Stripe | null = null;
@@ -46,7 +46,7 @@ async function sellablePrices(client: Stripe): Promise<Map<string, string>> {
   const prices = new Map<string, string>();
   for await (const price of client.prices.list({ active: true, type: "one_time", limit: 100, expand: ["data.product"] })) {
     const product = price.product;
-    if (typeof product === "object" && !product.deleted && product.active && product.metadata?.categoria) {
+    if (typeof product === "object" && !product.deleted && product.active && product.default_price === price.id) {
       prices.set(price.id, product.name);
     }
   }

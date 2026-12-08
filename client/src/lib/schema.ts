@@ -131,9 +131,9 @@ export function shopSchema(lang: Lang, t: Dict, products: ShopProduct[]) {
         "@id": `${SITE_URL}${pathFor("shop", "es")}#${p.slug}`,
         name: p.name[lang],
         description: p.description[lang],
-        image: `${SITE_URL}${p.foto}`,
+        ...(p.foto ? { image: p.foto.startsWith("http") ? p.foto : `${SITE_URL}${p.foto}` } : {}),
         sku: p.slug,
-        category: t.shop.sections[p.sezione],
+        ...(p.sezione ? { category: t.shop.sections[p.sezione] } : {}),
         brand: { "@type": "Brand", name: LEGAL.nombreComercial },
         offers: {
           "@type": "Offer",

@@ -113,9 +113,12 @@ export function FichaStage() {
 }
 
 /* ---------- Card prodotto ---------- */
-export function ProductCard({ product }: { product: ShopProduct }) {
+// I prodotti senza metadata (lista "Otros productos") non hanno stagione, sezione e palette:
+// la card mostra la descrizione e, senza foto, un riquadro con l'icona della borsa.
+export function ProductCard({ product, heading: Heading = "h4" }: { product: ShopProduct; heading?: "h3" | "h4" }) {
   const { lang, t } = useI18n();
   const name = product.name[lang];
+  const description = product.description[lang];
   function add() {
     cartActions.add(product.priceId);
     toast(t.shop.added(name), { action: { label: t.shop.viewCart, onClick: openCart } });
@@ -124,18 +127,26 @@ export function ProductCard({ product }: { product: ShopProduct }) {
     // Stesse animazioni delle card servizi in home: zoom lento della foto all'hover sulla card.
     <article id={product.slug} className="group/card flex h-full flex-col overflow-hidden rounded-2xl bg-white">
       <div className="relative overflow-hidden">
-        <img
-          src={product.foto} alt={name} loading="lazy" decoding="async"
-          className="aspect-square w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.165,0.84,0.44,1)] group-hover/card:scale-105 motion-reduce:transition-none motion-reduce:group-hover/card:scale-100"
-        />
-        <span className="absolute left-4 top-4 rounded-full bg-white px-3 py-1.5 text-xs font-semibold tracking-[0.08em] text-teal-dark">
-          {t.shop.seasons[product.estacion].name}
-        </span>
+        {product.foto ? (
+          <img
+            src={product.foto} alt={name} loading="lazy" decoding="async"
+            className="aspect-square w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.165,0.84,0.44,1)] group-hover/card:scale-105 motion-reduce:transition-none motion-reduce:group-hover/card:scale-100"
+          />
+        ) : (
+          <div className="flex aspect-square w-full items-center justify-center bg-teal-lightest text-teal/40" aria-hidden="true">
+            <ShoppingBag size={64} strokeWidth={1.25} />
+          </div>
+        )}
+        {product.estacion && (
+          <span className="absolute left-4 top-4 rounded-full bg-white px-3 py-1.5 text-xs font-semibold tracking-[0.08em] text-teal-dark">
+            {t.shop.seasons[product.estacion].name}
+          </span>
+        )}
       </div>
       <div className="flex flex-1 flex-col gap-3 p-6 lg:p-7">
-        <p className="text-xs font-medium uppercase tracking-[0.17em] text-teal-dark/70">{t.shop.sections[product.sezione]}</p>
-        <h4 className="text-[1.625rem] font-semibold leading-[1.15]">{name}</h4>
-        <Swatches season={product.estacion} />
+        {product.sezione && <p className="text-xs font-medium uppercase tracking-[0.17em] text-teal-dark/70">{t.shop.sections[product.sezione]}</p>}
+        <Heading className="text-[1.625rem] font-semibold leading-[1.15]">{name}</Heading>
+        {product.estacion ? <Swatches season={product.estacion} /> : description && <p className="text-teal-dark/80 leading-7">{description}</p>}
         <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-3">
           <p className="text-xl font-semibold text-teal-dark">{formatPrice(product.amount, lang, product.currency)}</p>
           <button type="button" onClick={add} className="btn-primary gap-2 !px-5" aria-label={t.shop.addAria(name)}>
@@ -219,10 +230,16 @@ export function CartSheet() {
                 const name = product.name[lang];
                 return (
                   <li key={product.priceId} className="flex items-center gap-4">
-                    <img src={product.foto} alt="" className="size-20 shrink-0 rounded-lg object-cover" />
+                    {product.foto ? (
+                      <img src={product.foto} alt="" className="size-20 shrink-0 rounded-lg object-cover" />
+                    ) : (
+                      <span className="flex size-20 shrink-0 items-center justify-center rounded-lg bg-teal-lightest text-teal/40" aria-hidden="true">
+                        <ShoppingBag size={28} strokeWidth={1.25} />
+                      </span>
+                    )}
                     <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                       <p className="font-serif text-xl font-semibold leading-tight text-teal-dark">{name}</p>
-                      <p className="text-[0.8125rem] text-teal-dark/80">{c.season(t.shop.seasons[product.estacion].name)}</p>
+                      {product.estacion && <p className="text-[0.8125rem] text-teal-dark/80">{c.season(t.shop.seasons[product.estacion].name)}</p>}
                       <div className="flex items-center gap-2">
                         <div className="inline-flex items-center rounded-full shadow-[inset_0_0_0_1px_rgb(2_99_109_/_0.2)]" role="group" aria-label={c.qtyLabel}>
                           <button type="button" className="inline-flex size-8 items-center justify-center rounded-full text-teal-dark hover:text-teal disabled:opacity-40" onClick={() => cartActions.setQty(product.priceId, qty - 1)} aria-label={c.less(name)}>

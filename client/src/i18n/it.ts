@@ -456,6 +456,10 @@ export const it: Dict = {
       success: "Grazie per il tuo acquisto! Riceverai la conferma dell'ordine via email.",
       cancelled: "Il pagamento non è stato completato. Il tuo carrello è ancora qui.",
     },
+    otros: {
+      eyebrow: "Shop",
+      title: "Altri prodotti",
+    },
     tuEstacion: {
       title: "Non conosci ancora la tua stagione?",
       text: "Fai il test del colore in due minuti oppure, se preferisci una risposta precisa, prenota la tua sessione di armocromia con me.",
