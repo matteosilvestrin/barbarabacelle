@@ -398,9 +398,9 @@ El sitio se compone de tres páginas, enlazadas con URLs limpias, más la págin
 
 No existe una página de contacto separada: el contacto vive en la Home (`/#contacto`) y en el botón flotante de WhatsApp.
 
-Cada página debe tener un único `h1`, su propia imagen hero y meta description específica. Los componentes compartidos (Header, Footer, CTASection, botón de WhatsApp, popup de masterclass) viven en `client/src/components/site.tsx`.
+Cada página debe tener un único `h1`, su propia imagen hero y meta description específica. Los componentes compartidos (Header, Footer, CTASection, botón de WhatsApp, honeypot y consentimiento de privacidad de los formularios) viven en `client/src/components/site.tsx`.
 
-El popup de masterclass usa como fondo un scrim tintado con el mismo blur del menú: `bg-teal-dark/50 backdrop-blur-lg backdrop-saturate-[1.3]`; con `prefers-reduced-transparency: reduce`, `bg-teal-dark/85` sin blur.
+La página Masterclass (`/masterclass-estilo-personal`) es la excepción al hero con foto: hero tipográfico sobre `bg-stone-lightest`, con el acento en `font-script` teal y un único CTA hacia el ancla `#inscripcion`. Sustituye al antiguo popup de masterclass, retirado el 9 de diciembre de 2026.
 
 ## Voice & Copy Guidelines
 

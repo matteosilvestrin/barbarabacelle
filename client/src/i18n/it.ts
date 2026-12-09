@@ -60,19 +60,58 @@ export const it: Dict = {
       `Titolare: ${titular}. Finalità: ${finalidad}. Base giuridica: il tuo consenso. Diritti: accesso, rettifica, cancellazione e altri, come spiegato nell'informativa sulla privacy.`,
   },
 
-  popup: {
-    ariaLabel: "Masterclass gratuita",
-    close: "Chiudi",
-    thanksTitle: "Grazie!",
-    thanksText: "Ti risponderò personalmente molto presto.",
-    eyebrow: "Novità",
-    titleBefore: "Ricevi consigli di ",
-    titleScript: "stile consapevole",
-    titleAfter: " nella tua email",
-    text: "Iscriviti e scopri ogni settimana i segreti di armocromia, stile e silhouette per sentirti sicura della tua immagine.",
-    finalidad: "inviarti la masterclass e comunicazioni su immagine e stile",
-    error: "Non è stato possibile inviare. Riprova tra qualche minuto.",
-    submit: "Voglio iscrivermi",
+  masterclass: {
+    seo: {
+      title: "Masterclass gratuita di stile personale | Barbara Bacelle",
+      description:
+        "Masterclass gratuita di stile personale: armocromia, silhouette e armadio per costruire un'immagine che ti rappresenti. Iscriviti senza impegno.",
+    },
+    hero: {
+      eyebrow: "Masterclass gratuita",
+      titleBefore: "Masterclass di",
+      titleScript: "stile personale",
+      text: "Una sessione gratuita per capire quali colori, forme e capi ti valorizzano, e iniziare a vestirti partendo da chi sei e non da quello che va di moda.",
+      cta: "Voglio iscrivermi",
+    },
+    aprenderas: {
+      eyebrow: "Cosa imparerai",
+      title: "Le chiavi per costruire un'immagine che ti rappresenti",
+      items: [
+        { title: "Armocromia", text: "Qual è la tua stagione di colore e perché certi colori ti illuminano il viso mentre altri lo spengono." },
+        { title: "La tua silhouette", text: "Come riconoscere le tue proporzioni e scegliere capi che le accompagnino, senza nasconderti." },
+        { title: "Il tuo armadio", text: "Perché hai l'armadio pieno e niente da metterti, e come iniziare a riordinarlo con criterio." },
+        { title: "Il tuo stile", text: "Come tradurre la tua personalità in un modo di vestire riconoscibile e comodo." },
+      ],
+    },
+    paraQuien: {
+      eyebrow: "Per chi è",
+      title: "Questa masterclass è per te se…",
+      items: [
+        "Compri vestiti che poi non metti.",
+        "Non sai quali colori ti valorizzano davvero.",
+        "Ti vesti sempre allo stesso modo perché il resto non ti convince.",
+        "Vuoi curare la tua immagine senza spendere di più, comprando meglio.",
+      ],
+    },
+    comoFunciona: {
+      eyebrow: "Come funziona",
+      title: "Tre passi, senza impegno",
+      items: [
+        { title: "Ti iscrivi", text: "Mi lasci il tuo nome e la tua email nel modulo qui sotto." },
+        { title: "Ti scrivo", text: "Ricevi una mia email con l'accesso alla masterclass." },
+        { title: "Restiamo in contatto", text: "Ogni tanto ti mando consigli di armocromia, stile e silhouette. Puoi annullare l'iscrizione quando vuoi." },
+      ],
+    },
+    form: {
+      eyebrow: "Iscrizione",
+      title: "Iscriviti gratis",
+      text: "Lasciami i tuoi dati e ti scrivo personalmente. Senza costi e senza impegno.",
+      finalidad: "inviarti la masterclass e comunicazioni su immagine e stile",
+      submit: "Voglio iscrivermi",
+      error: "Non è stato possibile inviare. Riprova tra qualche minuto.",
+      thanksTitle: "Grazie!",
+      thanksText: "Ho ricevuto la tua richiesta. Ti scrivo personalmente molto presto con l'accesso alla masterclass.",
+    },
   },
 
   cookieBanner: {

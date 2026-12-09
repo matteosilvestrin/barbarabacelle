@@ -27,10 +27,6 @@ export default function PoliticaCookies() {
         LSSI-CE.
       </p>
       <ul>
-        <li><strong>Nombre:</strong> mc_popup_shown</li>
-        <li><strong>Tipo:</strong> técnica y propia (almacenamiento de sesión del navegador).</li>
-        <li><strong>Finalidad:</strong> recordar que ya has visto la ventana de la masterclass para no volver a mostrarla.</li>
-        <li><strong>Duración:</strong> hasta que cierras la pestaña o el navegador.</li>
         <li><strong>Nombre:</strong> shop_cart</li>
         <li><strong>Tipo:</strong> técnica y propia (almacenamiento local del navegador).</li>
         <li><strong>Finalidad:</strong> guardar los productos que añades a la cesta de la tienda online.</li>
@@ -119,8 +115,8 @@ export default function PoliticaCookies() {
         <li><a href="https://support.microsoft.com/es-es/microsoft-edge/eliminar-cookies-en-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" rel="noreferrer">Microsoft Edge</a></li>
       </ul>
       <p>
-        Si bloqueas el almacenamiento técnico, la ventana de la masterclass podría volver a aparecer
-        en cada página, pero el resto del sitio web seguirá funcionando.
+        Si bloqueas el almacenamiento técnico, la cesta de la tienda online podría vaciarse al
+        cambiar de página, pero el resto del sitio web seguirá funcionando.
       </p>
       {GA4_ID && (
         <>

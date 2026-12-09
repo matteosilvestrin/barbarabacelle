@@ -9,13 +9,14 @@ import Servicios from "./pages/Servicios";
 import SobreMi from "./pages/SobreMi";
 import Shop from "./pages/Shop";
 import ShopGracias from "./pages/ShopGracias";
+import Masterclass from "./pages/Masterclass";
 import AvisoLegal from "./pages/AvisoLegal";
 import PoliticaPrivacidad from "./pages/PoliticaPrivacidad";
 import PoliticaCookies from "./pages/PoliticaCookies";
 import NoteLegali from "./pages/it/NoteLegali";
 import InformativaPrivacy from "./pages/it/InformativaPrivacy";
 import PoliticaCookie from "./pages/it/PoliticaCookie";
-import { Header, Footer, WhatsAppButton, MasterclassPopup } from "./components/site";
+import { Header, Footer, WhatsAppButton } from "./components/site";
 import { CartSheet } from "./components/shop";
 import { CookieBanner } from "./components/CookieBanner";
 import { LangProvider } from "./i18n";
@@ -44,7 +45,6 @@ function Layout({ lang, page, children }: { lang: Lang; page: PageKey; children:
         <div className="flex-1">{children}</div>
         <Footer />
         <WhatsAppButton />
-        <MasterclassPopup />
         <CartSheet />
         <CookieBanner />
       </div>
@@ -60,6 +60,7 @@ const PAGE_COMPONENTS: Record<PageKey, Record<Lang, React.ComponentType>> = {
   sobreMi: { es: SobreMi, it: SobreMi },
   shop: { es: Shop, it: Shop },
   shopGracias: { es: ShopGracias, it: ShopGracias },
+  masterclass: { es: Masterclass, it: Masterclass },
   avisoLegal: { es: AvisoLegal, it: NoteLegali },
   privacidad: { es: PoliticaPrivacidad, it: InformativaPrivacy },
   cookies: { es: PoliticaCookies, it: PoliticaCookie },

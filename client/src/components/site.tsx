@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { X, MessageCircle, Instagram, Youtube } from "lucide-react";
 import { LEGAL, LEGAL_PAGES } from "@/lib/legal";
-import { enviarFormulario } from "@/lib/contact";
 import { useI18n } from "@/i18n";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { HeaderCartButton } from "@/components/shop";
@@ -30,12 +29,6 @@ export function Eyebrow({ children }: { children: React.ReactNode }) {
 
 /* ---------- Header ---------- */
 
-// Apre il popup della masterclass da qualsiasi punto del sito (es. voce del menu).
-const OPEN_MASTERCLASS_EVENT = "masterclass:open";
-function openMasterclass() {
-  window.dispatchEvent(new Event(OPEN_MASTERCLASS_EVENT));
-}
-
 // Variante del logo para el header: "Bacelle" en color primary (#0396A6).
 // Logo original bicolor; logo-barbara-bacelle-asesoria-de-imgen-consciente.svg es la misma versión toda en negro.
 const LOGO_SRC = "/logo-barbara-bacelle-asesoria-de-imgen-consciente-header.svg";
@@ -56,6 +49,9 @@ export function Header() {
     { href: href("sobreMi"), label: t.nav.sobreMi },
     { href: href("shop"), label: t.nav.shop },
     { href: href("home", "contacto"), label: t.nav.contacto },
+    // Masterclass fuori dal menu finché i testi della pagina non sono approvati (9 dicembre 2026).
+    // La pagina resta raggiungibile dal suo URL; l'etichetta è in t.nav.masterclass.
+    // { href: href("masterclass"), label: t.nav.masterclass },
   ];
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -189,13 +185,6 @@ export function Header() {
                 {n.label}
               </a>
             ))}
-            <button
-              type="button"
-              onClick={() => { close(); openMasterclass(); }}
-              className={`mt-2 block rounded-xl px-6 py-3 text-2xl font-semibold text-teal-dark transition-colors hover:text-teal sm:text-3xl ${FOCUS_RING}`}
-            >
-              {t.nav.masterclass}
-            </button>
             <a
               href={href("home", "contacto")}
               onClick={close}
@@ -360,98 +349,6 @@ export function PrivacyConsent({ id, finalidad }: { id: string; finalidad: strin
       <p className="text-xs text-teal-dark/70 leading-5">
         {t.form.privacyInfo(LEGAL.titular, finalidad)}
       </p>
-    </div>
-  );
-}
-
-/* ---------- Popup ---------- */
-export function MasterclassPopup() {
-  const { lang, page, t } = useI18n();
-  const p = t.popup;
-  const f = t.form;
-  const [open, setOpen] = useState(false);
-  const [done, setDone] = useState(false);
-  const [sending, setSending] = useState(false);
-  const [error, setError] = useState(false);
-
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setSending(true);
-    setError(false);
-    const ok = await enviarFormulario(e.currentTarget, "masterclass", lang);
-    setSending(false);
-    if (ok) setDone(true);
-    else setError(true);
-  }
-
-  useEffect(() => {
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    // Apertura manuale (menu): annulla l'apertura automatica programmata.
-    const onOpen = () => { clearTimeout(timer); setOpen(true); };
-    window.addEventListener(OPEN_MASTERCLASS_EVENT, onOpen);
-    // Niente apertura automatica dopo un acquisto (pagina di ringraziamento): resta quella dal menu.
-    if (page !== "shopGracias" && !sessionStorage.getItem("mc_popup_shown")) {
-      timer = setTimeout(() => { setOpen(true); sessionStorage.setItem("mc_popup_shown", "1"); }, 6000);
-    }
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener(OPEN_MASTERCLASS_EVENT, onOpen);
-    };
-  }, [page]);
-
-  if (!open) return null;
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label={p.ariaLabel}>
-      {/* Scrim tintado con el mismo blur del menú; sin soporte de backdrop-filter queda solo el tinte. */}
-      <div
-        className="absolute inset-0 bg-teal-dark/50 backdrop-blur-lg backdrop-saturate-[1.3] [@media(prefers-reduced-transparency:reduce)]:bg-teal-dark/85 [@media(prefers-reduced-transparency:reduce)]:backdrop-filter-none"
-        onClick={() => setOpen(false)}
-      />
-      <div className="relative bg-white rounded-2xl overflow-hidden max-w-lg w-full p-8 md:p-10 shadow-xl">
-        <button onClick={() => setOpen(false)} aria-label={p.close} className="absolute top-4 right-4 min-h-10 min-w-10 inline-flex items-center justify-center text-teal-dark hover:text-teal">
-          <X />
-        </button>
-        {done ? (
-          <div className="py-10 text-center">
-            <p className="font-serif text-3xl font-semibold">{p.thanksTitle}</p>
-            <p className="mt-3 text-teal-dark/80">{p.thanksText}</p>
-          </div>
-        ) : (
-          <>
-            <p className="eyebrow mb-3">{p.eyebrow}</p>
-            <h3 className="text-3xl font-semibold leading-tight">
-              {p.titleBefore}<span className="font-script text-teal text-4xl">{p.titleScript}</span>{p.titleAfter}
-            </h3>
-            <p className="mt-4 text-sm text-teal-dark/80 leading-relaxed">
-              {p.text}
-            </p>
-            <form className="relative mt-6 space-y-4" onSubmit={onSubmit}>
-              <HoneypotField />
-              <div>
-                <label htmlFor="popup-nombre" className="block text-sm font-medium text-teal-dark mb-1">{f.nombre}</label>
-                <input id="popup-nombre" name="nombre" required placeholder={f.nombrePh} className="input-brand" />
-              </div>
-              <div>
-                <label htmlFor="popup-email" className="block text-sm font-medium text-teal-dark mb-1">{f.email}</label>
-                <input id="popup-email" name="email" type="email" required placeholder={f.emailPh} className="input-brand" />
-              </div>
-              <div>
-                <label htmlFor="popup-ciudad" className="block text-sm font-medium text-teal-dark mb-1">{f.ciudad} <span className="font-normal text-teal-dark/60">{f.opcional}</span></label>
-                <input id="popup-ciudad" name="ciudad" placeholder={f.ciudadPh} className="input-brand" />
-              </div>
-              <PrivacyConsent id="popup-privacidad" finalidad={p.finalidad} />
-              {error && (
-                <p role="alert" className="text-sm text-red-700">
-                  {p.error}
-                </p>
-              )}
-              <button type="submit" disabled={sending} className="btn-primary w-full disabled:opacity-60">
-                {sending ? f.sending : p.submit}
-              </button>
-            </form>
-          </>
-        )}
-      </div>
     </div>
   );
 }

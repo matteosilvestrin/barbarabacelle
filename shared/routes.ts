@@ -20,6 +20,7 @@ export const PAGES = {
     it: "/it/barbara-bacelle-consulenza-immagine-alicante",
   },
   shop: { es: "/shop-armocromia", it: "/it/shop-armocromia" },
+  masterclass: { es: "/masterclass-estilo-personal", it: "/it/masterclass-stile-personale" },
   // Ritorno da Stripe Checkout a pagamento riuscito (success_url in server/shop.ts). noindex.
   shopGracias: { es: "/shop-armocromia/gracias", it: "/it/shop-armocromia/grazie" },
   avisoLegal: { es: "/aviso-legal", it: "/it/note-legali" },

@@ -27,10 +27,6 @@ export default function PoliticaCookie() {
         spagnola sui servizi della società dell'informazione).
       </p>
       <ul>
-        <li><strong>Nome:</strong> mc_popup_shown</li>
-        <li><strong>Tipo:</strong> tecnico e di prima parte (memoria di sessione del browser).</li>
-        <li><strong>Finalità:</strong> ricordare che hai già visto la finestra della masterclass per non mostrartela di nuovo.</li>
-        <li><strong>Durata:</strong> fino alla chiusura della scheda o del browser.</li>
         <li><strong>Nome:</strong> shop_cart</li>
         <li><strong>Tipo:</strong> tecnico e di prima parte (memoria locale del browser).</li>
         <li><strong>Finalità:</strong> salvare i prodotti che aggiungi al carrello del negozio online.</li>
@@ -119,8 +115,8 @@ export default function PoliticaCookie() {
         <li><a href="https://support.microsoft.com/it-it/microsoft-edge/eliminare-i-cookie-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" rel="noreferrer">Microsoft Edge</a></li>
       </ul>
       <p>
-        Se blocchi la memoria tecnica, la finestra della masterclass potrebbe ricomparire a ogni
-        pagina, ma il resto del sito web continuerà a funzionare.
+        Se blocchi la memoria tecnica, il carrello del negozio online potrebbe svuotarsi al cambio
+        di pagina, ma il resto del sito web continuerà a funzionare.
       </p>
       {GA4_ID && (
         <>
