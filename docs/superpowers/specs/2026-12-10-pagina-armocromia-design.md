@@ -1,6 +1,6 @@
 # Pagina dedicata "Armocromía - análisis de color"
 
-Data: 10 dicembre 2026. Stato: contenuti decisi, frame nel .pen **da creare** (bloccato dal limite del piano pen.dev).
+Data: 10 dicembre 2026. Stato: contenuti decisi; **scelta fatta il 10 dicembre 2026: variante B** ("Stagioni come momento visivo"). Frame **"Armocromía - análisis de color"** (`barbarabacelle.pen`, pagina Home, sotto "Home Desktop") — la variante A è stata eliminata su decisione del titolare.
 
 ## Obiettivo
 
@@ -74,11 +74,9 @@ La pagina deve rispondere, in ordine: come funziona la sessione con Barbara, cos
 
 ## Prossimi passi
 
-1. Nel .pen (`barbarabacelle.pen`, pagina **Home**), creare accanto ai frame esistenti:
-   - "Armocromía - análisis de color (A)"
-   - "Armocromía - análisis de color (B)"
-   Stessa larghezza e stile di "Home Desktop" (Header, Footer, variabili e font esistenti; riusare i componenti con `ref`). Contenuto identico, differenza solo nella sezione stagioni. Testi da confermare segnati con una nota.
-2. Scegliere A o B, completare questo documento, poi piano di implementazione (nuova voce in `PAGES` di `shared/routes.ts` ES e IT, componente pagina, testi in `es.ts`/`it.ts`, `<Seo>` e JSON-LD `Service`, link dalla card in home e dal blocco `#armocromia` in Servicios).
+1. ~~Nel .pen (`barbarabacelle.pen`, pagina **Home**), creare accanto ai frame esistenti:~~ **Fatto (10 dicembre 2026)**: creati i frame "Armocromía - análisis de color (A)" e "(B)", stessa larghezza e stile di "Home Desktop" (Header, Footer, WhatsApp riusati con `ref`; componenti `Button Primary`, `Eyebrow`, `Service Card`, `Testimonial Card`, `Value Item` istanziati; nuovo componente `Foto Placeholder (etichetta)` in "Componentes" per le foto segnaposto). Contenuto identico, differenza solo nella sezione stagioni: griglia 4×3 (A) / fascia a tutta larghezza con fondo nel colore della stagione (B). I testi da confermare sono segnati con commenti sui frame.
+2. ~~Scegliere A o B~~ **Fatto (10 dicembre 2026): scelta la variante B**, con le aggiunte richieste dal titolare: una foto segnaposto per ogni colonna-stagione nella fascia (in seguito il volto di una persona per ogni stazione cromatica) e la sezione "Mi método" rielaborata con elementi grafici (icona per ogni passo) più una **galleria/carousel** di foto della sessione (segnaposto con frecce e pallini).
+3. ~~Sezione stagioni~~ **Scelta definitiva (10 dicembre 2026): impianto "Tab e scheda grande"** — tab pill Primavera / Verano / Otoño / Invierno sopra una scheda grande con foto a sinistra (volto della stagione) e i 3 sottogruppi con i campioni a destra, più pallini di navigazione. Il titolare ha scartato la fascia a colonne e le altre due alternative (card per stagione, ventaglio di campioni) presentate nel canvas. Da implementare come tab/carousel: una scheda per stagione, ognuna con la sua foto. Poi piano di implementazione (nuova voce in `PAGES` di `shared/routes.ts` ES e IT, componente pagina, testi in `es.ts`/`it.ts`, `<Seo>` e JSON-LD `Service`, link dalla card in home e dal blocco `#armocromia` in Servicios).
 
 ## Da confermare con Barbara
 
