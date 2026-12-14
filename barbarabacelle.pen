@@ -3985,7 +3985,7 @@
             },
             {
               "type": "frame",
-              "id": "Q6o7H",
+              "id": "E7FvL",
               "name": "Mi método",
               "width": "fill_container",
               "fill": "$white",
@@ -3995,25 +3995,28 @@
                 0
               ],
               "alignItems": "center",
+              "clip": true,
               "children": [
                 {
                   "type": "frame",
-                  "id": "D0PLgG",
+                  "id": "zUtty",
                   "name": "Método Container",
                   "width": 1200,
                   "layout": "vertical",
-                  "gap": 56,
+                  "gap": 72,
+                  "alignItems": "center",
                   "children": [
                     {
                       "type": "frame",
-                      "id": "jkr7p",
+                      "id": "UpQi8",
                       "name": "Método Heading",
-                      "width": 768,
+                      "width": 800,
                       "layout": "vertical",
                       "gap": 24,
+                      "alignItems": "center",
                       "children": [
                         {
-                          "id": "N9Ylkn",
+                          "id": "LjjYl",
                           "type": "ref",
                           "ref": "BmrCS",
                           "name": "Eyebrow",
@@ -4021,129 +4024,170 @@
                         },
                         {
                           "type": "text",
-                          "id": "JUdRN",
+                          "id": "w05148",
                           "name": "Método Title",
                           "width": "fill_container",
                           "fill": "$teal-dark",
                           "fontFamily": "$font-serif",
-                          "fontSize": 48,
+                          "fontSize": 64,
                           "fontWeight": "600",
-                          "lineHeight": 1.08,
+                          "lineHeight": 1.05,
+                          "textAlign": "center",
                           "content": "Cómo trabajamos, paso a paso",
                           "textGrowth": "fixed-width"
                         },
                         {
                           "type": "text",
-                          "id": "Ta1cM",
+                          "id": "GwEZN",
                           "name": "Método Text",
-                          "width": 768,
+                          "width": 640,
                           "fill": "$text-muted",
                           "fontFamily": "$font-sans",
                           "fontSize": 18,
                           "fontWeight": "normal",
-                          "lineHeight": 1.78,
+                          "lineHeight": 1.7,
+                          "textAlign": "center",
                           "content": "Una sesión ordenada, sin prisa: primero te escucho, después analizamos tu color y terminamos con tu paleta y tu informe.",
                           "textGrowth": "fixed-width"
                         },
                         {
-                          "type": "text",
-                          "id": "T4bt6",
-                          "name": "Método Credencial",
-                          "fill": "$teal",
-                          "fontFamily": "$font-sans",
-                          "fontSize": 14,
-                          "fontWeight": "600",
-                          "letterSpacing": 0.4,
-                          "content": "Formada en armocromía en Italian Image Institute de Milán"
+                          "type": "frame",
+                          "id": "A1YQ4l",
+                          "name": "Método Credencial Box",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "padding": [
+                            8,
+                            0,
+                            0,
+                            0
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "JpuvC",
+                              "name": "Línea punteada arriba",
+                              "width": "fill_container",
+                              "height": 4,
+                              "stroke": "$teal",
+                              "strokeWidth": {
+                                "bottom": 3
+                              },
+                              "strokeDash": [
+                                3,
+                                5
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "krZpb",
+                              "name": "Método Credencial",
+                              "fill": "$teal",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "600",
+                              "letterSpacing": 0.4,
+                              "content": "Formada en armocromía en Italian Image Institute de Milán"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Rsu7W",
+                              "name": "Línea punteada abajo",
+                              "width": "fill_container",
+                              "height": 4,
+                              "stroke": "$teal",
+                              "strokeWidth": {
+                                "bottom": 3
+                              },
+                              "strokeDash": [
+                                3,
+                                5
+                              ]
+                            }
+                          ]
                         }
                       ]
                     },
                     {
                       "type": "frame",
-                      "id": "DfV05",
-                      "name": "Método Cuerpo",
+                      "id": "r3TJV",
+                      "name": "Método Timeline",
                       "width": "fill_container",
                       "layout": "vertical",
-                      "gap": 64,
                       "children": [
                         {
                           "type": "frame",
-                          "id": "NKFls",
-                          "name": "Pasos Fila 1",
+                          "id": "q6qnI",
+                          "name": "Paso 1",
                           "width": "fill_container",
-                          "gap": 40,
                           "children": [
                             {
                               "type": "frame",
-                              "id": "yAoeU",
-                              "name": "Paso 1",
+                              "id": "RmaKY",
+                              "name": "Paso Texto",
                               "width": "fill_container",
-                              "gap": 20,
+                              "layout": "vertical",
+                              "gap": 14,
+                              "padding": [
+                                40,
+                                0,
+                                56,
+                                0
+                              ],
                               "children": [
                                 {
-                                  "type": "frame",
-                                  "id": "p8Jub",
-                                  "name": "Paso Icono",
-                                  "width": 48,
-                                  "height": 48,
-                                  "fill": "$teal-lightest",
-                                  "cornerRadius": "$radius-pill",
-                                  "justifyContent": "center",
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "icon",
-                                      "id": "QH5Si",
-                                      "name": "Icono",
-                                      "width": 22,
-                                      "height": 22,
-                                      "library": "lucide",
-                                      "icon": "calendar-check",
-                                      "fill": "$teal-dark"
-                                    }
-                                  ]
+                                  "type": "text",
+                                  "id": "fIG16",
+                                  "name": "Paso Título",
+                                  "width": "fill_container",
+                                  "fill": "$teal-dark",
+                                  "fontFamily": "$font-serif",
+                                  "fontSize": 44,
+                                  "fontWeight": "600",
+                                  "lineHeight": 1.05,
+                                  "content": "Antes de la sesión",
+                                  "textGrowth": "fixed-width"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "FMwdo",
+                                  "name": "Paso Descripción",
+                                  "width": 420,
+                                  "fill": "$text-muted",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal",
+                                  "lineHeight": 1.7,
+                                  "content": "Te envío indicaciones sencillas: venir sin maquillaje, con el cabello suelto y cerca de una luz natural. Online, te digo qué prendas de tu armario preparar.",
+                                  "textGrowth": "fixed-width"
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "XKU1u",
-                                  "name": "Paso Contenido",
+                                  "id": "plZY3",
+                                  "name": "Paso Separador",
                                   "width": "fill_container",
-                                  "layout": "vertical",
-                                  "gap": 6,
+                                  "padding": [
+                                    12,
+                                    0,
+                                    0,
+                                    0
+                                  ],
                                   "children": [
                                     {
-                                      "type": "text",
-                                      "id": "CXKMK",
-                                      "name": "Paso Número",
-                                      "fill": "$teal",
-                                      "fontFamily": "$font-sans",
-                                      "fontSize": 12,
-                                      "fontWeight": "600",
-                                      "letterSpacing": 2,
-                                      "content": "PASO 01"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "gIkIG",
-                                      "name": "Paso Título",
-                                      "fill": "$teal-dark",
-                                      "fontFamily": "$font-serif",
-                                      "fontSize": 21,
-                                      "fontWeight": "600",
-                                      "content": "Antes de la sesión"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "KOs5r",
-                                      "name": "Paso Descripción",
+                                      "type": "frame",
+                                      "id": "F2xMq",
+                                      "name": "Línea punteada",
                                       "width": "fill_container",
-                                      "fill": "$text-muted",
-                                      "fontFamily": "$font-sans",
-                                      "fontSize": 15,
-                                      "fontWeight": "normal",
-                                      "lineHeight": 1.7,
-                                      "content": "Te envío indicaciones sencillas: venir sin maquillaje, con el cabello suelto y cerca de una luz natural. Online, te digo qué prendas de tu armario preparar.",
-                                      "textGrowth": "fixed-width"
+                                      "height": 4,
+                                      "stroke": "$teal",
+                                      "strokeWidth": {
+                                        "bottom": 3
+                                      },
+                                      "strokeDash": [
+                                        3,
+                                        5
+                                      ]
                                     }
                                   ]
                                 }
@@ -4151,700 +4195,1471 @@
                             },
                             {
                               "type": "frame",
-                              "id": "cdeOU",
-                              "name": "Paso 2",
-                              "width": "fill_container",
-                              "gap": 20,
-                              "children": [
-                                {
-                                  "type": "frame",
-                                  "id": "pPER8",
-                                  "name": "Paso Icono",
-                                  "width": 48,
-                                  "height": 48,
-                                  "fill": "$teal-lightest",
-                                  "cornerRadius": "$radius-pill",
-                                  "justifyContent": "center",
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "icon",
-                                      "id": "s159O",
-                                      "name": "Icono",
-                                      "width": 22,
-                                      "height": 22,
-                                      "library": "lucide",
-                                      "icon": "ear",
-                                      "fill": "$teal-dark"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "frame",
-                                  "id": "xwWEe",
-                                  "name": "Paso Contenido",
-                                  "width": "fill_container",
-                                  "layout": "vertical",
-                                  "gap": 6,
-                                  "children": [
-                                    {
-                                      "type": "text",
-                                      "id": "Xg7Qp",
-                                      "name": "Paso Número",
-                                      "fill": "$teal",
-                                      "fontFamily": "$font-sans",
-                                      "fontSize": 12,
-                                      "fontWeight": "600",
-                                      "letterSpacing": 2,
-                                      "content": "PASO 02"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "KCQIf",
-                                      "name": "Paso Título",
-                                      "fill": "$teal-dark",
-                                      "fontFamily": "$font-serif",
-                                      "fontSize": 21,
-                                      "fontWeight": "600",
-                                      "content": "Escucha"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "MfIDm",
-                                      "name": "Paso Descripción",
-                                      "width": "fill_container",
-                                      "fill": "$text-muted",
-                                      "fontFamily": "$font-sans",
-                                      "fontSize": 15,
-                                      "fontWeight": "normal",
-                                      "lineHeight": 1.7,
-                                      "content": "Empezamos por ti: qué esperas de la sesión y qué colores sientes tuyos hoy.",
-                                      "textGrowth": "fixed-width"
-                                    }
-                                  ]
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "zSfiY",
-                          "name": "Pasos Fila 2",
-                          "width": "fill_container",
-                          "gap": 40,
-                          "children": [
-                            {
-                              "type": "frame",
-                              "id": "AoP0l",
-                              "name": "Paso 3",
-                              "width": "fill_container",
-                              "gap": 20,
-                              "children": [
-                                {
-                                  "type": "frame",
-                                  "id": "Pcl28",
-                                  "name": "Paso Icono",
-                                  "width": 48,
-                                  "height": 48,
-                                  "fill": "$teal-lightest",
-                                  "cornerRadius": "$radius-pill",
-                                  "justifyContent": "center",
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "icon",
-                                      "id": "yQSAZ",
-                                      "name": "Icono",
-                                      "width": 22,
-                                      "height": 22,
-                                      "library": "lucide",
-                                      "icon": "scan-face",
-                                      "fill": "$teal-dark"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "frame",
-                                  "id": "iXbkI",
-                                  "name": "Paso Contenido",
-                                  "width": "fill_container",
-                                  "layout": "vertical",
-                                  "gap": 6,
-                                  "children": [
-                                    {
-                                      "type": "text",
-                                      "id": "B2oW4B",
-                                      "name": "Paso Número",
-                                      "fill": "$teal",
-                                      "fontFamily": "$font-sans",
-                                      "fontSize": 12,
-                                      "fontWeight": "600",
-                                      "letterSpacing": 2,
-                                      "content": "PASO 03"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "JCOe8",
-                                      "name": "Paso Título",
-                                      "fill": "$teal-dark",
-                                      "fontFamily": "$font-serif",
-                                      "fontSize": 21,
-                                      "fontWeight": "600",
-                                      "content": "Análisis"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "DN9wW",
-                                      "name": "Paso Descripción",
-                                      "width": "fill_container",
-                                      "fill": "$text-muted",
-                                      "fontFamily": "$font-sans",
-                                      "fontSize": 15,
-                                      "fontWeight": "normal",
-                                      "lineHeight": 1.7,
-                                      "content": "En presencia, pruebo drapes profesionales junto a tu rostro; online, lo hacemos con prendas de color que ya tienes en casa.",
-                                      "textGrowth": "fixed-width"
-                                    }
-                                  ]
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "auDv2",
-                              "name": "Paso 4",
-                              "width": "fill_container",
-                              "gap": 20,
-                              "children": [
-                                {
-                                  "type": "frame",
-                                  "id": "iy6vz",
-                                  "name": "Paso Icono",
-                                  "width": 48,
-                                  "height": 48,
-                                  "fill": "$teal-lightest",
-                                  "cornerRadius": "$radius-pill",
-                                  "justifyContent": "center",
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "icon",
-                                      "id": "RTlP6",
-                                      "name": "Icono",
-                                      "width": 22,
-                                      "height": 22,
-                                      "library": "lucide",
-                                      "icon": "palette",
-                                      "fill": "$teal-dark"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "frame",
-                                  "id": "jAxEg",
-                                  "name": "Paso Contenido",
-                                  "width": "fill_container",
-                                  "layout": "vertical",
-                                  "gap": 6,
-                                  "children": [
-                                    {
-                                      "type": "text",
-                                      "id": "FEcB2",
-                                      "name": "Paso Número",
-                                      "fill": "$teal",
-                                      "fontFamily": "$font-sans",
-                                      "fontSize": 12,
-                                      "fontWeight": "600",
-                                      "letterSpacing": 2,
-                                      "content": "PASO 04"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "d58Ga",
-                                      "name": "Paso Título",
-                                      "fill": "$teal-dark",
-                                      "fontFamily": "$font-serif",
-                                      "fontSize": 21,
-                                      "fontWeight": "600",
-                                      "content": "Tu estación y subgrupo"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "kt0xE",
-                                      "name": "Paso Descripción",
-                                      "width": "fill_container",
-                                      "fill": "$text-muted",
-                                      "fontFamily": "$font-sans",
-                                      "fontSize": 15,
-                                      "fontWeight": "normal",
-                                      "lineHeight": 1.7,
-                                      "content": "Leemos juntas las cuatro características — subtono, valor, intensidad y contraste — y tu estación queda clara.",
-                                      "textGrowth": "fixed-width"
-                                    }
-                                  ]
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "WYach",
-                          "name": "Pasos Fila 3",
-                          "width": "fill_container",
-                          "gap": 40,
-                          "children": [
-                            {
-                              "type": "frame",
-                              "id": "x3O0z8",
-                              "name": "Paso 5",
-                              "width": "fill_container",
-                              "gap": 20,
-                              "children": [
-                                {
-                                  "type": "frame",
-                                  "id": "UTNnm",
-                                  "name": "Paso Icono",
-                                  "width": 48,
-                                  "height": 48,
-                                  "fill": "$teal-lightest",
-                                  "cornerRadius": "$radius-pill",
-                                  "justifyContent": "center",
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "icon",
-                                      "id": "qE6m1",
-                                      "name": "Icono",
-                                      "width": 22,
-                                      "height": 22,
-                                      "library": "lucide",
-                                      "icon": "sparkles",
-                                      "fill": "$teal-dark"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "frame",
-                                  "id": "m01NPO",
-                                  "name": "Paso Contenido",
-                                  "width": "fill_container",
-                                  "layout": "vertical",
-                                  "gap": 6,
-                                  "children": [
-                                    {
-                                      "type": "text",
-                                      "id": "mO6JV",
-                                      "name": "Paso Número",
-                                      "fill": "$teal",
-                                      "fontFamily": "$font-sans",
-                                      "fontSize": 12,
-                                      "fontWeight": "600",
-                                      "letterSpacing": 2,
-                                      "content": "PASO 05"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "Prmma",
-                                      "name": "Paso Título",
-                                      "fill": "$teal-dark",
-                                      "fontFamily": "$font-serif",
-                                      "fontSize": 21,
-                                      "fontWeight": "600",
-                                      "content": "Beauty"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "EwN49",
-                                      "name": "Paso Descripción",
-                                      "width": "fill_container",
-                                      "fill": "$text-muted",
-                                      "fontFamily": "$font-sans",
-                                      "fontSize": 15,
-                                      "fontWeight": "normal",
-                                      "lineHeight": 1.7,
-                                      "content": "Maquillaje de ojos y labios, subtono de tu maquillaje, cejas y qué color de cabello te favorece.",
-                                      "textGrowth": "fixed-width"
-                                    }
-                                  ]
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "oLTXH",
-                              "name": "Paso 6",
-                              "width": "fill_container",
-                              "gap": 20,
-                              "children": [
-                                {
-                                  "type": "frame",
-                                  "id": "QYmbn",
-                                  "name": "Paso Icono",
-                                  "width": 48,
-                                  "height": 48,
-                                  "fill": "$teal-lightest",
-                                  "cornerRadius": "$radius-pill",
-                                  "justifyContent": "center",
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "icon",
-                                      "id": "X9W7c",
-                                      "name": "Icono",
-                                      "width": 22,
-                                      "height": 22,
-                                      "library": "lucide",
-                                      "icon": "shirt",
-                                      "fill": "$teal-dark"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "frame",
-                                  "id": "MGf3d",
-                                  "name": "Paso Contenido",
-                                  "width": "fill_container",
-                                  "layout": "vertical",
-                                  "gap": 6,
-                                  "children": [
-                                    {
-                                      "type": "text",
-                                      "id": "X1eFIc",
-                                      "name": "Paso Número",
-                                      "fill": "$teal",
-                                      "fontFamily": "$font-sans",
-                                      "fontSize": 12,
-                                      "fontWeight": "600",
-                                      "letterSpacing": 2,
-                                      "content": "PASO 06"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "w6S4Sp",
-                                      "name": "Paso Título",
-                                      "fill": "$teal-dark",
-                                      "fontFamily": "$font-serif",
-                                      "fontSize": 21,
-                                      "fontWeight": "600",
-                                      "content": "Armario"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "P1K8JX",
-                                      "name": "Paso Descripción",
-                                      "width": "fill_container",
-                                      "fill": "$text-muted",
-                                      "fontFamily": "$font-sans",
-                                      "fontSize": 15,
-                                      "fontWeight": "normal",
-                                      "lineHeight": 1.7,
-                                      "content": "Neutros y base, colores comodín, joyas y gafas, tejidos y estampados, combinaciones.",
-                                      "textGrowth": "fixed-width"
-                                    }
-                                  ]
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "fCMZa",
-                          "name": "Pasos Fila 4",
-                          "width": "fill_container",
-                          "gap": 40,
-                          "children": [
-                            {
-                              "type": "frame",
-                              "id": "FQciB",
-                              "name": "Paso 7",
-                              "width": "fill_container",
-                              "gap": 20,
-                              "children": [
-                                {
-                                  "type": "frame",
-                                  "id": "rKrWe",
-                                  "name": "Paso Icono",
-                                  "width": 48,
-                                  "height": 48,
-                                  "fill": "$teal-lightest",
-                                  "cornerRadius": "$radius-pill",
-                                  "justifyContent": "center",
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "icon",
-                                      "id": "w8aA6",
-                                      "name": "Icono",
-                                      "width": 22,
-                                      "height": 22,
-                                      "library": "lucide",
-                                      "icon": "file-text",
-                                      "fill": "$teal-dark"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "frame",
-                                  "id": "Yy4CJ",
-                                  "name": "Paso Contenido",
-                                  "width": "fill_container",
-                                  "layout": "vertical",
-                                  "gap": 6,
-                                  "children": [
-                                    {
-                                      "type": "text",
-                                      "id": "lPiF0",
-                                      "name": "Paso Número",
-                                      "fill": "$teal",
-                                      "fontFamily": "$font-sans",
-                                      "fontSize": 12,
-                                      "fontWeight": "600",
-                                      "letterSpacing": 2,
-                                      "content": "PASO 07"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "FLIhF",
-                                      "name": "Paso Título",
-                                      "fill": "$teal-dark",
-                                      "fontFamily": "$font-serif",
-                                      "fontSize": 21,
-                                      "fontWeight": "600",
-                                      "content": "Tu informe y tu paleta"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "WtwDZ",
-                                      "name": "Paso Descripción",
-                                      "width": "fill_container",
-                                      "fill": "$text-muted",
-                                      "fontFamily": "$font-sans",
-                                      "fontSize": 15,
-                                      "fontWeight": "normal",
-                                      "lineHeight": 1.7,
-                                      "content": "Te llevas tu paleta (física o digital) y un informe completo con todo lo que vimos.",
-                                      "textGrowth": "fixed-width"
-                                    }
-                                  ]
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "Q28M8p",
-                          "name": "Método Galería",
-                          "width": "fill_container",
-                          "layout": "vertical",
-                          "gap": 20,
-                          "children": [
-                            {
-                              "type": "frame",
-                              "id": "Hsjgo",
-                              "name": "Galería Strip",
-                              "width": "fill_container",
-                              "gap": 16,
+                              "id": "PINwm",
+                              "name": "Paso Eje",
+                              "width": 96,
+                              "height": "fill_container",
+                              "layout": "vertical",
+                              "gap": 4,
                               "alignItems": "center",
                               "children": [
                                 {
                                   "type": "frame",
-                                  "id": "GVeEC",
-                                  "name": "Galería Flecha prev",
-                                  "width": 44,
-                                  "height": 44,
-                                  "stroke": "$stone",
-                                  "strokeWidth": 1.5,
-                                  "strokeAlignment": "inner",
-                                  "cornerRadius": "$radius-pill",
-                                  "justifyContent": "center",
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "path",
-                                      "id": "WD4VH",
-                                      "name": "Flecha",
-                                      "width": 18,
-                                      "height": 18,
-                                      "stroke": "$teal-dark",
-                                      "strokeWidth": 2,
-                                      "strokeLinecap": "round",
-                                      "strokeLinejoin": "round",
-                                      "fill": "#00000000",
-                                      "geometry": "M15 6l-6 6 6 6",
-                                      "viewBox": [
-                                        0,
-                                        0,
-                                        24,
-                                        24
-                                      ]
-                                    }
+                                  "id": "wbRJz",
+                                  "name": "Eje arriba",
+                                  "width": 4,
+                                  "height": 36,
+                                  "stroke": "$teal",
+                                  "strokeWidth": {
+                                    "left": 3
+                                  },
+                                  "strokeDash": [
+                                    3,
+                                    5
                                   ]
                                 },
                                 {
-                                  "id": "EsBWA",
-                                  "type": "ref",
-                                  "ref": "H2f6Vk",
-                                  "name": "Galería Foto 1",
-                                  "width": "fill_container",
-                                  "height": 300,
-                                  "cornerRadius": "$radius-card",
-                                  "descendants": {
-                                    "E1LjJl": {
-                                      "content": "Análisis con drapes profesionales"
-                                    }
-                                  }
+                                  "type": "text",
+                                  "id": "DLzGr",
+                                  "name": "Paso Etiqueta",
+                                  "fill": "$teal-dark",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 13,
+                                  "fontWeight": "600",
+                                  "letterSpacing": 2.4,
+                                  "content": "PASO"
                                 },
                                 {
-                                  "id": "TK6Lz",
-                                  "type": "ref",
-                                  "ref": "H2f6Vk",
-                                  "name": "Galería Foto 2",
-                                  "width": "fill_container",
-                                  "height": 300,
-                                  "cornerRadius": "$radius-card",
-                                  "descendants": {
-                                    "E1LjJl": {
-                                      "content": "Lectura de tu estación"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "h2uaWA",
-                                  "type": "ref",
-                                  "ref": "H2f6Vk",
-                                  "name": "Galería Foto 3",
-                                  "width": "fill_container",
-                                  "height": 300,
-                                  "cornerRadius": "$radius-card",
-                                  "descendants": {
-                                    "E1LjJl": {
-                                      "content": "Beauty: maquillaje y color"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "dElJV",
-                                  "type": "ref",
-                                  "ref": "H2f6Vk",
-                                  "name": "Galería Foto 4",
-                                  "width": "fill_container",
-                                  "height": 300,
-                                  "cornerRadius": "$radius-card",
-                                  "descendants": {
-                                    "E1LjJl": {
-                                      "content": "Tu armario y tus combinaciones"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "MJlny",
-                                  "type": "ref",
-                                  "ref": "H2f6Vk",
-                                  "name": "Galería Foto 5",
-                                  "width": "fill_container",
-                                  "height": 300,
-                                  "cornerRadius": "$radius-card",
-                                  "descendants": {
-                                    "E1LjJl": {
-                                      "content": "Tu paleta y tu informe"
-                                    }
-                                  }
+                                  "type": "text",
+                                  "id": "DqDeJ",
+                                  "name": "Paso Número",
+                                  "fill": "$teal",
+                                  "fontFamily": "$font-serif",
+                                  "fontSize": 72,
+                                  "fontWeight": "500",
+                                  "lineHeight": 1,
+                                  "content": "01"
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "zd9A7",
-                                  "name": "Galería Flecha next",
-                                  "width": 44,
-                                  "height": 44,
-                                  "stroke": "$stone",
-                                  "strokeWidth": 1.5,
-                                  "strokeAlignment": "inner",
-                                  "cornerRadius": "$radius-pill",
-                                  "justifyContent": "center",
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "path",
-                                      "id": "Dx4hQ",
-                                      "name": "Flecha",
-                                      "width": 18,
-                                      "height": 18,
-                                      "stroke": "$teal-dark",
-                                      "strokeWidth": 2,
-                                      "strokeLinecap": "round",
-                                      "strokeLinejoin": "round",
-                                      "fill": "#00000000",
-                                      "geometry": "M9 6l6 6-6 6",
-                                      "viewBox": [
-                                        0,
-                                        0,
-                                        24,
-                                        24
-                                      ]
-                                    }
+                                  "id": "oSTD3",
+                                  "name": "Eje abajo",
+                                  "width": 4,
+                                  "height": "fill_container",
+                                  "stroke": "$teal",
+                                  "strokeWidth": {
+                                    "left": 3
+                                  },
+                                  "strokeDash": [
+                                    3,
+                                    5
                                   ]
                                 }
                               ]
                             },
                             {
                               "type": "frame",
-                              "id": "RfTNH",
-                              "name": "Galería Dots",
+                              "id": "K9TI1a",
+                              "name": "Paso Ilustración",
                               "width": "fill_container",
-                              "gap": 8,
+                              "padding": [
+                                24,
+                                0
+                              ],
                               "justifyContent": "center",
                               "alignItems": "center",
                               "children": [
                                 {
                                   "type": "frame",
-                                  "id": "dJyxd",
-                                  "name": "Dot 1",
-                                  "width": 8,
-                                  "height": 8,
-                                  "fill": "$teal",
-                                  "cornerRadius": "$radius-pill"
-                                },
-                                {
-                                  "type": "frame",
-                                  "id": "YTxLA",
-                                  "name": "Dot 2",
-                                  "width": 8,
-                                  "height": 8,
-                                  "fill": "$stone",
-                                  "cornerRadius": "$radius-pill"
-                                },
-                                {
-                                  "type": "frame",
-                                  "id": "x89vbq",
-                                  "name": "Dot 3",
-                                  "width": 8,
-                                  "height": 8,
-                                  "fill": "$stone",
-                                  "cornerRadius": "$radius-pill"
-                                },
-                                {
-                                  "type": "frame",
-                                  "id": "vyAGF",
-                                  "name": "Dot 4",
-                                  "width": 8,
-                                  "height": 8,
-                                  "fill": "$stone",
-                                  "cornerRadius": "$radius-pill"
-                                },
-                                {
-                                  "type": "frame",
-                                  "id": "Xbday",
-                                  "name": "Dot 5",
-                                  "width": 8,
-                                  "height": 8,
-                                  "fill": "$stone",
-                                  "cornerRadius": "$radius-pill"
+                                  "id": "JHnHo",
+                                  "name": "Icono Círculo",
+                                  "width": 176,
+                                  "height": 176,
+                                  "fill": "$teal-lightest",
+                                  "cornerRadius": "$radius-pill",
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "masVB",
+                                      "name": "Icono",
+                                      "width": 80,
+                                      "height": 80,
+                                      "library": "lucide",
+                                      "icon": "calendar-check",
+                                      "fill": "$teal-dark"
+                                    }
+                                  ]
                                 }
                               ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "IBmIW",
+                          "name": "Paso 2",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "wn4Rk",
+                              "name": "Paso Ilustración",
+                              "width": "fill_container",
+                              "padding": [
+                                24,
+                                0
+                              ],
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "BVGb5",
+                                  "name": "Icono Círculo",
+                                  "width": 176,
+                                  "height": 176,
+                                  "fill": "$teal-lightest",
+                                  "cornerRadius": "$radius-pill",
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "AkUa9",
+                                      "name": "Icono",
+                                      "width": 80,
+                                      "height": 80,
+                                      "library": "lucide",
+                                      "icon": "ear",
+                                      "fill": "$teal-dark"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "fLotb",
+                              "name": "Paso Eje",
+                              "width": 96,
+                              "height": "fill_container",
+                              "layout": "vertical",
+                              "gap": 4,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "d1SZqU",
+                                  "name": "Eje arriba",
+                                  "width": 4,
+                                  "height": 36,
+                                  "stroke": "$teal",
+                                  "strokeWidth": {
+                                    "left": 3
+                                  },
+                                  "strokeDash": [
+                                    3,
+                                    5
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "qV8dt",
+                                  "name": "Paso Etiqueta",
+                                  "fill": "$teal-dark",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 13,
+                                  "fontWeight": "600",
+                                  "letterSpacing": 2.4,
+                                  "content": "PASO"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "FxDqj",
+                                  "name": "Paso Número",
+                                  "fill": "$teal",
+                                  "fontFamily": "$font-serif",
+                                  "fontSize": 72,
+                                  "fontWeight": "500",
+                                  "lineHeight": 1,
+                                  "content": "02"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "prBYH",
+                                  "name": "Eje abajo",
+                                  "width": 4,
+                                  "height": "fill_container",
+                                  "stroke": "$teal",
+                                  "strokeWidth": {
+                                    "left": 3
+                                  },
+                                  "strokeDash": [
+                                    3,
+                                    5
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "pxeBF",
+                              "name": "Paso Texto",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 14,
+                              "padding": [
+                                40,
+                                0,
+                                56,
+                                0
+                              ],
+                              "alignItems": "end",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "r16P3",
+                                  "name": "Paso Título",
+                                  "width": "fill_container",
+                                  "fill": "$teal-dark",
+                                  "fontFamily": "$font-serif",
+                                  "fontSize": 44,
+                                  "fontWeight": "600",
+                                  "lineHeight": 1.05,
+                                  "textAlign": "right",
+                                  "content": "Escucha",
+                                  "textGrowth": "fixed-width"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "r5ct4",
+                                  "name": "Paso Descripción",
+                                  "width": 420,
+                                  "fill": "$text-muted",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal",
+                                  "lineHeight": 1.7,
+                                  "textAlign": "right",
+                                  "content": "Empezamos por ti: qué esperas de la sesión y qué colores sientes tuyos hoy.",
+                                  "textGrowth": "fixed-width"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "gwssS",
+                                  "name": "Paso Separador",
+                                  "width": "fill_container",
+                                  "padding": [
+                                    12,
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "p74MY",
+                                      "name": "Línea punteada",
+                                      "width": "fill_container",
+                                      "height": 4,
+                                      "stroke": "$teal",
+                                      "strokeWidth": {
+                                        "bottom": 3
+                                      },
+                                      "strokeDash": [
+                                        3,
+                                        5
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "VCSwu",
+                          "name": "Paso 3",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "dgOnT",
+                              "name": "Paso Texto",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 14,
+                              "padding": [
+                                40,
+                                0,
+                                56,
+                                0
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "HIT5N",
+                                  "name": "Paso Título",
+                                  "width": "fill_container",
+                                  "fill": "$teal-dark",
+                                  "fontFamily": "$font-serif",
+                                  "fontSize": 44,
+                                  "fontWeight": "600",
+                                  "lineHeight": 1.05,
+                                  "content": "Análisis",
+                                  "textGrowth": "fixed-width"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "cVAUO",
+                                  "name": "Paso Descripción",
+                                  "width": 420,
+                                  "fill": "$text-muted",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal",
+                                  "lineHeight": 1.7,
+                                  "content": "En presencia, pruebo drapes profesionales junto a tu rostro; online, lo hacemos con prendas de color que ya tienes en casa.",
+                                  "textGrowth": "fixed-width"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "m2ZGQ0",
+                                  "name": "Paso Separador",
+                                  "width": "fill_container",
+                                  "padding": [
+                                    12,
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "kpTtG",
+                                      "name": "Línea punteada",
+                                      "width": "fill_container",
+                                      "height": 4,
+                                      "stroke": "$teal",
+                                      "strokeWidth": {
+                                        "bottom": 3
+                                      },
+                                      "strokeDash": [
+                                        3,
+                                        5
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "XNKdp",
+                              "name": "Paso Eje",
+                              "width": 96,
+                              "height": "fill_container",
+                              "layout": "vertical",
+                              "gap": 4,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "Yz5Nk",
+                                  "name": "Eje arriba",
+                                  "width": 4,
+                                  "height": 36,
+                                  "stroke": "$teal",
+                                  "strokeWidth": {
+                                    "left": 3
+                                  },
+                                  "strokeDash": [
+                                    3,
+                                    5
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "c0cVz",
+                                  "name": "Paso Etiqueta",
+                                  "fill": "$teal-dark",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 13,
+                                  "fontWeight": "600",
+                                  "letterSpacing": 2.4,
+                                  "content": "PASO"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "ytOgY",
+                                  "name": "Paso Número",
+                                  "fill": "$teal",
+                                  "fontFamily": "$font-serif",
+                                  "fontSize": 72,
+                                  "fontWeight": "500",
+                                  "lineHeight": 1,
+                                  "content": "03"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "sPtES",
+                                  "name": "Eje abajo",
+                                  "width": 4,
+                                  "height": "fill_container",
+                                  "stroke": "$teal",
+                                  "strokeWidth": {
+                                    "left": 3
+                                  },
+                                  "strokeDash": [
+                                    3,
+                                    5
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "q67y2",
+                              "name": "Paso Ilustración",
+                              "width": "fill_container",
+                              "padding": [
+                                24,
+                                0
+                              ],
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "D2OiiC",
+                                  "name": "Icono Círculo",
+                                  "width": 176,
+                                  "height": 176,
+                                  "fill": "$teal-lightest",
+                                  "cornerRadius": "$radius-pill",
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "BqVzc",
+                                      "name": "Icono",
+                                      "width": 80,
+                                      "height": 80,
+                                      "library": "lucide",
+                                      "icon": "scan-face",
+                                      "fill": "$teal-dark"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "tMDGJ",
+                          "name": "Paso 4",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "RUurd",
+                              "name": "Paso Ilustración",
+                              "width": "fill_container",
+                              "padding": [
+                                24,
+                                0
+                              ],
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "CY1PE",
+                                  "name": "Icono Círculo",
+                                  "width": 176,
+                                  "height": 176,
+                                  "fill": "$teal-lightest",
+                                  "cornerRadius": "$radius-pill",
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "Z7YcE",
+                                      "name": "Icono",
+                                      "width": 80,
+                                      "height": 80,
+                                      "library": "lucide",
+                                      "icon": "palette",
+                                      "fill": "$teal-dark"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "ZF7o4",
+                              "name": "Paso Eje",
+                              "width": 96,
+                              "height": "fill_container",
+                              "layout": "vertical",
+                              "gap": 4,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "X02ly8",
+                                  "name": "Eje arriba",
+                                  "width": 4,
+                                  "height": 36,
+                                  "stroke": "$teal",
+                                  "strokeWidth": {
+                                    "left": 3
+                                  },
+                                  "strokeDash": [
+                                    3,
+                                    5
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "QhFDf",
+                                  "name": "Paso Etiqueta",
+                                  "fill": "$teal-dark",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 13,
+                                  "fontWeight": "600",
+                                  "letterSpacing": 2.4,
+                                  "content": "PASO"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "wCil2",
+                                  "name": "Paso Número",
+                                  "fill": "$teal",
+                                  "fontFamily": "$font-serif",
+                                  "fontSize": 72,
+                                  "fontWeight": "500",
+                                  "lineHeight": 1,
+                                  "content": "04"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "WYKrp",
+                                  "name": "Eje abajo",
+                                  "width": 4,
+                                  "height": "fill_container",
+                                  "stroke": "$teal",
+                                  "strokeWidth": {
+                                    "left": 3
+                                  },
+                                  "strokeDash": [
+                                    3,
+                                    5
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Lk2WV",
+                              "name": "Paso Texto",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 14,
+                              "padding": [
+                                40,
+                                0,
+                                56,
+                                0
+                              ],
+                              "alignItems": "end",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "KviV1",
+                                  "name": "Paso Título",
+                                  "width": "fill_container",
+                                  "fill": "$teal-dark",
+                                  "fontFamily": "$font-serif",
+                                  "fontSize": 44,
+                                  "fontWeight": "600",
+                                  "lineHeight": 1.05,
+                                  "textAlign": "right",
+                                  "content": "Tu estación y subgrupo",
+                                  "textGrowth": "fixed-width"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "xp7qN",
+                                  "name": "Paso Descripción",
+                                  "width": 420,
+                                  "fill": "$text-muted",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal",
+                                  "lineHeight": 1.7,
+                                  "textAlign": "right",
+                                  "content": "Leemos juntas las cuatro características — subtono, valor, intensidad y contraste — y tu estación queda clara.",
+                                  "textGrowth": "fixed-width"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "QLYjr",
+                                  "name": "Paso Separador",
+                                  "width": "fill_container",
+                                  "padding": [
+                                    12,
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "H0xEl",
+                                      "name": "Línea punteada",
+                                      "width": "fill_container",
+                                      "height": 4,
+                                      "stroke": "$teal",
+                                      "strokeWidth": {
+                                        "bottom": 3
+                                      },
+                                      "strokeDash": [
+                                        3,
+                                        5
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "c1QrY",
+                          "name": "Paso 5",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "LFAUe",
+                              "name": "Paso Texto",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 14,
+                              "padding": [
+                                40,
+                                0,
+                                56,
+                                0
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "P95jH",
+                                  "name": "Paso Título",
+                                  "width": "fill_container",
+                                  "fill": "$teal-dark",
+                                  "fontFamily": "$font-serif",
+                                  "fontSize": 44,
+                                  "fontWeight": "600",
+                                  "lineHeight": 1.05,
+                                  "content": "Beauty",
+                                  "textGrowth": "fixed-width"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "OYE3p",
+                                  "name": "Paso Descripción",
+                                  "width": 420,
+                                  "fill": "$text-muted",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal",
+                                  "lineHeight": 1.7,
+                                  "content": "Maquillaje de ojos y labios, subtono de tu maquillaje, cejas y qué color de cabello te favorece.",
+                                  "textGrowth": "fixed-width"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "bmf7C",
+                                  "name": "Paso Separador",
+                                  "width": "fill_container",
+                                  "padding": [
+                                    12,
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "ubnKH",
+                                      "name": "Línea punteada",
+                                      "width": "fill_container",
+                                      "height": 4,
+                                      "stroke": "$teal",
+                                      "strokeWidth": {
+                                        "bottom": 3
+                                      },
+                                      "strokeDash": [
+                                        3,
+                                        5
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "M9n6h",
+                              "name": "Paso Eje",
+                              "width": 96,
+                              "height": "fill_container",
+                              "layout": "vertical",
+                              "gap": 4,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "QWWSP",
+                                  "name": "Eje arriba",
+                                  "width": 4,
+                                  "height": 36,
+                                  "stroke": "$teal",
+                                  "strokeWidth": {
+                                    "left": 3
+                                  },
+                                  "strokeDash": [
+                                    3,
+                                    5
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "gkl8M",
+                                  "name": "Paso Etiqueta",
+                                  "fill": "$teal-dark",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 13,
+                                  "fontWeight": "600",
+                                  "letterSpacing": 2.4,
+                                  "content": "PASO"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Mb73Z",
+                                  "name": "Paso Número",
+                                  "fill": "$teal",
+                                  "fontFamily": "$font-serif",
+                                  "fontSize": 72,
+                                  "fontWeight": "500",
+                                  "lineHeight": 1,
+                                  "content": "05"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "I6X9yZ",
+                                  "name": "Eje abajo",
+                                  "width": 4,
+                                  "height": "fill_container",
+                                  "stroke": "$teal",
+                                  "strokeWidth": {
+                                    "left": 3
+                                  },
+                                  "strokeDash": [
+                                    3,
+                                    5
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "MzSuF",
+                              "name": "Paso Ilustración",
+                              "width": "fill_container",
+                              "padding": [
+                                24,
+                                0
+                              ],
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "K0PTP",
+                                  "name": "Icono Círculo",
+                                  "width": 176,
+                                  "height": 176,
+                                  "fill": "$teal-lightest",
+                                  "cornerRadius": "$radius-pill",
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "V7ymXv",
+                                      "name": "Icono",
+                                      "width": 80,
+                                      "height": 80,
+                                      "library": "lucide",
+                                      "icon": "sparkles",
+                                      "fill": "$teal-dark"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ELsNz",
+                          "name": "Paso 6",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "FL2RI",
+                              "name": "Paso Ilustración",
+                              "width": "fill_container",
+                              "padding": [
+                                24,
+                                0
+                              ],
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "d32tU",
+                                  "name": "Icono Círculo",
+                                  "width": 176,
+                                  "height": 176,
+                                  "fill": "$teal-lightest",
+                                  "cornerRadius": "$radius-pill",
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "LbrFP",
+                                      "name": "Icono",
+                                      "width": 80,
+                                      "height": 80,
+                                      "library": "lucide",
+                                      "icon": "shirt",
+                                      "fill": "$teal-dark"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "L1ZaKp",
+                              "name": "Paso Eje",
+                              "width": 96,
+                              "height": "fill_container",
+                              "layout": "vertical",
+                              "gap": 4,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "habKq",
+                                  "name": "Eje arriba",
+                                  "width": 4,
+                                  "height": 36,
+                                  "stroke": "$teal",
+                                  "strokeWidth": {
+                                    "left": 3
+                                  },
+                                  "strokeDash": [
+                                    3,
+                                    5
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "cEnbH",
+                                  "name": "Paso Etiqueta",
+                                  "fill": "$teal-dark",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 13,
+                                  "fontWeight": "600",
+                                  "letterSpacing": 2.4,
+                                  "content": "PASO"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Ggqcn",
+                                  "name": "Paso Número",
+                                  "fill": "$teal",
+                                  "fontFamily": "$font-serif",
+                                  "fontSize": 72,
+                                  "fontWeight": "500",
+                                  "lineHeight": 1,
+                                  "content": "06"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "Usz5A",
+                                  "name": "Eje abajo",
+                                  "width": 4,
+                                  "height": "fill_container",
+                                  "stroke": "$teal",
+                                  "strokeWidth": {
+                                    "left": 3
+                                  },
+                                  "strokeDash": [
+                                    3,
+                                    5
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "glWjk",
+                              "name": "Paso Texto",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 14,
+                              "padding": [
+                                40,
+                                0,
+                                56,
+                                0
+                              ],
+                              "alignItems": "end",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "gIow0",
+                                  "name": "Paso Título",
+                                  "width": "fill_container",
+                                  "fill": "$teal-dark",
+                                  "fontFamily": "$font-serif",
+                                  "fontSize": 44,
+                                  "fontWeight": "600",
+                                  "lineHeight": 1.05,
+                                  "textAlign": "right",
+                                  "content": "Armario",
+                                  "textGrowth": "fixed-width"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Y32Od",
+                                  "name": "Paso Descripción",
+                                  "width": 420,
+                                  "fill": "$text-muted",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal",
+                                  "lineHeight": 1.7,
+                                  "textAlign": "right",
+                                  "content": "Neutros y base, colores comodín, joyas y gafas, tejidos y estampados, combinaciones.",
+                                  "textGrowth": "fixed-width"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "KtjCS",
+                                  "name": "Paso Separador",
+                                  "width": "fill_container",
+                                  "padding": [
+                                    12,
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "HRNRN",
+                                      "name": "Línea punteada",
+                                      "width": "fill_container",
+                                      "height": 4,
+                                      "stroke": "$teal",
+                                      "strokeWidth": {
+                                        "bottom": 3
+                                      },
+                                      "strokeDash": [
+                                        3,
+                                        5
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "DNgsX",
+                          "name": "Paso 7",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "dHVC9",
+                              "name": "Paso Texto",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 14,
+                              "padding": [
+                                40,
+                                0,
+                                56,
+                                0
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "TZmwD",
+                                  "name": "Paso Título",
+                                  "width": "fill_container",
+                                  "fill": "$teal-dark",
+                                  "fontFamily": "$font-serif",
+                                  "fontSize": 44,
+                                  "fontWeight": "600",
+                                  "lineHeight": 1.05,
+                                  "content": "Tu informe y tu paleta",
+                                  "textGrowth": "fixed-width"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Ku41W",
+                                  "name": "Paso Descripción",
+                                  "width": 420,
+                                  "fill": "$text-muted",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal",
+                                  "lineHeight": 1.7,
+                                  "content": "Te llevas tu paleta (física o digital) y un informe completo con todo lo que vimos.",
+                                  "textGrowth": "fixed-width"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "KUOmr",
+                                  "name": "Paso Separador",
+                                  "width": "fill_container",
+                                  "padding": [
+                                    12,
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "EGtAq",
+                                      "name": "Línea punteada",
+                                      "width": "fill_container",
+                                      "height": 4,
+                                      "stroke": "$teal",
+                                      "strokeWidth": {
+                                        "bottom": 3
+                                      },
+                                      "strokeDash": [
+                                        3,
+                                        5
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "LfZnr",
+                              "name": "Paso Eje",
+                              "width": 96,
+                              "height": "fill_container",
+                              "layout": "vertical",
+                              "gap": 4,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "v98DQ",
+                                  "name": "Eje arriba",
+                                  "width": 4,
+                                  "height": 36,
+                                  "stroke": "$teal",
+                                  "strokeWidth": {
+                                    "left": 3
+                                  },
+                                  "strokeDash": [
+                                    3,
+                                    5
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "kgQ3z",
+                                  "name": "Paso Etiqueta",
+                                  "fill": "$teal-dark",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 13,
+                                  "fontWeight": "600",
+                                  "letterSpacing": 2.4,
+                                  "content": "PASO"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "MOmm8",
+                                  "name": "Paso Número",
+                                  "fill": "$teal",
+                                  "fontFamily": "$font-serif",
+                                  "fontSize": 72,
+                                  "fontWeight": "500",
+                                  "lineHeight": 1,
+                                  "content": "07"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "VQ5Rx",
+                                  "name": "Eje abajo",
+                                  "width": 4,
+                                  "height": "fill_container",
+                                  "stroke": "$teal",
+                                  "strokeWidth": {
+                                    "left": 3
+                                  },
+                                  "strokeDash": [
+                                    3,
+                                    5
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "YyKSo",
+                              "name": "Paso Ilustración",
+                              "width": "fill_container",
+                              "padding": [
+                                24,
+                                0
+                              ],
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "X5cGyW",
+                                  "name": "Icono Círculo",
+                                  "width": 176,
+                                  "height": 176,
+                                  "fill": "$teal-lightest",
+                                  "cornerRadius": "$radius-pill",
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "q6SKP",
+                                      "name": "Icono",
+                                      "width": 80,
+                                      "height": 80,
+                                      "library": "lucide",
+                                      "icon": "file-text",
+                                      "fill": "$teal-dark"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "RvGuo",
+                          "name": "Timeline Final",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "i6OyT",
+                              "name": "Final Punto",
+                              "width": 14,
+                              "height": 14,
+                              "fill": "$teal",
+                              "cornerRadius": "$radius-pill"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "P0T2KA",
+                      "name": "Método Galería",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 20,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "ULFFf",
+                          "name": "Galería Strip",
+                          "width": "fill_container",
+                          "gap": 16,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "CELQt",
+                              "name": "Galería Flecha prev",
+                              "width": 44,
+                              "height": 44,
+                              "stroke": "$stone",
+                              "strokeWidth": 1.5,
+                              "strokeAlignment": "inner",
+                              "cornerRadius": "$radius-pill",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "path",
+                                  "id": "nAJi7",
+                                  "name": "Flecha",
+                                  "width": 18,
+                                  "height": 18,
+                                  "stroke": "$teal-dark",
+                                  "strokeWidth": 2,
+                                  "strokeLinecap": "round",
+                                  "strokeLinejoin": "round",
+                                  "fill": "#00000000",
+                                  "geometry": "M15 6l-6 6 6 6",
+                                  "viewBox": [
+                                    0,
+                                    0,
+                                    24,
+                                    24
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "id": "hhbWg",
+                              "type": "ref",
+                              "ref": "H2f6Vk",
+                              "name": "Galería Foto 1",
+                              "width": "fill_container",
+                              "height": 300,
+                              "cornerRadius": "$radius-card",
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "descendants": {
+                                "N8gb86": {
+                                  "width": 156,
+                                  "height": 36
+                                },
+                                "E1LjJl": {
+                                  "content": "Análisis con drapes profesionales",
+                                  "width": "fill_container"
+                                }
+                              }
+                            },
+                            {
+                              "id": "Icj6Z",
+                              "type": "ref",
+                              "ref": "H2f6Vk",
+                              "name": "Galería Foto 2",
+                              "width": "fill_container",
+                              "height": 300,
+                              "cornerRadius": "$radius-card",
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "descendants": {
+                                "N8gb86": {
+                                  "width": 156,
+                                  "height": 36
+                                },
+                                "E1LjJl": {
+                                  "content": "Lectura de tu estación",
+                                  "width": "fill_container"
+                                }
+                              }
+                            },
+                            {
+                              "id": "n0ehs",
+                              "type": "ref",
+                              "ref": "H2f6Vk",
+                              "name": "Galería Foto 3",
+                              "width": "fill_container",
+                              "height": 300,
+                              "cornerRadius": "$radius-card",
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "descendants": {
+                                "N8gb86": {
+                                  "width": 156,
+                                  "height": 36
+                                },
+                                "E1LjJl": {
+                                  "content": "Beauty: maquillaje y color",
+                                  "width": "fill_container"
+                                }
+                              }
+                            },
+                            {
+                              "id": "ncaCu",
+                              "type": "ref",
+                              "ref": "H2f6Vk",
+                              "name": "Galería Foto 4",
+                              "width": "fill_container",
+                              "height": 300,
+                              "cornerRadius": "$radius-card",
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "descendants": {
+                                "N8gb86": {
+                                  "width": 156,
+                                  "height": 36
+                                },
+                                "E1LjJl": {
+                                  "content": "Tu armario y tus combinaciones",
+                                  "width": "fill_container"
+                                }
+                              }
+                            },
+                            {
+                              "id": "LUDon",
+                              "type": "ref",
+                              "ref": "H2f6Vk",
+                              "name": "Galería Foto 5",
+                              "width": "fill_container",
+                              "height": 300,
+                              "cornerRadius": "$radius-card",
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "descendants": {
+                                "N8gb86": {
+                                  "width": 156,
+                                  "height": 36
+                                },
+                                "E1LjJl": {
+                                  "content": "Tu paleta y tu informe",
+                                  "width": "fill_container"
+                                }
+                              }
+                            },
+                            {
+                              "type": "frame",
+                              "id": "WFggA",
+                              "name": "Galería Flecha next",
+                              "width": 44,
+                              "height": 44,
+                              "stroke": "$stone",
+                              "strokeWidth": 1.5,
+                              "strokeAlignment": "inner",
+                              "cornerRadius": "$radius-pill",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "path",
+                                  "id": "InZei",
+                                  "name": "Flecha",
+                                  "width": 18,
+                                  "height": 18,
+                                  "stroke": "$teal-dark",
+                                  "strokeWidth": 2,
+                                  "strokeLinecap": "round",
+                                  "strokeLinejoin": "round",
+                                  "fill": "#00000000",
+                                  "geometry": "M9 6l6 6-6 6",
+                                  "viewBox": [
+                                    0,
+                                    0,
+                                    24,
+                                    24
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "YRhON",
+                          "name": "Galería Dots",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "DAxrP",
+                              "name": "Dot 1",
+                              "width": 8,
+                              "height": 8,
+                              "fill": "$teal",
+                              "cornerRadius": "$radius-pill"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "NpD90",
+                              "name": "Dot 2",
+                              "width": 8,
+                              "height": 8,
+                              "fill": "$stone",
+                              "cornerRadius": "$radius-pill"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "zM3vd",
+                              "name": "Dot 3",
+                              "width": 8,
+                              "height": 8,
+                              "fill": "$stone",
+                              "cornerRadius": "$radius-pill"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "c3riR",
+                              "name": "Dot 4",
+                              "width": 8,
+                              "height": 8,
+                              "fill": "$stone",
+                              "cornerRadius": "$radius-pill"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "DwFA4",
+                              "name": "Dot 5",
+                              "width": 8,
+                              "height": 8,
+                              "fill": "$stone",
+                              "cornerRadius": "$radius-pill"
                             }
                           ]
                         }
@@ -4900,7 +5715,7 @@
                           "fontSize": 48,
                           "fontWeight": "600",
                           "lineHeight": 1.08,
-                          "content": "Presencial u online, mismo método",
+                          "content": "Presencial online, mismo método",
                           "textGrowth": "fixed-width"
                         },
                         {
@@ -5072,7 +5887,7 @@
                                       "fontSize": 15,
                                       "fontWeight": "normal",
                                       "lineHeight": 1.6,
-                                      "content": "Drapes profesionales de Barbara, a la luz natural",
+                                      "content": "Drapes profesionales de Barbara, marco de colorimetría y plantillas de gafas y escotes, a la luz natural",
                                       "textGrowth": "fixed-width"
                                     }
                                   ]
@@ -5613,7 +6428,7 @@
               "id": "NCrAc",
               "name": "FAQ",
               "width": "fill_container",
-              "fill": "$white",
+              "fill": "$stone-lightest",
               "layout": "vertical",
               "padding": [
                 128,
@@ -6229,7 +7044,7 @@
               "id": "HRkE5",
               "name": "Servicios Adicionales",
               "width": "fill_container",
-              "fill": "$stone-lightest",
+              "fill": "$white",
               "layout": "vertical",
               "padding": [
                 128,
@@ -6301,6 +7116,8 @@
                           "ref": "MwOeM",
                           "name": "Adicional Análisis del Rostro",
                           "width": "fill_container",
+                          "stroke": "$stone-light",
+                          "strokeWidth": 1,
                           "descendants": {
                             "rWYpa": {
                               "type": "frame",
@@ -6388,6 +7205,8 @@
                           "ref": "MwOeM",
                           "name": "Adicional Análisis de la Silueta (Body Shape)",
                           "width": "fill_container",
+                          "stroke": "$stone-light",
+                          "strokeWidth": 1,
                           "descendants": {
                             "rWYpa": {
                               "type": "frame",
@@ -6475,6 +7294,8 @@
                           "ref": "MwOeM",
                           "name": "Adicional Estilo Personal",
                           "width": "fill_container",
+                          "stroke": "$stone-light",
+                          "strokeWidth": 1,
                           "descendants": {
                             "rWYpa": {
                               "type": "frame",
@@ -6562,6 +7383,8 @@
                           "ref": "MwOeM",
                           "name": "Adicional Terapia de Armario",
                           "width": "fill_container",
+                          "stroke": "$stone-light",
+                          "strokeWidth": 1,
                           "descendants": {
                             "rWYpa": {
                               "type": "frame",
@@ -6694,7 +7517,7 @@
               "id": "mTOEe",
               "name": "Joyas de tu estación",
               "width": "fill_container",
-              "fill": "$teal-lightest",
+              "fill": "$stone-lightest",
               "layout": "vertical",
               "padding": [
                 128,
@@ -9506,7 +10329,7 @@
           "type": "frame",
           "id": "VPlEY",
           "x": -4,
-          "y": 10488,
+          "y": 10639,
           "name": "Mi método · Variante timeline",
           "width": 1440,
           "fill": "$white",
@@ -11136,6 +11959,499 @@
                           "height": 8,
                           "fill": "$stone",
                           "cornerRadius": "$radius-pill"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "H1ug0",
+          "x": -4,
+          "y": 13797,
+          "name": "Sesiones · Variante tabla comparativa",
+          "width": 1440,
+          "fill": "$stone-lightest",
+          "layout": "vertical",
+          "padding": [
+            128,
+            0
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "QmcYw",
+              "name": "Sesiones Container",
+              "width": 1200,
+              "layout": "vertical",
+              "gap": 56,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "cai5x",
+                  "name": "Sesiones Heading",
+                  "width": 768,
+                  "layout": "vertical",
+                  "gap": 24,
+                  "children": [
+                    {
+                      "id": "XvTYS",
+                      "type": "ref",
+                      "ref": "BmrCS",
+                      "name": "Eyebrow",
+                      "content": "ELIGE TU SESIÓN"
+                    },
+                    {
+                      "type": "text",
+                      "id": "QcFfH",
+                      "name": "Sesiones Title",
+                      "width": "fill_container",
+                      "fill": "$teal-dark",
+                      "fontFamily": "$font-serif",
+                      "fontSize": 48,
+                      "fontWeight": "600",
+                      "lineHeight": 1.08,
+                      "content": "Presencial online, mismo método",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "y8mCqw",
+                      "name": "Sesiones Text",
+                      "width": 768,
+                      "fill": "$text-muted",
+                      "fontFamily": "$font-sans",
+                      "fontSize": 18,
+                      "fontWeight": "normal",
+                      "lineHeight": 1.78,
+                      "content": "Mismo análisis, mismo informe y misma paleta. Tú eliges si venimos a vernos en Alicante o trabajamos en videollamada.",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "HFxue",
+                  "name": "Comparativa Panel",
+                  "width": "fill_container",
+                  "fill": "$white",
+                  "cornerRadius": "$radius-card",
+                  "layout": "vertical",
+                  "clip": true,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Ken0T",
+                      "name": "Comparativa Cabecera",
+                      "width": "fill_container",
+                      "gap": 40,
+                      "padding": [
+                        48,
+                        48,
+                        40,
+                        48
+                      ],
+                      "alignItems": "end",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "GFslV",
+                          "name": "Cabecera Lema Col",
+                          "width": 220,
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "GdMM7",
+                              "name": "Cabecera Lema",
+                              "fill": "$teal-dark",
+                              "fontFamily": "$font-serif",
+                              "fontSize": 28,
+                              "fontWeight": "600",
+                              "lineHeight": 1.1,
+                              "content": "Dos formas,"
+                            },
+                            {
+                              "type": "text",
+                              "id": "aPY8t",
+                              "name": "Cabecera Lema Script",
+                              "fill": "$teal",
+                              "fontFamily": "$font-script",
+                              "fontSize": 32,
+                              "fontWeight": "normal",
+                              "lineHeight": 1.1,
+                              "content": "un método"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "iUUlj",
+                          "name": "Cabecera PRESENCIAL · ALICANTE",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Q6VVtw",
+                              "name": "Modalidad",
+                              "fill": "$text-eyebrow",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 13,
+                              "fontWeight": "600",
+                              "letterSpacing": 2,
+                              "lineHeight": 1.4,
+                              "content": "PRESENCIAL · ALICANTE"
+                            },
+                            {
+                              "type": "text",
+                              "id": "A4ZaPm",
+                              "name": "Precio",
+                              "fill": "$teal-dark",
+                              "fontFamily": "$font-serif",
+                              "fontSize": 56,
+                              "fontWeight": "600",
+                              "lineHeight": 1,
+                              "content": "99 €"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "BN4cF",
+                          "name": "Cabecera ONLINE",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "QjAt9",
+                              "name": "Modalidad",
+                              "fill": "$text-eyebrow",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 13,
+                              "fontWeight": "600",
+                              "letterSpacing": 2,
+                              "lineHeight": 1.4,
+                              "content": "ONLINE"
+                            },
+                            {
+                              "type": "text",
+                              "id": "HuV0u",
+                              "name": "Precio",
+                              "fill": "$teal-dark",
+                              "fontFamily": "$font-serif",
+                              "fontSize": 56,
+                              "fontWeight": "600",
+                              "lineHeight": 1,
+                              "content": "79 €"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "cWN7z",
+                      "name": "Comparativa En Común",
+                      "width": "fill_container",
+                      "fill": "$teal-lightest",
+                      "gap": 40,
+                      "padding": [
+                        24,
+                        48
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "W2Lv1W",
+                          "name": "En Común Label",
+                          "width": 220,
+                          "fill": "$text-eyebrow",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 13,
+                          "fontWeight": "600",
+                          "letterSpacing": 1.2,
+                          "lineHeight": 1.4,
+                          "content": "En las dos",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "aeovg",
+                          "name": "En Común Items",
+                          "width": "fill_container",
+                          "gap": 40,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "WH3aO",
+                              "name": "En Común Item",
+                              "gap": 10,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "jpsO6",
+                                  "name": "En Común Icono",
+                                  "width": 18,
+                                  "height": 18,
+                                  "library": "lucide",
+                                  "icon": "timer",
+                                  "fill": "$teal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "sagai",
+                                  "name": "En Común Texto",
+                                  "fill": "$teal-dark",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 15,
+                                  "fontWeight": "500",
+                                  "lineHeight": 1.6,
+                                  "content": "1 h 30"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "jtfIV",
+                              "name": "En Común Item",
+                              "gap": 10,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "cx2tt",
+                                  "name": "En Común Icono",
+                                  "width": 18,
+                                  "height": 18,
+                                  "library": "lucide",
+                                  "icon": "list-ordered",
+                                  "fill": "$teal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "p68FL9",
+                                  "name": "En Común Texto",
+                                  "fill": "$teal-dark",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 15,
+                                  "fontWeight": "500",
+                                  "lineHeight": 1.6,
+                                  "content": "El método en 7 pasos"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "toe9u",
+                              "name": "En Común Item",
+                              "gap": 10,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "J1h98Q",
+                                  "name": "En Común Icono",
+                                  "width": 18,
+                                  "height": 18,
+                                  "library": "lucide",
+                                  "icon": "file-text",
+                                  "fill": "$teal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "aby07",
+                                  "name": "En Común Texto",
+                                  "fill": "$teal-dark",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 15,
+                                  "fontWeight": "500",
+                                  "lineHeight": 1.6,
+                                  "content": "Informe completo"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "RehGF",
+                      "name": "Comparativa Fila Análisis",
+                      "width": "fill_container",
+                      "gap": 40,
+                      "padding": [
+                        24,
+                        48
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "D7Xln5",
+                          "name": "Fila Label",
+                          "width": 220,
+                          "fill": "$text-eyebrow",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 13,
+                          "fontWeight": "600",
+                          "letterSpacing": 1.2,
+                          "lineHeight": 1.4,
+                          "content": "Análisis",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "type": "text",
+                          "id": "gUXVb",
+                          "name": "Fila Presencial",
+                          "width": "fill_container",
+                          "fill": "$teal-dark",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 15,
+                          "fontWeight": "normal",
+                          "lineHeight": 1.6,
+                          "content": "Drapes profesionales de Barbara, marco de colorimetría y plantillas de gafas y escotes, a la luz natural",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "type": "text",
+                          "id": "L1Lroj",
+                          "name": "Fila Online",
+                          "width": "fill_container",
+                          "fill": "$teal-dark",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 15,
+                          "fontWeight": "normal",
+                          "lineHeight": 1.6,
+                          "content": "Videollamada, con prendas de color que ya tienes en casa",
+                          "textGrowth": "fixed-width"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "AJJvB",
+                      "name": "Comparativa Rule",
+                      "width": "fill_container",
+                      "height": 1,
+                      "fill": "$stone-light"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ffZHA",
+                      "name": "Comparativa Fila Paleta",
+                      "width": "fill_container",
+                      "gap": 40,
+                      "padding": [
+                        24,
+                        48
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Qbi6F",
+                          "name": "Fila Label",
+                          "width": 220,
+                          "fill": "$text-eyebrow",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 13,
+                          "fontWeight": "600",
+                          "letterSpacing": 1.2,
+                          "lineHeight": 1.4,
+                          "content": "Paleta",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "type": "text",
+                          "id": "N9yEkA",
+                          "name": "Fila Presencial",
+                          "width": "fill_container",
+                          "fill": "$teal-dark",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 15,
+                          "fontWeight": "normal",
+                          "lineHeight": 1.6,
+                          "content": "Física",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Z0NOGE",
+                          "name": "Fila Online",
+                          "width": "fill_container",
+                          "fill": "$teal-dark",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 15,
+                          "fontWeight": "normal",
+                          "lineHeight": 1.6,
+                          "content": "Digital",
+                          "textGrowth": "fixed-width"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "kUnhK",
+                      "name": "Comparativa Rule",
+                      "width": "fill_container",
+                      "height": 1,
+                      "fill": "$stone-light"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "XCiA0",
+                      "name": "Comparativa CTA",
+                      "width": "fill_container",
+                      "gap": 40,
+                      "padding": [
+                        32,
+                        48,
+                        48,
+                        48
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "APEV1",
+                          "name": "CTA Spacer",
+                          "width": 220,
+                          "height": 1
+                        },
+                        {
+                          "id": "lcCeA",
+                          "type": "ref",
+                          "ref": "NP4hC",
+                          "name": "CTA Reserva presencial",
+                          "width": "fill_container",
+                          "descendants": {
+                            "GvcXZ": {
+                              "content": "Reserva presencial"
+                            }
+                          }
+                        },
+                        {
+                          "id": "BaDov",
+                          "type": "ref",
+                          "ref": "NP4hC",
+                          "name": "CTA Reserva online",
+                          "width": "fill_container",
+                          "descendants": {
+                            "GvcXZ": {
+                              "content": "Reserva online"
+                            }
+                          }
                         }
                       ]
                     }
