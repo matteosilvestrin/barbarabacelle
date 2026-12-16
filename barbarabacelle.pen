@@ -10466,6 +10466,109 @@
                     },
                     {
                       "type": "frame",
+                      "id": "ewmiQ",
+                      "name": "Switch modalidad",
+                      "stroke": "$stone-light",
+                      "strokeWidth": 1,
+                      "fill": "$stone-lightest",
+                      "cornerRadius": "$radius-pill",
+                      "gap": 4,
+                      "padding": 6,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "QV5Vn",
+                          "name": "Segmento Presencial",
+                          "fill": "$teal",
+                          "cornerRadius": "$radius-pill",
+                          "gap": 10,
+                          "padding": [
+                            14,
+                            28
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "aF15X",
+                              "name": "Icono",
+                              "width": 18,
+                              "height": 18,
+                              "library": "lucide",
+                              "icon": "map-pin",
+                              "fill": "$white"
+                            },
+                            {
+                              "type": "text",
+                              "id": "exocW",
+                              "name": "Etiqueta",
+                              "fill": "$white",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 16,
+                              "fontWeight": "600",
+                              "content": "Presencial"
+                            },
+                            {
+                              "type": "text",
+                              "id": "D5o0T8",
+                              "name": "Precio",
+                              "fill": "$teal-lightest",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 15,
+                              "fontWeight": "normal",
+                              "content": "99 €"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "IQFBL",
+                          "name": "Segmento Online",
+                          "fill": "#00000000",
+                          "cornerRadius": "$radius-pill",
+                          "gap": 10,
+                          "padding": [
+                            14,
+                            28
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "PZwQd",
+                              "name": "Icono",
+                              "width": 18,
+                              "height": 18,
+                              "library": "lucide",
+                              "icon": "video",
+                              "fill": "$teal-dark"
+                            },
+                            {
+                              "type": "text",
+                              "id": "cXYbC",
+                              "name": "Etiqueta",
+                              "fill": "$teal-dark",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 16,
+                              "fontWeight": "600",
+                              "content": "Online"
+                            },
+                            {
+                              "type": "text",
+                              "id": "i4mZgF",
+                              "name": "Precio",
+                              "fill": "$text-muted",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 15,
+                              "fontWeight": "normal",
+                              "content": "79 €"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
                       "id": "o9oupS",
                       "name": "Modalidad Cabecera",
                       "width": "fill_container",
@@ -12148,6 +12251,109 @@
                   "gap": 72,
                   "alignItems": "center",
                   "children": [
+                    {
+                      "type": "frame",
+                      "id": "q6flr",
+                      "name": "Switch modalidad",
+                      "stroke": "$stone-light",
+                      "strokeWidth": 1,
+                      "fill": "$white",
+                      "cornerRadius": "$radius-pill",
+                      "gap": 4,
+                      "padding": 6,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "UH5WX",
+                          "name": "Segmento Presencial",
+                          "fill": "#00000000",
+                          "cornerRadius": "$radius-pill",
+                          "gap": 10,
+                          "padding": [
+                            14,
+                            28
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "Q0TiE4",
+                              "name": "Icono",
+                              "width": 18,
+                              "height": 18,
+                              "library": "lucide",
+                              "icon": "map-pin",
+                              "fill": "$teal-dark"
+                            },
+                            {
+                              "type": "text",
+                              "id": "h7Q7j2",
+                              "name": "Etiqueta",
+                              "fill": "$teal-dark",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 16,
+                              "fontWeight": "600",
+                              "content": "Presencial"
+                            },
+                            {
+                              "type": "text",
+                              "id": "hsAKr",
+                              "name": "Precio",
+                              "fill": "$text-muted",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 15,
+                              "fontWeight": "normal",
+                              "content": "99 €"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "S1WUON",
+                          "name": "Segmento Online",
+                          "fill": "$teal",
+                          "cornerRadius": "$radius-pill",
+                          "gap": 10,
+                          "padding": [
+                            14,
+                            28
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "zTDL2",
+                              "name": "Icono",
+                              "width": 18,
+                              "height": 18,
+                              "library": "lucide",
+                              "icon": "video",
+                              "fill": "$white"
+                            },
+                            {
+                              "type": "text",
+                              "id": "UnXM3",
+                              "name": "Etiqueta",
+                              "fill": "$white",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 16,
+                              "fontWeight": "600",
+                              "content": "Online"
+                            },
+                            {
+                              "type": "text",
+                              "id": "cdSd6",
+                              "name": "Precio",
+                              "fill": "$teal-lightest",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 15,
+                              "fontWeight": "normal",
+                              "content": "79 €"
+                            }
+                          ]
+                        }
+                      ]
+                    },
                     {
                       "type": "frame",
                       "id": "o7nnw",
