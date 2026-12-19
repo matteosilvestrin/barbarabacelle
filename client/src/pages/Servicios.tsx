@@ -3,7 +3,8 @@ import { Seo, JsonLd } from "@/components/Seo";
 import { serviciosSchema } from "@/lib/schema";
 import { useI18n } from "@/i18n";
 import type { ServiceId } from "@/i18n/es";
-import { BookOpen, Clock, MapPin, type LucideIcon } from "lucide-react";
+import type { PageKey } from "@shared/routes";
+import { BookOpen, ChevronRight, Clock, MapPin, type LucideIcon } from "lucide-react";
 
 // Immagini e ancore (uguali in tutte le lingue); i testi sono in t.servicios.items.
 type Servicio = {
@@ -11,10 +12,12 @@ type Servicio = {
   img: string;
   /** Clase Tailwind object-position para fotos que no se recortan bien al centro. */
   imgPosition?: string;
+  /** Pagina dedicata al servizio: il blocco mostra il link "Descubre más". */
+  page?: PageKey;
 };
 
 const A_LA_CARTA: Servicio[] = [
-  { id: "armocromia", img: "/armocromia-analisis-de-color-alicante.jpg" },
+  { id: "armocromia", img: "/armocromia-analisis-de-color-alicante.jpg", page: "armocromia" },
   { id: "estilo-personal", img: "/estilo-personal-coaching-de-imagen.jpg" },
   { id: "analisis-del-rostro", img: "/analisis-del-rostro-visagismo-maquillaje.jpg" },
   { id: "analisis-de-la-silueta", img: "/analisis-de-la-silueta-body-shape.jpg" },
@@ -105,6 +108,16 @@ function ServiceRow({ s, i, cta }: { s: Servicio; i: number; cta?: string }) {
               </div>
             ))}
           </dl>
+          {s.page && (
+            <a
+              href={href(s.page)}
+              aria-label={t.home.servicios.moreAria(text.title)}
+              className="group mt-6 inline-flex items-center gap-2 rounded-sm font-semibold text-teal transition-colors hover:text-teal-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2"
+            >
+              {t.home.servicios.more}
+              <ChevronRight size={18} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+            </a>
+          )}
           {cta && <div className="mt-8"><a href={href("home", "contacto")} className="btn-primary">{cta}</a></div>}
         </div>
       </article>

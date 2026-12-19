@@ -78,6 +78,8 @@ La pagina deve rispondere, in ordine: come funziona la sessione con Barbara, cos
 2. ~~Scegliere A o B~~ **Fatto (10 dicembre 2026): scelta la variante B**, con le aggiunte richieste dal titolare: una foto segnaposto per ogni colonna-stagione nella fascia (in seguito il volto di una persona per ogni stazione cromatica) e la sezione "Mi método" rielaborata con elementi grafici (icona per ogni passo) più una **galleria/carousel** di foto della sessione (segnaposto con frecce e pallini).
 3. ~~Sezione stagioni~~ **Scelta definitiva (10 dicembre 2026): impianto "Tab e scheda grande"** — tab pill Primavera / Verano / Otoño / Invierno sopra una scheda grande con foto a sinistra (volto della stagione) e i 3 sottogruppi con i campioni a destra, più pallini di navigazione. Il titolare ha scartato la fascia a colonne e le altre due alternative (card per stagione, ventaglio di campioni) presentate nel canvas. Da implementare come tab/carousel: una scheda per stagione, ognuna con la sua foto. Poi piano di implementazione (nuova voce in `PAGES` di `shared/routes.ts` ES e IT, componente pagina, testi in `es.ts`/`it.ts`, `<Seo>` e JSON-LD `Service`, link dalla card in home e dal blocco `#armocromia` in Servicios).
 
+4. **Implementata (19 dicembre 2026)**: piano e decisioni in `odd/tasks/pagina-armocromia.md` (URL `/armocromia-analisis-de-color-alicante` e `/it/armocromia-analisi-del-colore-alicante`, metodo dal frame "Mi método · Variante timeline", galleria tolta, risposte FAQ 2-7 in bozza).
+
 ## Da confermare con Barbara
 
 - Passi di "Mi método" e risposte delle FAQ.

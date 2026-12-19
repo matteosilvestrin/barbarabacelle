@@ -5,12 +5,13 @@ import { Seo, JsonLd } from "@/components/Seo";
 import { homeSchema } from "@/lib/schema";
 import { useI18n } from "@/i18n";
 import type { HomeCardId } from "@/i18n/es";
+import type { PageKey } from "@shared/routes";
 import { Check, ChevronRight } from "lucide-react";
 
 // Immagini e ancore (uguali in tutte le lingue); i testi sono in t.home.servicios.cards.
-// L'id è l'ancora del blocco nella pagina Servicios.
-const SERVICIOS: { id: HomeCardId; img: string }[] = [
-  { id: "armocromia", img: "/armocromia-analisis-de-color-alicante.jpg" },
+// L'id è l'ancora del blocco nella pagina Servicios; `page` = pagina dedicata, se esiste (il link va lì).
+const SERVICIOS: { id: HomeCardId; img: string; page?: PageKey }[] = [
+  { id: "armocromia", img: "/armocromia-analisis-de-color-alicante.jpg", page: "armocromia" },
   { id: "estilo-personal", img: "/estilo-personal-coaching-de-imagen.jpg" },
   { id: "analisis-del-rostro", img: "/analisis-del-rostro-visagismo-maquillaje.jpg" },
   { id: "analisis-de-la-silueta", img: "/analisis-de-la-silueta-body-shape.jpg" },
@@ -125,7 +126,7 @@ function ServiciosIntro() {
                 {/* Foto cliccabile verso la stessa ancora di "Descubre más". È un duplicato del link
                     testuale, quindi resta fuori dal tab e dagli screen reader (tabIndex -1, aria-hidden). */}
                 <a
-                  href={href("servicios", s.id)}
+                  href={s.page ? href(s.page) : href("servicios", s.id)}
                   className="block overflow-hidden"
                   tabIndex={-1}
                   aria-hidden="true"
@@ -140,7 +141,7 @@ function ServiciosIntro() {
                   <p className="mt-3 text-sm text-teal-dark/80 leading-7 flex-1">{card.text}</p>
                   {/* <a> normale (non Link di wouter): il caricamento completo fa scorrere il browser all'ancora. */}
                   <a
-                    href={href("servicios", s.id)}
+                    href={s.page ? href(s.page) : href("servicios", s.id)}
                     className="group mt-6 inline-flex items-center gap-2 self-start rounded-sm font-semibold text-teal transition-colors hover:text-teal-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2"
                     aria-label={c.moreAria(card.title)}
                   >
