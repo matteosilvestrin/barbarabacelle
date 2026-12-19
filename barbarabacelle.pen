@@ -3408,6 +3408,7 @@
                   "id": "vp13T",
                   "name": "Alt3 Container",
                   "width": 1200,
+                  "height": 818,
                   "layout": "vertical",
                   "gap": 40,
                   "alignItems": "center",
@@ -3453,7 +3454,7 @@
                           "fontWeight": "normal",
                           "lineHeight": 1.78,
                           "textAlign": "center",
-                          "content": "Tu estación es el punto de partida; el subgrupo la afinan. Esplora las estaciones: en la sesión construimos tu paleta exacta.",
+                          "content": "Tu estación es el punto de partida; el subgrupo la afina. Explora las estaciones: en la sesión construimos tu paleta exacta.",
                           "textGrowth": "fixed-width"
                         }
                       ]
@@ -5715,7 +5716,7 @@
                           "fontSize": 48,
                           "fontWeight": "600",
                           "lineHeight": 1.08,
-                          "content": "Presencial online, mismo método",
+                          "content": "Presencial u online, mismo método",
                           "textGrowth": "fixed-width"
                         },
                         {
@@ -8603,7 +8604,7 @@
                       "fontWeight": "normal",
                       "lineHeight": 1.78,
                       "textAlign": "center",
-                      "content": "Tu estación es el punto de partida; el subgrupo la afinan. Esplora las estaciones: en la sesión construimos tu paleta exacta.",
+                      "content": "Tu estación es el punto de partida; el subgrupo la afina. Explora las estaciones: en la sesión construimos tu paleta exacta.",
                       "textGrowth": "fixed-width"
                     }
                   ]
@@ -9199,7 +9200,7 @@
                       "fontWeight": "normal",
                       "lineHeight": 1.78,
                       "textAlign": "center",
-                      "content": "Tu estación es el punto de partida; el subgrupo la afinan. Esplora las estaciones: en la sesión construimos tu paleta exacta.",
+                      "content": "Tu estación es el punto de partida; el subgrupo la afina. Explora las estaciones: en la sesión construimos tu paleta exacta.",
                       "textGrowth": "fixed-width"
                     }
                   ]
@@ -9795,7 +9796,7 @@
                       "fontWeight": "normal",
                       "lineHeight": 1.78,
                       "textAlign": "center",
-                      "content": "Tu estación es el punto de partida; el subgrupo la afinan. Esplora las estaciones: en la sesión construimos tu paleta exacta.",
+                      "content": "Tu estación es el punto de partida; el subgrupo la afina. Explora las estaciones: en la sesión construimos tu paleta exacta.",
                       "textGrowth": "fixed-width"
                     }
                   ]
@@ -13850,7 +13851,7 @@
                       "fontSize": 48,
                       "fontWeight": "600",
                       "lineHeight": 1.08,
-                      "content": "Presencial online, mismo método",
+                      "content": "Presencial u online, mismo método",
                       "textGrowth": "fixed-width"
                     },
                     {
