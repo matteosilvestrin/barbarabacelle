@@ -10,13 +10,16 @@ import { useI18n } from "@/i18n";
 // Niente prezzo (scelta del titolare).
 const COLLARES = CATALOG.filter((p) => p.categoria && p.sezione === "collar" && p.estacion);
 
-/** Sezione dei collari: testata diversa per pagina, card uguali. `className` = sfondo della sezione. */
-export function JoyasSection({ eyebrow, title, text, className }: { eyebrow: string; title: string; text: string; className: string }) {
+/**
+ * Sezione dei collari: testata (eyebrow, titolo, testo) diversa per pagina; card, "Ver collar" e
+ * "Ver todas las joyas" uguali ovunque (testi da t.home.joyas). `bgClassName` = classe di sfondo.
+ */
+export function JoyasSection({ eyebrow, title, text, bgClassName }: { eyebrow: string; title: string; text: string; bgClassName: string }) {
   const { lang, t, href } = useI18n();
   const c = t.home.joyas;
   if (!COLLARES.length) return null;
   return (
-    <section className={`py-20 md:py-24 lg:py-32 ${className}`}>
+    <section className={`py-20 md:py-24 lg:py-32 ${bgClassName}`}>
       <div className="container-brand">
         <Reveal className="max-w-3xl">
           <Eyebrow>{eyebrow}</Eyebrow>

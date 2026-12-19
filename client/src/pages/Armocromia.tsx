@@ -28,9 +28,13 @@ const SEASON_PHOTOS: Record<Season, string> = {
   invierno: "/armocromia-estacion-invierno-paleta-de-color.jpg",
 };
 
+// Un'icona per passo, nell'ordine di t.armocromia.metodo.steps: se si aggiunge o si riordina un passo,
+// aggiornare anche questo elenco (un passo senza icona usa Sparkles invece di rompere il rendering).
 const STEP_ICONS: LucideIcon[] = [CalendarCheck, Ear, ScanFace, Palette, Sparkles, Shirt, FileText];
 
 // Servizi aggiuntivi: id = ancora del blocco nella pagina Servicios; foto già usate per quei servizi.
+// Titoli, durate e testi brevi sono in t.armocromia.adicionales di proposito (versione del design,
+// es. "Análisis de la Silueta (Body Shape)"); gli alt delle foto restano quelli delle card in home.
 const ADICIONALES = [
   { id: "analisis-del-rostro", img: "/analisis-del-rostro-visagismo-maquillaje.jpg" },
   { id: "analisis-de-la-silueta", img: "/analisis-de-la-silueta-body-shape.jpg" },
@@ -68,7 +72,12 @@ function ReservaLink({ kind, reservar, className, children }: { kind: Modalidad 
     <a
       href="#contacto"
       className={className}
-      onClick={(e) => { e.preventDefault(); reservar(kind); }}
+      onClick={(e) => {
+        // Ctrl/Cmd/Shift-clic e clic centrale restano quelli del browser (nuova scheda o finestra).
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        reservar(kind);
+      }}
     >
       {children}
     </a>
@@ -196,7 +205,8 @@ function Estaciones() {
                 role="tabpanel"
                 aria-labelledby={`estacion-tab-${s}`}
                 hidden={i !== active}
-                className="overflow-hidden rounded-3xl bg-white md:grid md:grid-cols-[400px_1fr]"
+                // Anche la classe nasconde la scheda: `hidden` da solo perderebbe contro `md:grid`.
+                className={`overflow-hidden rounded-3xl bg-white ${i === active ? "md:grid md:grid-cols-[400px_1fr]" : "hidden"}`}
               >
                 <img
                   src={SEASON_PHOTOS[s]}
@@ -220,6 +230,8 @@ function Estaciones() {
                           <span className="text-sm text-teal-dark/70">{g.gloss}</span>
                         </p>
                         <ul className="flex shrink-0 gap-1.5" aria-label={c.swatchesLabel(season.name)}>
+                          {/* Campioni indicativi: i primi 5 colori della palette dello shop, uguali per i tre
+                              sottogruppi (come nel design), finché Barbara non manda le palette reali. */}
                           {PALETTES[s].slice(0, 5).map((color) => (
                             <li key={color} className="size-4 rounded-full shadow-[inset_0_0_0_1px_rgb(2_99_109_/_0.15)]" style={{ background: color }} />
                           ))}
@@ -260,6 +272,17 @@ function Metodo({ reservar }: { reservar: Reservar }) {
     { id: "presencial", Icon: MapPin },
     { id: "online", Icon: Video },
   ];
+  const radios = useRef<(HTMLButtonElement | null)[]>([]);
+
+  // Tastiera del radiogroup (WAI-ARIA): le frecce cambiano modalità e spostano il focus.
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (!["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(e.key)) return;
+    e.preventDefault();
+    const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1;
+    const next = (modos.findIndex((m) => m.id === modo) + step + modos.length) % modos.length;
+    setModo(modos[next].id);
+    radios.current[next]?.focus();
+  };
 
   return (
     <section id="metodo" className="py-20 md:py-24 lg:py-32 scroll-mt-20">
@@ -276,16 +299,18 @@ function Metodo({ reservar }: { reservar: Reservar }) {
         </Reveal>
 
         <div className="mt-12 flex justify-center">
-          <div role="radiogroup" aria-label={c.switchLabel} className="inline-flex gap-1 rounded-full border border-stone-light bg-stone-lightest p-1.5">
-            {modos.map(({ id, Icon }) => {
+          <div role="radiogroup" aria-label={c.switchLabel} onKeyDown={onKeyDown} className="inline-flex gap-1 rounded-full border border-stone-light bg-stone-lightest p-1.5">
+            {modos.map(({ id, Icon }, i) => {
               const on = modo === id;
               const m = c.modalidades[id];
               return (
                 <button
                   key={id}
                   type="button"
+                  ref={(el) => { radios.current[i] = el; }}
                   role="radio"
                   aria-checked={on}
+                  tabIndex={on ? 0 : -1}
                   onClick={() => setModo(id)}
                   className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-3 text-sm sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-base transition-colors ${FOCUS} ${
                     on ? "bg-teal text-white" : "text-teal-dark hover:bg-white"
@@ -321,7 +346,7 @@ function Metodo({ reservar }: { reservar: Reservar }) {
 
               <ol className="mt-6">
                 {c.steps.map((step, i) => {
-                  const Icon = STEP_ICONS[i];
+                  const Icon = STEP_ICONS[i] ?? Sparkles;
                   const right = i % 2 === 1;
                   return (
                     <li key={step.title} className="relative grid grid-cols-[56px_1fr] gap-x-5 md:grid-cols-[1fr_96px_1fr] md:gap-x-0">
@@ -554,7 +579,7 @@ export default function Armocromia() {
       <Testimonios />
       <Faq />
       <Adicionales />
-      <JoyasSection eyebrow={c.joyas.eyebrow} title={c.joyas.title} text={c.joyas.text} className="bg-stone-lightest" />
+      <JoyasSection eyebrow={c.joyas.eyebrow} title={c.joyas.title} text={c.joyas.text} bgClassName="bg-stone-lightest" />
       <Cta reservar={reservar} />
       <ContactSection prefill={prefill} />
     </main>

@@ -208,7 +208,7 @@ export default function Home() {
       <Unica />
       <Valores />
       <ServiciosIntro />
-      <JoyasSection eyebrow={t.home.joyas.eyebrow} title={t.home.joyas.title} text={t.home.joyas.text} className="bg-teal-lightest" />
+      <JoyasSection eyebrow={t.home.joyas.eyebrow} title={t.home.joyas.title} text={t.home.joyas.text} bgClassName="bg-teal-lightest" />
       <Testimonios />
       <CTASection />
       <ContactSection />

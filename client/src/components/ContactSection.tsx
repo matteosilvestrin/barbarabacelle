@@ -3,13 +3,18 @@ import { Reveal, PrivacyConsent, HoneypotField } from "@/components/site";
 import { enviarFormulario } from "@/lib/contact";
 import { useI18n } from "@/i18n";
 
-/** Testo da scrivere nel messaggio; `n` cambia a ogni richiesta, così lo stesso testo si può riapplicare. */
+/**
+ * Messaggio da proporre nel campo "Mensaje". `n` identifica la richiesta: va incrementato a ogni clic
+ * (anche con lo stesso testo), perché il form applica una richiesta solo quando `n` cambia.
+ */
 export type ContactPrefill = { text: string; n: number };
 
 /**
  * Sezione #contacto con il form (POST /api/contact, tipo "contacto"). Usata in home e nella pagina Armocromía.
- * `prefill` (facoltativo) scrive un messaggio iniziale nel campo "Mensaje", ad es. la modalità scelta
- * con un pulsante "Reserva…"; senza `prefill` il campo resta vuoto come sempre.
+ * `prefill` (facoltativo) propone un messaggio, ad es. la modalità scelta con un pulsante "Reserva…":
+ * lo scrive solo se il campo è vuoto o contiene ancora il messaggio proposto prima, quindi non cancella
+ * mai quello che la persona ha scritto. Dopo un invio riuscito, una nuova richiesta riapre il form.
+ * Senza `prefill` il campo resta vuoto come sempre.
  */
 export function ContactSection({ prefill }: { prefill?: ContactPrefill }) {
   const { lang, t } = useI18n();
@@ -19,10 +24,21 @@ export function ContactSection({ prefill }: { prefill?: ContactPrefill }) {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState(false);
   const mensajeRef = useRef<HTMLTextAreaElement>(null);
+  const appliedN = useRef<number | null>(null);
+  const lastProposed = useRef("");
 
   useEffect(() => {
-    if (prefill && mensajeRef.current) mensajeRef.current.value = prefill.text;
-  }, [prefill]);
+    if (!prefill || prefill.n === appliedN.current) return;
+    // Form già inviato: lo si riapre; l'effetto riparte con `sent` false e scrive il messaggio.
+    if (sent) { setSent(false); return; }
+    const el = mensajeRef.current;
+    if (!el) return;
+    appliedN.current = prefill.n;
+    if (el.value.trim() === "" || el.value === lastProposed.current) {
+      el.value = prefill.text;
+      lastProposed.current = prefill.text;
+    }
+  }, [prefill, sent]);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
