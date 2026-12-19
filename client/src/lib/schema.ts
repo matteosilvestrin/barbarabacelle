@@ -147,3 +147,46 @@ export function shopSchema(lang: Lang, t: Dict, products: ShopProduct[]) {
     ],
   };
 }
+
+/** Armocromía: il servizio con le due modalità come offerte, più il percorso Inicio › Armocromía. */
+export function armocromiaSchema(lang: Lang, t: Dict) {
+  const url = `${SITE_URL}${pathFor("armocromia", lang)}`;
+  const c = t.armocromia;
+  const offer = (name: string, price: string) => ({
+    "@type": "Offer",
+    name,
+    price,
+    priceCurrency: "EUR",
+    url,
+    seller: { "@id": BUSINESS_ID },
+  });
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      business(lang, t),
+      {
+        "@type": "Service",
+        "@id": `${SITE_URL}${pathFor("armocromia", "es")}#servicio`,
+        name: c.hero.title,
+        description: c.seo.description,
+        url,
+        image: `${SITE_URL}/armocromia-analisis-de-color-alicante.jpg`,
+        serviceType: c.breadcrumb,
+        inLanguage: HREFLANG[lang],
+        provider: { "@id": BUSINESS_ID },
+        areaServed: { "@type": "City", name: "Alicante" },
+        offers: [
+          offer(c.metodo.modalidades.presencial.title, "99.00"),
+          offer(c.metodo.modalidades.online.title, "79.00"),
+        ],
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: t.nav.home, item: `${SITE_URL}${pathFor("home", lang)}` },
+          { "@type": "ListItem", position: 2, name: c.breadcrumb, item: url },
+        ],
+      },
+    ],
+  };
+}

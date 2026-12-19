@@ -15,6 +15,10 @@ export const PAGES = {
     es: "/servicios-asesoria-imagen-personal-alicante",
     it: "/it/servizi-consulenza-immagine-personale-alicante",
   },
+  armocromia: {
+    es: "/armocromia-analisis-de-color-alicante",
+    it: "/it/armocromia-analisi-del-colore-alicante",
+  },
   sobreMi: {
     es: "/barbara-bacelle-asesoria-imagen-alicante",
     it: "/it/barbara-bacelle-consulenza-immagine-alicante",

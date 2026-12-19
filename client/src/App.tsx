@@ -6,6 +6,7 @@ import { LANGS, PAGE_KEYS, langOf, pathFor, type Lang, type PageKey } from "@sha
 import ErrorBoundary from "./components/ErrorBoundary";
 import Home from "./pages/Home";
 import Servicios from "./pages/Servicios";
+import Armocromia from "./pages/Armocromia";
 import SobreMi from "./pages/SobreMi";
 import Shop from "./pages/Shop";
 import ShopGracias from "./pages/ShopGracias";
@@ -57,6 +58,7 @@ function Layout({ lang, page, children }: { lang: Lang; page: PageKey; children:
 const PAGE_COMPONENTS: Record<PageKey, Record<Lang, React.ComponentType>> = {
   home: { es: Home, it: Home },
   servicios: { es: Servicios, it: Servicios },
+  armocromia: { es: Armocromia, it: Armocromia },
   sobreMi: { es: SobreMi, it: SobreMi },
   shop: { es: Shop, it: Shop },
   shopGracias: { es: ShopGracias, it: ShopGracias },

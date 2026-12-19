@@ -589,4 +589,229 @@ export const es = {
       armocromia: "Reserva tu armocromía",
     },
   },
+
+  // Pagina dedicata (design: barbarabacelle.pen, frame "Armocromía - análisis de color";
+  // metodo dal frame "Mi método · Variante timeline"). Risposte FAQ 2-7 in bozza, da confermare con Barbara.
+  armocromia: {
+    seo: {
+      title: "Armocromía en Alicante: análisis de color | Barbara Bacelle",
+      description:
+        "Análisis de color personalizado en Alicante u online: descubre tu estación y tu paleta con un informe completo. Presencial 99 €, online 79 €.",
+    },
+    breadcrumb: "Armocromía",
+    hero: {
+      eyebrow: "Armocromía · Alicante",
+      title: "Armocromía: tu análisis de color personalizado",
+      script: "tus colores, tu luz",
+      text: "Leemos juntos tu piel, tus ojos y tu cabello para descubrir la paleta que te pertenece. Presencial en Alicante u online, con un informe completo para vestirte y maquillarte con seguridad.",
+      cta: "Reserva tu armocromía",
+      price: "desde 79 €",
+      imgAlt: "Barbara Bacelle, asesoría de imagen consciente",
+    },
+    queEs: {
+      eyebrow: "La base del color personal",
+      title: "¿Qué es la armocromía?",
+      text: "Es el análisis de tu color natural: piel, ojos y cabello se leen juntos para saber qué colores te hacen luminosa y cuáles te apagan. No es una moda, es un método: el mismo que seguimos las consultoras de imagen formadas en Italian Image Institute.",
+      items: [
+        { title: "Subtono", text: "Cálido, frío o neutro: la temperatura de tu piel. Es lo primero que se lee." },
+        { title: "Valor", text: "Claro u oscuro: cuánta luz refleja tu color natural." },
+        { title: "Intensidad", text: "Brillante o suave: cuán vivo o apagado es tu color." },
+        { title: "Contraste", text: "Alto, medio o bajo: la distancia entre tu piel, tus ojos y tu cabello." },
+      ],
+    },
+    estaciones: {
+      eyebrow: "Tu paleta personal",
+      title: "Las 4 estaciones y sus 3 subgrupos",
+      text: "Tu estación es el punto de partida; el subgrupo la afina. Explora las estaciones: en la sesión construimos tu paleta exacta.",
+      tabsLabel: "Estaciones de la armocromía",
+      dotLabel: (name: string) => `Ver la estación ${name}`,
+      photoAlt: (name: string) => `Retrato de una mujer de estación ${name} en armocromía`,
+      swatchesLabel: (name: string) => `Colores indicativos de la estación ${name}`,
+      seasons: {
+        primavera: {
+          name: "Primavera",
+          claim: "Luz cálida y fresca: colores claros y luminosos.",
+          subgroups: [
+            { name: "Light", gloss: "(clara)" },
+            { name: "Warm", gloss: "(cálida)" },
+            { name: "Bright", gloss: "(brillante)" },
+          ],
+        },
+        verano: {
+          name: "Verano",
+          claim: "Luz fría y delicada: colores suaves, frescos y polvosos.",
+          subgroups: [
+            { name: "Light", gloss: "(clara)" },
+            { name: "Cool", gloss: "(fría)" },
+            { name: "Soft", gloss: "(suave)" },
+          ],
+        },
+        otono: {
+          name: "Otoño",
+          claim: "Calidez profunda: colores ricos, terrosos y dorados.",
+          subgroups: [
+            { name: "Soft", gloss: "(suave)" },
+            { name: "Warm", gloss: "(cálida)" },
+            { name: "Deep", gloss: "(intensa/oscura)" },
+          ],
+        },
+        invierno: {
+          name: "Invierno",
+          claim: "Contraste y nitidez: colores fríos, intensos y brillantes.",
+          subgroups: [
+            { name: "Deep", gloss: "(intensa/oscura)" },
+            { name: "Cool", gloss: "(fría)" },
+            { name: "Bright", gloss: "(brillante)" },
+          ],
+        },
+      },
+    },
+    metodo: {
+      eyebrow: "Mi método",
+      title: "Cómo trabajamos, paso a paso",
+      text: "Dos modalidades con el mismo cuidado: nos vemos en Alicante o por videollamada. Cambian algunos pasos, lo que te llevas y el precio.",
+      credential: "Formada en armocromía en Italian Image Institute de Milán",
+      switchLabel: "Modalidad de la sesión",
+      step: "Paso",
+      modalidades: {
+        presencial: {
+          switch: "Presencial",
+          eyebrow: "Presencial · Alicante",
+          title: "En persona, en Alicante",
+          text: "Nos vemos en Alicante, a la luz natural, con mis drapes profesionales, el marco de colorimetría y las plantillas de gafas y escotes.",
+          priceLabel: "Sesión · 1 h 30",
+          price: "99 €",
+          priceNote: "Paleta física e informe completo",
+          cta: "Reserva presencial",
+        },
+        online: {
+          switch: "Online",
+          eyebrow: "Online · Videollamada",
+          title: "Desde tu casa, por videollamada",
+          text: "Trabajamos con las prendas de color que ya tienes en tu armario, delante de una ventana con buena luz. Estés donde estés.",
+          priceLabel: "Sesión · 1 h 30",
+          price: "79 €",
+          priceNote: "Paleta digital e informe completo",
+          cta: "Reserva online",
+        },
+      },
+      steps: [
+        {
+          title: "Antes de la sesión",
+          presencial: "Te envío indicaciones sencillas: venir sin maquillaje, con el cabello suelto y con tiempo para disfrutar de la sesión.",
+          online: "Te envío qué preparar: prendas de colores distintos, una ventana con luz natural y el móvil o el ordenador a la altura de tu rostro.",
+        },
+        {
+          title: "Escucha",
+          presencial: "Empezamos por ti: qué esperas de la sesión y qué colores sientes tuyos hoy.",
+          online: "Empezamos por ti, cara a cara en la videollamada: qué esperas de la sesión y qué colores sientes tuyos hoy.",
+        },
+        {
+          title: "Análisis",
+          presencial: "Pruebo drapes profesionales junto a tu rostro, con el marco de colorimetría y a la luz natural: tu color responde al instante.",
+          online: "Acercamos a tu rostro, delante de la cámara, las prendas de color que tienes en casa y vemos juntas cómo responde tu piel.",
+        },
+        {
+          title: "Tu estación y subgrupo",
+          presencial: "Leemos juntas las cuatro características — subtono, valor, intensidad y contraste — y tu estación queda clara.",
+          online: "Leemos juntas las cuatro características — subtono, valor, intensidad y contraste — y tu estación queda clara.",
+        },
+        {
+          title: "Beauty",
+          presencial: "Maquillaje de ojos y labios, subtono de tu maquillaje, cejas y qué color de cabello te favorece.",
+          online: "Maquillaje de ojos y labios, subtono de tu maquillaje, cejas y qué color de cabello te favorece.",
+        },
+        {
+          title: "Armario",
+          presencial: "Neutros y base, colores comodín, joyas y gafas, tejidos y estampados, combinaciones.",
+          online: "Repasamos tu armario en directo: qué prendas ya te favorecen, tus neutros, tus colores comodín y cómo combinarlos.",
+        },
+        {
+          title: "Tu informe y tu paleta",
+          presencial: "Te llevas tu paleta física y un informe completo con todo lo que vimos.",
+          online: "Recibes por email tu paleta digital y un informe completo con todo lo que vimos.",
+        },
+      ],
+    },
+    sesiones: {
+      eyebrow: "Elige tu sesión",
+      title: "Presencial u online, mismo método",
+      text: "Mismo análisis, mismo informe y misma paleta. Tú eliges si venimos a vernos en Alicante o trabajamos en videollamada.",
+      labels: { duracion: "Duración", analisis: "Análisis", paleta: "Paleta", informe: "Informe" },
+      cards: {
+        presencial: {
+          modalidad: "Presencial · Alicante",
+          price: "99 €",
+          duration: "· 1 h 30",
+          duracion: "1 h 30",
+          analisis: "Drapes profesionales de Barbara, marco de colorimetría y plantillas de gafas y escotes, a la luz natural",
+          paleta: "Física",
+          informe: "Sí",
+          cta: "Reserva presencial",
+        },
+        online: {
+          modalidad: "Online",
+          price: "79 €",
+          duration: "· 1 h 30",
+          duracion: "1 h 30",
+          analisis: "Videollamada, con prendas de color que ya tienes en casa",
+          paleta: "Digital",
+          informe: "Sí",
+          cta: "Reserva online",
+        },
+      },
+    },
+    testimonios: {
+      eyebrow: "Quien ya lo hizo",
+      title: "Lo que dicen mis clientas",
+      items: [
+        { quote: "Salí de la sesión sabiendo qué colores me vestían y por qué. Me cambié el armario con una tranquilidad que no esperaba.", name: "Marta, armocromía presencial" },
+        { quote: "La sesión online me sorprendió: con prendas de mi armario vimos exactamente lo mismo. El informe es un tesoro.", name: "Cristina, armocromía online" },
+        { quote: "Ahora elijo la joyería, el maquillaje y los tejidos en un minuto. Comprar me resulta más fácil y más barato.", name: "Aitana, armocromía presencial" },
+      ],
+    },
+    faq: {
+      eyebrow: "Preguntas frecuentes",
+      title: "Antes de reservar",
+      items: [
+        { q: "¿Vengo sin maquillaje?", a: "Sí, mejor sin maquillaje y con el cabello suelto y natural. Así leemos tu color real, no el del maquillaje. Si sueles llevar gafas graduadas, tráelas puestas." },
+        { q: "¿Cómo funciona la sesión online?", a: "Nos vemos por videollamada. Antes te envío qué preparar: prendas de colores distintos, una ventana con luz natural y el móvil o el ordenador a la altura de tu rostro. Al final recibes por email tu paleta digital y el informe." },
+        { q: "¿Qué me llevo?", a: "Tu paleta de colores (física en la sesión presencial, digital en la online) y un informe completo con tu estación, tu subgrupo y las indicaciones de beauty y armario que vimos juntas." },
+        { q: "¿Cuánto dura?", a: "Alrededor de 1 h 30, tanto presencial como online: el tiempo necesario para analizar tu color sin prisa y resolver tus dudas." },
+        { q: "¿Y si me tiño el pelo?", a: "Leemos sobre todo tu piel y tus ojos, que no cambian con el tinte. Lo tenemos en cuenta, y en el informe te digo qué tonos de cabello armonizan con tu estación." },
+        { q: "¿Mi paleta cambia si me bronceo?", a: "No. El bronceado cambia la superficie de la piel, pero no su subtono: tu estación sigue siendo la misma. En verano, como mucho, te favorecen más los tonos intensos de tu paleta." },
+        { q: "¿Cambia con los años?", a: "Tu estación de base se mantiene, pero tu color natural evoluciona y la paleta se adapta, por ejemplo hacia tonos más suaves. Lo que aprendes en la sesión te sirve para acompañar ese cambio." },
+      ],
+    },
+    adicionales: {
+      eyebrow: "Completa tu análisis",
+      title: "Lleva tu armocromía más allá",
+      text: "Tu paleta es el punto de partida. Combínala con estos servicios para construir una imagen completa y coherente.",
+      more: "Descubre más",
+      moreAria: (title: string) => `Descubre más sobre ${title}`,
+      items: {
+        "analisis-del-rostro": { title: "Análisis del Rostro", duracion: "1 hora", text: "Maquillaje, cortes, peinados y accesorios que potencian tus rasgos naturales." },
+        "analisis-de-la-silueta": { title: "Análisis de la Silueta (Body Shape)", duracion: "1 hora", text: "Prendas y cortes que equilibran tus proporciones y realzan tu figura." },
+        "estilo-personal": { title: "Estilo Personal", duracion: "1 h 30", text: "Con el coaching definimos un estilo auténtico que refleja quién eres." },
+        "terapia-de-armario": { title: "Terapia de Armario", duracion: "1 h 30", text: "Qué conservar, qué renovar y qué incorporar según tus colores y tu silueta." },
+      },
+      pack: "¿Quieres ir más allá? Descubre el pack Tu Mejor Versión",
+    },
+    joyas: {
+      eyebrow: "Tu paleta contigo",
+      title: "Joyas de tu estación",
+      text: "Collares hechos a mano con la paleta de tu estación: la joya con tus colores, a juego con lo que ya tienes en tu armario.",
+    },
+    cta: {
+      title: "¿Descubrimos tus colores?",
+      text: "Reserva tu análisis de color y empieza a vestirte con tu paleta.",
+      button: "Reserva tu armocromía",
+    },
+    // Messaggio precompilato nel form #contacto quando si preme un pulsante "Reserva…".
+    reserva: {
+      general: "Hola Barbara, quiero reservar la armocromía.",
+      presencial: "Hola Barbara, quiero reservar la armocromía presencial en Alicante.",
+      online: "Hola Barbara, quiero reservar la armocromía online.",
+    },
+  },
 };
